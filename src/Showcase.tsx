@@ -4,7 +4,7 @@ import { DollSvg } from './components/DollSvg';
 import { Icon } from './components/Icon';
 import { ItemSvg } from './components/ItemSvg';
 import { SceneSvg } from './components/SceneSvg';
-import { CATEGORIES, DEFAULT_OUTFIT, DOLLS, HATS, PANTS, THEMES, applyItem, dollOf } from './data';
+import { CATEGORIES, DEFAULT_OUTFIT, DOLLS, HATS, PANTS, SHIRTS, THEMES, applyItem, dollOf } from './data';
 import type { Outfit } from './types';
 
 const BARE: Outfit = {
@@ -18,14 +18,24 @@ const BARE: Outfit = {
   shoes: 'none',
 };
 
-function Sheet({ id, looks, viewBox = STAGE }: { id: string; looks: [string, Outfit][]; viewBox?: string }) {
+function Sheet({
+  id,
+  looks,
+  viewBox = STAGE,
+  happy,
+}: {
+  id: string;
+  looks: [string, Outfit][];
+  viewBox?: string;
+  happy?: boolean;
+}) {
   return (
     <section id={id} className="bg-white p-3">
       <h2 className="mb-2 font-bold">{id}</h2>
       <div className="flex flex-wrap gap-2">
         {looks.map(([name, outfit], i) => (
           <div key={i} className="w-[170px]">
-            <DollSvg outfit={outfit} viewBox={viewBox} className="h-[190px] w-full rounded bg-pink-50" />
+            <DollSvg outfit={outfit} viewBox={viewBox} happy={happy} className="h-[190px] w-full rounded bg-pink-50" />
             <div className="text-center text-xs">{name}</div>
           </div>
         ))}
@@ -107,6 +117,19 @@ export default function Showcase() {
             shoes: 'hero',
           },
         ])}
+      />
+      {/* Hands in the air, with every sleeve and everything she can hold. */}
+      <Sheet
+        id="cheer"
+        happy
+        looks={[
+          ...THEMES.map((t, i): [string, Outfit] => [
+            t.name,
+            applyItem({ ...BARE, doll: DOLLS[i % DOLLS.length].id }, 'costume', t.id),
+          ]),
+          ['Bare', BARE],
+          ...SHIRTS.slice(1).map((s): [string, Outfit] => [s.name, { ...BARE, shirt: s.id, pants: 'cat' }]),
+        ]}
       />
       <Sheet id="barefoot" looks={PANTS.map((p) => [p.name, { ...BARE, pants: p.id }])} />
       <Sheet

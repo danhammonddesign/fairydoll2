@@ -6,7 +6,6 @@ import {
   HEAD,
   SHADOW,
   STAGE,
-  arms,
   bareleg,
   chest,
   ears,
@@ -16,8 +15,9 @@ import {
   shorts,
   vest,
 } from '../art/body';
-import { both } from '../art/ink';
-import { HAIR_STYLES, locks, type HairStyle } from '../art/hair';
+import { arms, cheer } from '../art/garments';
+import { both, limb } from '../art/ink';
+import { HAIR_STYLES, locks, tuck, type HairStyle } from '../art/hair';
 import { dollOf, findItem, paintOf } from '../data';
 import type { Item, Outfit, WearableId } from '../types';
 import { Art } from './Art';
@@ -26,10 +26,14 @@ interface Props {
   outfit: Outfit;
   viewBox?: string;
   className?: string;
+  /** Jumping for joy with her hands in the air. */
+  happy?: boolean;
 }
 
+const bareArms = (skin: string) => arms(['bare', skin], limb('M 252 396 C 230 424 214 442 206 466', skin));
+
 /** The whole doll as a stack of drawings, back to front. */
-function layers(outfit: Outfit): string[] {
+function layers(outfit: Outfit, happy = false): string[] {
   const doll = dollOf(outfit);
   const { skin, hair, naturalHair: own } = doll;
   const style: HairStyle = HAIR_STYLES[doll.hairStyle];
@@ -42,7 +46,7 @@ function layers(outfit: Outfit): string[] {
   const barefoot = outfit.shoes === 'none';
   const leggings = !wearingDress && pants?.legs?.(colorOf('pants'));
   const stockings = wearingDress && !barefoot && dress?.legs?.(colorOf('dress'));
-  const hand = (wearingDress ? dress : shirt)?.hand ?? 'bare';
+  const hand = happy ? 'up' : ((wearingDress ? dress : shirt)?.hand ?? 'bare');
 
   const art = (cat: WearableId, part: 'draw' | 'back' | 'front' = 'draw') =>
     worn(cat)?.[part]?.({ color: colorOf(cat), skin, hand }) ?? '';
@@ -52,16 +56,28 @@ function layers(outfit: Outfit): string[] {
 
   const clothes = wearingDress
     ? art('dress')
-    : (outfit.shirt === 'none' ? arms(skin) + chest(skin) : '') +
+    : (outfit.shirt === 'none' ? bareArms(skin) + chest(skin) : '') +
       // Leggings are too snug to have anything under them.
       (leggings ? '' : shorts) +
       vest +
       art('pants') +
       art('shirt');
 
+  const head = [
+    HEAD(ears(skin) + face(skin, doll.eye, !!style.open, { freckles: doll.freckles, ...makeup, happy })),
+    HEAD(
+      tuck(style.front(hair, skin, own), hat?.fit) +
+        // A hood is pulled on over the strands by her ears.
+        (style.locks && hat?.fit !== 'hood' ? locks(hair) : '') +
+        (hat?.draw ? '' : (style.top?.(hair) ?? '')) +
+        art('hat') +
+        (hat?.pins ?? ''),
+    ),
+  ];
+
   return [
     SHADOW,
-    HEAD(style.back(hair, hat?.fit, own)),
+    HEAD(tuck(style.back(hair, hat?.fit, own), hat?.fit)),
     BACK(art('accessory', 'back')),
     // Shoes go on before the clothes, so that hems drape over them.
     FEET(
@@ -69,23 +85,17 @@ function layers(outfit: Outfit): string[] {
         ? both(bareleg(skin, leggings || undefined))
         : legs(leggings || stockings || [skin]) + both(art('shoes')),
     ),
-    BODY(neck(skin) + clothes + art('accessory')),
-    HEAD(ears(skin) + face(skin, doll.eye, !!style.open, { freckles: doll.freckles, ...makeup })),
-    HEAD(
-      style.front(hair, skin, own) +
-        // A hood is pulled on over the strands by her ears.
-        (style.locks && hat?.fit !== 'hood' ? locks(hair) : '') +
-        (hat?.draw ? '' : (style.top?.(hair) ?? '')) +
-        art('hat') +
-        (hat?.pins ?? ''),
-    ),
+    // Her big head hides her shoulders, but not hands thrown in the air.
+    ...(happy
+      ? [BODY(neck(skin)), ...head, BODY(cheer(clothes) + art('accessory'))]
+      : [BODY(neck(skin) + clothes + art('accessory')), ...head]),
     BODY(art('accessory', 'front')),
   ];
 }
 
 export const DollSvg = memo(
-  forwardRef<SVGSVGElement, Props>(function DollSvg({ outfit, viewBox = STAGE, className }, ref) {
-    const drawing = useMemo(() => layers(outfit), [outfit]);
+  forwardRef<SVGSVGElement, Props>(function DollSvg({ outfit, viewBox = STAGE, className, happy }, ref) {
+    const drawing = useMemo(() => layers(outfit, happy), [outfit, happy]);
     return (
       <svg
         ref={ref}
@@ -95,9 +105,15 @@ export const DollSvg = memo(
         preserveAspectRatio="xMidYMid meet"
       >
         <g strokeLinejoin="round" strokeLinecap="round">
-          {drawing.map((svg, i) => (
-            <Art key={i} svg={svg} />
-          ))}
+          {/* Her shadow stays on the ground when she jumps. */}
+          <g className={happy ? 'cheer-shadow' : undefined}>
+            <Art svg={drawing[0]} />
+          </g>
+          <g className={happy ? 'cheer' : undefined}>
+            {drawing.slice(1).map((svg, i) => (
+              <Art key={i} svg={svg} />
+            ))}
+          </g>
         </g>
       </svg>
     );

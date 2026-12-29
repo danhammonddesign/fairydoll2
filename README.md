@@ -39,6 +39,7 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
 away the dress — the way a real dress-up box works. The **dice** dresses the same doll
 in a random costume, and the **disk** saves her, in the place she's standing, as a PNG.
+Saving a picture, or a look in the closet, sets her jumping with her hands in the air and confetti flying.
 The **speaker** turns on soft chimes; sound starts off.
 The **hanger** takes everything off, leaving the doll, her hair and the place as they are.
 

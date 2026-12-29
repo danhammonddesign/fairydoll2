@@ -12,6 +12,7 @@ export const HANDS = {
   long: [397, 505],
   overShort: [406, 482],
   overLong: [410, 504],
+  up: [558, 262],
 };
 export type HandSpot = keyof typeof HANDS;
 
@@ -21,9 +22,48 @@ export type HandSpot = keyof typeof HANDS;
 
 const hand = (x: number, y: number, skin: string) => (skin ? P(circ(x, y, 15.5), skin) : '');
 
+/** A sleeve, as told to `raised`: length, skin, colour, cuff, and stripes if any. */
+type Sleeve = [cut: 'long' | 'short' | 'bare', skin: string, color?: string, cuff?: string, stripe?: string];
+
+/** Both arms, from the left one, labelled so that `cheer` can swap them for raised ones. */
+export const arms = (sleeve: Sleeve, left: string) =>
+  `<g data-arms="${sleeve.map((s) => s ?? '').join()}">${both(left)}<!--/arms--></g>`;
+
+/** Her left arm thrown up beside her head, elbow bent. */
+function raised([cut, skin, c = '', cuff = '', stripe]: Sleeve): string {
+  const arm = limb('M 262 400 C 170 424 84 372 44 270', skin);
+  if (cut === 'bare') return arm;
+  if (cut === 'short') {
+    return (
+      arm +
+      P(
+        'M 271 377 C 236 390 196 384 158 352 C 138 362 112 398 108 424 C 152 448 212 448 256 430 Z',
+        c,
+        (stripe ? [238, 200].map((x) => F(`M ${x} 360 h 16 l -14 100 h -16 Z`, stripe)).join('') : '') +
+          F('M 158 340 L 182 372 Q 150 400 142 446 L 90 430 Z', cuff),
+      )
+    );
+  }
+  return (
+    hand(42, 262, skin) +
+    P(
+      'M 271 377 C 196 394 128 356 92 262 C 70 256 22 278 10 300 C 48 408 156 452 256 430 Z',
+      c,
+      F('M 96 250 L 108 296 Q 62 304 30 340 L 0 300 Z', cuff),
+    ) +
+    L('M 120 372 C 142 396 166 408 192 414', dk(c, 0.42), 3)
+  );
+}
+/** The same drawing with her hands in the air. */
+export const cheer = (art: string) =>
+  art.replace(/<g data-arms="(.*?)">.*?<!--\/arms--><\/g>/gs, (_, sleeve: string) =>
+    both(`<g class="arm">${raised(sleeve.split(',') as Sleeve)}</g>`),
+  );
+
 /** Long bell sleeves, tucked behind a loose top. */
 export const bellL = (skin: string, c: string, cuff?: string) =>
-  both(
+  arms(
+    ['long', skin, c, cuff || dk(c, 0.17)],
     hand(204, 505, skin) +
       P(
         'M 278 377 C 244 384 190 438 164 478 C 158 494 176 503 198 503 C 224 503 242 497 250 485 L 290 410 Z',
@@ -34,7 +74,8 @@ export const bellL = (skin: string, c: string, cuff?: string) =>
   );
 /** Short ones. `inside` can add stripes. */
 export const bellS = (skin: string, c: string, trim?: string, inside = '') =>
-  both(
+  arms(
+    ['short', skin, c, trim || dk(c, 0.17), inside && trim],
     limb('M 234 424 C 222 448 212 462 206 480', skin) +
       P(
         'M 278 377 C 246 383 204 414 180 448 C 175 463 194 471 216 471 C 238 471 252 465 258 455 L 290 410 Z',
@@ -44,7 +85,8 @@ export const bellS = (skin: string, c: string, trim?: string, inside = '') =>
   );
 /** Long bell sleeves hanging over a draped dress, leaving its front clear. */
 export const overL = (skin: string, c: string, cuff?: string) =>
-  both(
+  arms(
+    ['long', skin, c, cuff || dk(c, 0.17)],
     hand(192, 503, skin) +
       P(
         'M 274 377 C 240 384 182 438 154 478 C 148 494 166 503 188 503 C 212 503 228 497 235 486 L 268 402 Z',
@@ -54,7 +96,8 @@ export const overL = (skin: string, c: string, cuff?: string) =>
       L('M 230 424 C 218 444 210 460 205 474', dk(c, 0.42), 3),
   );
 export const overS = (skin: string, c: string, trim?: string) =>
-  both(
+  arms(
+    ['short', skin, c, trim || dk(c, 0.17)],
     limb('M 224 424 C 212 448 202 462 196 480', skin) +
       P(
         'M 274 377 C 242 383 196 414 170 448 C 165 463 184 471 206 471 C 226 471 238 465 243 456 L 268 402 Z',

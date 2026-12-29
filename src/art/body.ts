@@ -1,5 +1,5 @@
 import { C, INK, dk } from './palette';
-import { F, L, P, at, both, circ, ellipse, fit, flip, idFor, limb } from './ink';
+import { F, L, P, at, both, circ, ellipse, fit, flip, idFor } from './ink';
 import { HEART } from './motifs';
 
 // ---------------------------------------------------------------------------
@@ -29,7 +29,6 @@ export const SHADOW = ellipse(300, 642, 154, 11, INK, 0.17);
 
 export const neck = (skin: string) =>
   P('M 286 335 V 390 H 314 V 335 Z', skin, F('M 270 330 H 330 V 374 H 270 Z', dk(skin, 0.25)));
-export const arms = (skin: string) => both(limb('M 252 396 C 230 424 214 442 206 466', skin));
 export const chest = (skin: string) => P('M 270 376 H 330 L 344 470 H 256 Z', skin);
 /** Underclothes, for when she has no top or no bottoms on. */
 export const vest =
@@ -117,6 +116,15 @@ export const eye = (color: string, mirror = false) => {
   );
 };
 
+/** Her left eye squeezed shut with joy. */
+const JOY = L('M 200 300 C 208 262 266 262 276 300', INK, 9) + L('M 204 288 L 189 285 M 210 276 L 197 268', INK, 6);
+const GRIN = P(
+  'M 281 326 Q 300 332 319 326 Q 320 353 300 353 Q 280 353 281 326 Z',
+  '#8E3734',
+  ellipse(300, 353, 14, 10, '#EF8E8A'),
+  4,
+);
+
 const MOUTH = {
   smile: 'M 288 331 Q 300 342 312 331',
   pout: 'M 291 337 Q 300 327 309 337',
@@ -129,6 +137,8 @@ export interface FaceLook {
   blush?: string;
   freckles?: boolean;
   lip?: string;
+  /** Cheering: eyes squeezed shut and a big grin. */
+  happy?: boolean;
   /** Drawn under her eyes, like eyeshadow. */
   under?: string;
   /** Drawn over them, like whiskers. */
@@ -137,9 +147,13 @@ export interface FaceLook {
 
 const BLUSH = '#E8604F';
 const cheeks = (blush = BLUSH) => `<g opacity=".55">${both(ellipse(229, 336, 25, 10, blush))}</g>`;
-const features = (skin: string, eyes: string, { mouth = 'smile', lip, under = '', over = '' }: FaceLook) =>
+const features = (skin: string, eyes: string, { mouth = 'smile', lip, happy, under = '', over = '' }: FaceLook) =>
   L('M 295 311 Q 300 306 305 311', dk(skin, 0.42), 3.5) +
-  (lip ? F('M 288 332 Q 294 325 300 329 Q 306 325 312 332 Q 300 346 288 332 Z', lip) : L(MOUTH[mouth], '#7A2F2C', 4)) +
+  (happy
+    ? GRIN
+    : lip
+      ? F('M 288 332 Q 294 325 300 329 Q 306 325 312 332 Q 300 346 288 332 Z', lip)
+      : L(MOUTH[mouth], '#7A2F2C', 4)) +
   under +
   eyes +
   over;
@@ -153,7 +167,7 @@ export const face = (skin: string, eyes: string, open: boolean, look: FaceLook =
       (look.freckles
         ? both(ellipse(284, 303, 2.2, 2.2, dk(skin, 0.42)) + ellipse(290, 297, 2.2, 2.2, dk(skin, 0.42)))
         : ''),
-  ) + features(skin, eye(eyes) + flip(eye(eyes, true)), look);
+  ) + features(skin, look.happy ? both(JOY) : eye(eyes) + flip(eye(eyes, true)), look);
 
 /** Makeup up close, on skin that fills the frame, with her eyes shut to show it off. */
 export const closeUp = (skin: string, look: FaceLook = {}) =>

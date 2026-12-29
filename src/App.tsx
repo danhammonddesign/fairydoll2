@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Closet } from './components/Closet';
+import { Confetti } from './components/Confetti';
 import { DollSvg } from './components/DollSvg';
 import { Dots } from './components/Dots';
 import { Icon } from './components/Icon';
@@ -42,7 +44,12 @@ import type { CategoryId, Item, Outfit } from './types';
 /** The round buttons in the top corners. */
 const CORNER =
   'tap grid h-12 w-12 place-items-center rounded-full bg-white/90 shadow-lg ring-2 ring-pink-200 tablet:h-16 tablet:w-16';
+/** Effects drawn over the doll, at the same size as her. */
+const OVER_DOLL = 'pointer-events-none absolute inset-0 h-full w-full p-3 roomy:p-6 tablet:p-6';
 const CORNER_ICON = 'h-7 w-7 tablet:h-10 tablet:w-10';
+
+/** How long the cheer in index.css takes, confetti and all. */
+const PARTY_MS = 2600;
 
 /** How many taps Undo can take back. */
 const UNDO_STEPS = 50;
@@ -56,6 +63,8 @@ export default function App() {
   const [cheer, setCheer] = useState<{ text: string; icon: keyof typeof BUTTON_ICONS } | null>(null);
   /** The latest burst of stars; a new id plays it again. */
   const [burst, setBurst] = useState<{ id: number; at: CategoryId } | null>(null);
+  /** Set while she jumps for joy; a new number starts it again. */
+  const [party, setParty] = useState<number | null>(null);
   /** Bumped by Surprise and Undo, so the tray also moves to the new pick. */
   const [rolls, setRolls] = useState(0);
   const [closet, setCloset] = useState(loadCloset);
@@ -63,6 +72,7 @@ export default function App() {
   const stageRef = useRef<SVGSVGElement>(null);
   const sceneRef = useRef<SVGSVGElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
+  const partyTimer = useRef<number | undefined>(undefined);
   const cheerTimer = useRef<number | undefined>(undefined);
 
   const category = CATEGORIES.find((c) => c.id === active)!;
@@ -135,7 +145,7 @@ export default function App() {
       play('tap');
       flash('The closet is full!', 'heart');
     } else {
-      play('tada');
+      celebrate();
       setCloset([lookFrom(outfit), ...closet]);
       setRolls((n) => n + 1);
       flash('In the closet!', 'heart');
@@ -154,7 +164,17 @@ export default function App() {
     cheerTimer.current = window.setTimeout(() => setCheer(null), 1600);
   }
 
+  /** Hands in the air and confetti, for a doll that's been saved. */
+  function celebrate() {
+    play('tada');
+    setParty((n) => (n ?? 0) + 1);
+    window.clearTimeout(partyTimer.current);
+    partyTimer.current = window.setTimeout(() => setParty(null), PARTY_MS);
+  }
+
   async function save() {
+    // Back to standing still first, if she's still celebrating the last one.
+    flushSync(() => setParty(null));
     if (!stageRef.current || !sceneRef.current) return;
     const result = await savePicture(
       [sceneRef.current, stageRef.current],
@@ -162,7 +182,7 @@ export default function App() {
       `${dollOf(outfit).name}-dressup.png`,
     );
     if (result === 'saved') {
-      play('tada');
+      celebrate();
       flash('Saved!', 'save');
     }
     if (result === 'failed') flash('Could not save', 'sad');
@@ -220,24 +240,23 @@ export default function App() {
         </div>
 
         <div className="sway relative h-full w-full">
+          {party && <Confetti key={`back${party}`} behind className={OVER_DOLL} />}
           <DollSvg
+            // A new cheer starts from the beginning.
+            key={`doll${party ?? ''}`}
             ref={stageRef}
             outfit={outfit}
+            happy={!!party}
             className="alive overflow-visible h-full w-full p-3 roomy:p-6 tablet:p-6 drop-shadow-xl"
           />
-          {burst && (
-            <Sparkles
-              key={burst.id}
-              at={burst.at}
-              className="pointer-events-none absolute inset-0 h-full w-full p-3 roomy:p-6 tablet:p-6"
-            />
-          )}
+          {party && <Confetti key={`front${party}`} className={OVER_DOLL} />}
+          {burst && <Sparkles key={`burst${burst.id}`} at={burst.at} className={OVER_DOLL} />}
         </div>
 
         <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRAIN }} aria-hidden />
 
         {cheer && (
-          <div className="pop absolute top-1/4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 whitespace-nowrap rounded-full bg-white/95 px-6 py-2 text-xl font-extrabold text-pink-500 shadow-lg ring-2 ring-pink-200">
+          <div className="pop absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 whitespace-nowrap rounded-full bg-white/95 px-6 py-2 text-xl font-extrabold text-pink-500 shadow-lg ring-2 ring-pink-200">
             {cheer.text}
             <Icon art={BUTTON_ICONS[cheer.icon]} className="h-7 w-7" />
           </div>
@@ -273,13 +292,23 @@ export default function App() {
           })}
         </div>
 
+        {/* colours */}
         {active === 'hair' && (
           <Dots
             label="Hair colour"
             colors={HAIR_COLORS}
             own={doll.hairStyle === 'rainbow' ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : doll.naturalHair}
             value={hairPaintOf(outfit) ?? null}
-            small
+            onPick={repaint}
+          />
+        )}
+        {isWearable(active) && (
+          <Dots
+            label="Colour"
+            colors={PAINTS}
+            own={worn?.color ?? '#FFF8EE'}
+            value={paintOf(outfit, active) ?? null}
+            disabled={!worn}
             onPick={repaint}
           />
         )}
@@ -333,20 +362,6 @@ export default function App() {
             ))
           )}
         </div>
-
-        {/* colours */}
-        {isWearable(active) &&
-          (worn ? (
-            <Dots
-              label="Colour"
-              colors={PAINTS}
-              own={worn.color}
-              value={paintOf(outfit, active) ?? null}
-              onPick={repaint}
-            />
-          ) : (
-            <div className="h-[var(--paint)] shrink-0" />
-          ))}
       </section>
     </div>
   );

@@ -25,6 +25,12 @@ export interface HairStyle {
   locks?: boolean;
 }
 
+/** Tuck hair under a brim: nothing shows above it, beside the crown of the hat. */
+export const tuck = (art: string, hat?: HatFit) =>
+  hat === 'brim' && art
+    ? `<clipPath id="brim"><path d="M -100 158 H 700 V 700 H -100 Z"/></clipPath><g clip-path="url(#brim)">${art}</g>`
+    : art;
+
 const covers = (hat?: HatFit) => hat === 'brim' || hat === 'hood';
 
 // ------------------------------------------------------------------- fringes

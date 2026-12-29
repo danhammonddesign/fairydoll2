@@ -10,12 +10,13 @@ interface Props {
   own: string;
   /** The colour picked, or null for its own. */
   value: string | null;
-  small?: boolean;
+  /** Nothing on to colour yet: shown, but faded. */
+  disabled?: boolean;
   onPick: (color: string | null) => void;
 }
 
 /** A row of paint dots. The first one puts the original colour back. */
-export function Dots({ label, colors, own, value, small = false, onPick }: Props) {
+export function Dots({ label, colors, own, value, disabled = false, onPick }: Props) {
   const row = useRef<HTMLDivElement>(null);
 
   // Start at the colour that's on, rather than leaving it off the end.
@@ -26,16 +27,20 @@ export function Dots({ label, colors, own, value, small = false, onPick }: Props
   }, [own]);
 
   return (
-    <div ref={row} className="no-bar flex h-[var(--paint)] shrink-0 items-center gap-2 overflow-x-auto">
+    <div
+      ref={row}
+      className={`no-bar flex h-[var(--paint)] shrink-0 items-center gap-2 overflow-x-auto transition-opacity ${disabled ? 'opacity-40' : ''}`}
+    >
       <Icon art={BUTTON_ICONS.paint} className="h-7 w-7 shrink-0 tablet:h-9 tablet:w-9" />
       {[{ name: '', color: null }, ...colors].map(({ name, color }) => (
         <button
           key={color ?? 'own'}
           onClick={() => onPick(color)}
+          disabled={disabled}
           aria-label={color ? `${label} ${name}` : `Original ${label.toLowerCase()}`}
-          aria-pressed={value === color}
-          className={`tap grid ${small ? 'h-8 w-8 border-[3px]' : 'h-9 w-9 border-4'} shrink-0 place-items-center rounded-full shadow tablet:h-12 tablet:w-12 ${
-            value === color ? 'border-pink-500' : 'border-white'
+          aria-pressed={!disabled && value === color}
+          className={`tap grid h-8 w-8 border-[3px] shrink-0 place-items-center rounded-full shadow tablet:h-12 tablet:w-12 ${
+            !disabled && value === color ? 'border-pink-500' : 'border-white'
           }`}
           style={{ background: color ?? own }}
         >
