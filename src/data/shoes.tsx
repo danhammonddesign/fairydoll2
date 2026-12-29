@@ -191,9 +191,14 @@ export const SHOES: Item[] = [
     draw: ({ color }) =>
       pair(
         <g>
-          <path d="M 100 400 C 92 406 96 416 110 416 L 140 416 C 148 412 148 396 140 392 Z" fill={color} {...S} />
-          <path d="M 138 414 L 138 428 L 148 428 L 146 412 Z" fill={p.trim} {...S} />
-          <Motif kind={p.motif} x={120} y={400} r={11} color={p.gem} width={2.4} />
+          {/* Sole and heel in one piece, with a little arch between them. */}
+          <path
+            d="M 102 408 L 147 408 L 147 427 L 134 427 Q 134 418 126 420 Q 120 427 108 427 C 95 427 94 414 102 408 Z"
+            fill={p.trim}
+            {...S}
+          />
+          <path d="M 108 394 C 95 398 94 412 106 415 L 142 415 C 150 412 150 396 144 391 Q 127 403 108 394 Z" fill={color} {...S} />
+          <Motif kind={p.motif} x={123} y={402} r={10} color={p.gem} width={2.4} />
         </g>,
       ),
   })),

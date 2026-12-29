@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { Body, Face, STAGE } from '../art/body';
+import { Body, Face, STAGE, Shorts, Vest } from '../art/body';
 import { HAIR_STYLES } from '../art/hair';
 import { dollOf, findItem, paintOf } from '../data';
 import type { Outfit, WearableId } from '../types';
@@ -12,7 +12,8 @@ interface Props {
 
 /**
  * Draws the whole doll. Every category is one layer, stacked back to front:
- * wings → hair → body → face → makeup → shoes → clothes → hair → hat → extras.
+ * wings → hair → body → face → makeup → shoes → underclothes → clothes → hair →
+ * hat → extras.
  */
 export const DollSvg = forwardRef<SVGSVGElement, Props>(function DollSvg(
   { outfit, viewBox = STAGE, className },
@@ -54,9 +55,16 @@ export const DollSvg = forwardRef<SVGSVGElement, Props>(function DollSvg(
             the ankle, which keeps the shoes in view. */}
         {layer('shoes')}
 
-        {!wearingDress && layer('pants')}
-        {!wearingDress && layer('shirt')}
-        {wearingDress && layer('dress')}
+        {wearingDress ? (
+          layer('dress')
+        ) : (
+          <>
+            {outfit.pants === 'none' && <Shorts />}
+            {outfit.shirt === 'none' && <Vest />}
+            {layer('pants')}
+            {layer('shirt')}
+          </>
+        )}
 
         {hair.front(doll.hair)}
         {layer('hat')}

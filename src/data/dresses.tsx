@@ -11,7 +11,7 @@ import {
   raggedHem,
   scallopBand,
 } from '../art/garments';
-import { Motif } from '../art/motifs';
+import { Carrot, Motif } from '../art/motifs';
 import { OUTLINE, shade } from '../art/palette';
 import { bolt, heartPath, paw, shell, starPoints } from '../art/shapes';
 import type { Item } from '../types';
@@ -261,7 +261,7 @@ export const DRESSES: Item[] = [
         <path d="M 144 190 C 122 176 108 188 118 202 C 128 212 142 202 146 194 Z" fill="#FFB3CB" {...S} strokeWidth={4} />
         <path d="M 156 190 C 178 176 192 188 182 202 C 172 212 158 202 154 194 Z" fill="#FFB3CB" {...S} strokeWidth={4} />
         <circle cx={150} cy={195} r={9} fill="#FF8FB1" {...S} strokeWidth={3.5} />
-        <circle cx={150} cy={314} r={24} fill={shade(color, -6)} {...S} />
+        <Carrot x={150} y={290} s={1.05} />
         <path d="M 84 324 q 22 16 44 0 q 22 16 44 0 q 20 14 42 -2" fill="none" stroke="#FFB3CB" strokeWidth={6} strokeLinecap="round" />
       </g>
     ),

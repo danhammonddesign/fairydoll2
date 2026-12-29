@@ -1,5 +1,5 @@
 import { Hips, Legs, S, SKIRT, Waistband, bell, raggedHem } from '../art/garments';
-import { Motif } from '../art/motifs';
+import { Carrot, Motif } from '../art/motifs';
 import { OUTLINE, shade } from '../art/palette';
 import { bolt, paw, starPoints } from '../art/shapes';
 import type { Item } from '../types';
@@ -53,10 +53,10 @@ export const PANTS: Item[] = [
     color: '#3A3040',
     draw: ({ color }) => (
       <g>
-        <Legs color={color} width={28} />
+        <Legs color={color} width={30} />
         <Hips color={color} />
-        <path d={paw(130, 322, 13)} fill="#FF8FB1" stroke={OUTLINE} strokeWidth={2.6} />
-        <path d={paw(170, 352, 13)} fill="#FF8FB1" stroke={OUTLINE} strokeWidth={2.6} />
+        <path d={paw(127.5, 326, 10)} fill="#FF8FB1" stroke={OUTLINE} strokeWidth={2.6} />
+        <path d={paw(172.5, 350, 10)} fill="#FF8FB1" stroke={OUTLINE} strokeWidth={2.6} />
         <path d="M 104 266 L 196 266" stroke="#FF8FB1" strokeWidth={6} strokeLinecap="round" />
       </g>
     ),
@@ -216,7 +216,7 @@ export const PANTS: Item[] = [
       <g>
         <Legs color={color} width={40} short />
         <Hips color={color} />
-        <circle cx={150} cy={318} r={22} fill={shade(color, -6)} {...S} />
+        <Carrot x={174} y={310} s={0.75} />
         <path d="M 112 330 q 18 12 36 2" fill="none" stroke="#FFB3CB" strokeWidth={6} strokeLinecap="round" />
         <path d="M 152 332 q 18 10 36 -2" fill="none" stroke="#FFB3CB" strokeWidth={6} strokeLinecap="round" />
         <path d="M 104 264 L 196 264" stroke="#FFB3CB" strokeWidth={7} strokeLinecap="round" />
@@ -231,7 +231,7 @@ export const PANTS: Item[] = [
     color: '#4B3B77',
     draw: ({ color }) => (
       <g>
-        <Legs color={color} width={28} />
+        <Legs color={color} width={30} />
         <Hips color={color} />
         {[
           [130, 312],

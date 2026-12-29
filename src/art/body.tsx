@@ -69,6 +69,37 @@ export function Body({ skin }: { skin: string }) {
   );
 }
 
+const UNDER = { fill: '#FFFFFF', stroke: OUTLINE, strokeWidth: 5, strokeLinejoin: 'round' as const };
+
+/** Undershirt, for when she has no top on. */
+export function Vest() {
+  return (
+    <g>
+      <path
+        d="M 121 175 C 108 186 105 212 113 238 C 106 250 105 262 107 274 L 193 274 C 195 262 194 250 187 238
+           C 195 212 192 186 179 175 L 167 172 C 166 196 134 196 133 172 Z"
+        {...UNDER}
+      />
+      <path d="M 133 180 C 137 199 163 199 167 180" fill="none" stroke="#FFB3CB" strokeWidth={5} strokeLinecap="round" />
+      <path d="M 150 203 l -9 -5 v 10 Z M 150 203 l 9 -5 v 10 Z" fill="#FF9FC4" stroke={OUTLINE} strokeWidth={2.4} strokeLinejoin="round" />
+    </g>
+  );
+}
+
+/** Little shorts, for when she has no bottoms on. */
+export function Shorts() {
+  return (
+    <g>
+      <path
+        d="M 106 260 L 194 260 C 198 280 198 300 196 318 Q 175 325 154 318 L 150 298 L 146 318 Q 125 325 104 318
+           C 102 300 102 280 106 260 Z"
+        {...UNDER}
+      />
+      <path d="M 108 310 Q 126 316 143 310 M 157 310 Q 174 316 192 310" fill="none" stroke="#FFB3CB" strokeWidth={5} strokeLinecap="round" />
+    </g>
+  );
+}
+
 const EYE_L = 126;
 const EYE_R = 174;
 const EYE_Y = 108;

@@ -98,13 +98,13 @@ export function flame(cx: number, cy: number, s: number): string {
   );
 }
 
-/** A rolling wave crest. */
+/** A curling wave, tip rolling over to the right. */
 export function wave(cx: number, cy: number, s: number): string {
+  const p = (x: number, y: number) => `${(cx + x * s).toFixed(1)} ${(cy + y * s).toFixed(1)}`;
   return (
-    `M ${cx - s} ${cy + s * 0.4} C ${cx - s * 0.8} ${cy - s * 0.5} ${cx - s * 0.1} ${cy - s * 0.8} ${cx + s * 0.2} ${
-      cy - s * 0.2
-    } C ${cx + s * 0.4} ${cy + s * 0.2} ${cx + s * 0.7} ${cy + s * 0.1} ${cx + s} ${cy - s * 0.3} ` +
-    `L ${cx + s} ${cy + s * 0.6} L ${cx - s} ${cy + s * 0.6} Z`
+    `M ${p(-1.05, 0.75)} C ${p(-0.95, -0.35)} ${p(-0.45, -1)} ${p(0.2, -0.95)} ` +
+    `C ${p(0.85, -0.9)} ${p(1.1, -0.35)} ${p(0.8, 0.1)} C ${p(0.72, -0.25)} ${p(0.35, -0.4)} ${p(0.12, -0.15)} ` +
+    `C ${p(-0.1, 0.15)} ${p(0.25, 0.5)} ${p(1.05, 0.35)} L ${p(1.05, 0.75)} Z`
   );
 }
 
@@ -119,15 +119,12 @@ export function moon(cx: number, cy: number, r: number): string {
   return `M ${tipX} ${cy - tipY} A ${r} ${r} 0 1 0 ${tipX} ${cy + tipY} A ${inner} ${inner} 0 1 1 ${tipX} ${cy - tipY} Z`;
 }
 
+/** Five round petals as one outline, so no lines cross in the middle. */
 export function flower(cx: number, cy: number, r: number): string {
-  let d = '';
-  for (let i = 0; i < 5; i++) {
-    const a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-    const px = cx + Math.cos(a) * r;
-    const py = cy + Math.sin(a) * r;
-    d += `M ${cx} ${cy} Q ${px + Math.cos(a - 1) * r * 0.8} ${py + Math.sin(a - 1) * r * 0.8} ${px} ${py} Q ${
-      px + Math.cos(a + 1) * r * 0.8
-    } ${py + Math.sin(a + 1) * r * 0.8} ${cx} ${cy} `;
-  }
-  return d;
+  const dip = (i: number) => {
+    const a = (Math.PI * 2 * (i - 0.5)) / 5 - Math.PI / 2;
+    return `${(cx + Math.cos(a) * r * 0.62).toFixed(1)} ${(cy + Math.sin(a) * r * 0.62).toFixed(1)}`;
+  };
+  const petal = (r * 0.42).toFixed(1);
+  return `M ${dip(0)} ${[1, 2, 3, 4, 5].map((i) => `A ${petal} ${petal} 0 1 1 ${dip(i)}`).join(' ')} Z`;
 }

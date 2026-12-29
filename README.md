@@ -53,8 +53,8 @@ or downloaded at runtime, so outfits change instantly and the game works
 offline.
 
 Layers stack back-to-front in `src/components/DollSvg.tsx`:
-wings → back hair → body → face → makeup → shoes → clothes → front hair → hat →
-front accessories.
+wings → back hair → body → face → makeup → shoes → underclothes → clothes → front
+hair → hat → front accessories.
 
 - `src/art/` — palette, shape and motif helpers, body and hair art, and
   `garments.tsx`: the shared sleeves, skirts, bodices and boots every costume

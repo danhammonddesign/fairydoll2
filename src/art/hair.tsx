@@ -5,20 +5,54 @@ import { OUTLINE, shade } from './palette';
 // sits on top of the head. Both share the same skull arc so every style
 // reads as the same doll underneath.
 
-const CAP = 'M 92 104 A 58 62 0 0 1 208 104';
+const CAP = 'M 89 106 A 61 69 0 0 1 211 106';
 
 /** A long fall of hair behind the body, ending at `bottom`. */
 const sweep = (bottom: number, flare = 8) =>
-  `M 94 100 C 94 46 206 46 206 100 C ${206 + flare} 180 ${204 + flare} ${bottom - 40} ${
-    198 + flare * 0.6
-  } ${bottom} Q 150 ${bottom + 18} ${102 - flare * 0.6} ${bottom} C ${96 - flare} ${
+  `M 89 102 C 88 40 212 40 211 102 C ${210 + flare} 180 ${207 + flare} ${bottom - 40} ${
+    200 + flare * 0.6
+  } ${bottom} Q 150 ${bottom + 18} ${100 - flare * 0.6} ${bottom} C ${93 - flare} ${
     bottom - 40
-  } ${94 - flare} 180 94 100 Z`;
+  } ${90 - flare} 180 89 102 Z`;
 
-const BANGS_STRAIGHT = `${CAP} L 206 90 C 190 80 178 94 164 86 C 154 96 146 86 136 92 C 124 84 108 82 94 90 Z`;
-const BANGS_SIDE = `${CAP} L 205 94 C 176 104 146 98 118 86 C 106 82 97 90 94 96 Z`;
-const BANGS_CURTAIN = `${CAP} L 205 94 C 204 76 186 62 158 74 Q 150 80 142 74 C 114 62 96 76 95 94 Z`;
-const BANGS_WISPY = `${CAP} L 205 86 C 192 96 180 82 168 92 C 156 82 144 96 132 88 C 120 96 106 82 95 86 Z`;
+const BANGS_STRAIGHT = `${CAP} L 206 92 C 190 82 178 96 164 88 C 154 98 146 88 136 94 C 124 86 108 84 94 92 Z`;
+const BANGS_SIDE = `${CAP} L 205 96 C 176 106 146 100 118 88 C 106 84 97 92 94 98 Z`;
+const BANGS_WISPY = `${CAP} L 205 88 C 192 98 180 84 168 94 C 156 84 144 98 132 90 C 120 98 106 84 95 88 Z`;
+
+/**
+ * Parted in the middle and tucked down past the cheeks. The locks matter: they
+ * are what still shows when a crown covers the top of the head.
+ */
+const BANGS_CURTAIN =
+  'M 91 150 C 80 126 84 104 90 92 C 98 22 202 22 210 92 C 216 104 220 126 209 150 ' +
+  'C 199 142 200 126 199 114 C 198 88 178 70 153 52 Q 150 49 147 52 C 122 70 102 88 101 114 C 100 126 101 142 91 150 Z';
+
+/** One loose strand in front of the ear, hanging to `bottom`. Left side. */
+const lock = (bottom: number) =>
+  `M 92 90 C 82 ${bottom - 44} 80 ${bottom - 20} 91 ${bottom} C 102 ${bottom - 18} 101 ${bottom - 40} 106 92 Z`;
+
+/** The strand on both sides, drawn under the fringe so its top is hidden. */
+function Locks({ color, bottom }: { color: string; bottom: number }) {
+  return (
+    <g>
+      <path d={lock(bottom)} fill={color} {...S} />
+      <path d={lock(bottom)} transform="translate(300 0) scale(-1 1)" fill={color} {...S} />
+    </g>
+  );
+}
+
+/** A soft highlight across the crown of the head. */
+function Shine({ color }: { color: string }) {
+  return (
+    <path
+      d="M 112 66 Q 122 52 138 47"
+      fill="none"
+      stroke={shade(color, 14)}
+      strokeWidth={6}
+      strokeLinecap="round"
+    />
+  );
+}
 
 /** A rope of hair: overlapping blobs that read as a braid. */
 function Braid({ x, y, n, w, color }: { x: number; y: number; n: number; w: number; color: string }) {
@@ -61,25 +95,43 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
         />
       </g>
     ),
-    front: (c) => <path d={BANGS_CURTAIN} fill={c} {...S} />,
+    front: (c) => (
+      <g>
+        <path d={BANGS_CURTAIN} fill={c} {...S} />
+        <Shine color={c} />
+      </g>
+    ),
   },
 
   longStraight: {
     back: (c) => <path d={sweep(348, 4)} fill={shade(c, -8)} {...S} />,
-    front: (c) => <path d={BANGS_STRAIGHT} fill={c} {...S} />,
+    front: (c) => (
+      <g>
+        <Locks color={c} bottom={168} />
+        <path d={BANGS_STRAIGHT} fill={c} {...S} />
+        <Shine color={c} />
+      </g>
+    ),
   },
 
   bob: {
     back: (c) => <path d={sweep(178, 14)} fill={shade(c, -8)} {...S} />,
-    front: (c) => <path d={BANGS_STRAIGHT} fill={c} {...S} />,
+    front: (c) => (
+      <g>
+        <Locks color={c} bottom={156} />
+        <path d={BANGS_STRAIGHT} fill={c} {...S} />
+        <Shine color={c} />
+      </g>
+    ),
   },
 
   pixie: {
     back: (c) => <path d={sweep(132, 2)} fill={shade(c, -8)} {...S} />,
     front: (c) => (
       <g>
+        <Locks color={c} bottom={138} />
         <path d={BANGS_WISPY} fill={c} {...S} />
-        <path d="M 96 96 q -14 26 -4 44" fill="none" stroke={c} strokeWidth={11} strokeLinecap="round" />
+        <Shine color={c} />
       </g>
     ),
   },
@@ -95,6 +147,7 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
     front: (c) => (
       <g>
         <path d={BANGS_STRAIGHT} fill={c} {...S} />
+        <Shine color={c} />
         <circle cx={88} cy={118} r={13} fill="#FF7FA8" {...S} />
         <circle cx={212} cy={118} r={13} fill="#FF7FA8" {...S} />
       </g>
@@ -115,6 +168,7 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
     front: (c) => (
       <g>
         <path d={BANGS_SIDE} fill={c} {...S} />
+        <Shine color={c} />
         <circle cx={204} cy={104} r={12} fill="#FFD166" {...S} />
       </g>
     ),
@@ -140,7 +194,12 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
         <circle cx={150} cy={92} r={78} fill={shade(c, -6)} />
       </g>
     ),
-    front: (c) => <path d={BANGS_WISPY} fill={c} {...S} />,
+    front: (c) => (
+      <g>
+        <path d={BANGS_WISPY} fill={c} {...S} />
+        <Shine color={c} />
+      </g>
+    ),
   },
 
   braids: {
@@ -154,6 +213,7 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
     front: (c) => (
       <g>
         <path d={BANGS_STRAIGHT} fill={c} {...S} />
+        <Shine color={c} />
         <circle cx={84} cy={302} r={10} fill="#FF7FA8" {...S} />
         <circle cx={216} cy={302} r={10} fill="#FF7FA8" {...S} />
       </g>
@@ -165,6 +225,7 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
     front: (c) => (
       <g>
         <path d={BANGS_SIDE} fill={c} {...S} />
+        <Shine color={c} />
         <Braid x={96} y={140} n={9} w={24} color={shade(c, -4)} />
         <circle cx={96} cy={330} r={11} fill="#B98CFF" {...S} />
       </g>
@@ -177,7 +238,9 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
       <g>
         <circle cx={96} cy={48} r={30} fill={shade(c, -4)} {...S} />
         <circle cx={204} cy={48} r={30} fill={shade(c, -4)} {...S} />
+        <Locks color={c} bottom={146} />
         <path d={BANGS_STRAIGHT} fill={c} {...S} />
+        <Shine color={c} />
         <circle cx={96} cy={48} r={13} fill="none" stroke={shade(c, -22)} strokeWidth={4} />
         <circle cx={204} cy={48} r={13} fill="none" stroke={shade(c, -22)} strokeWidth={4} />
       </g>
@@ -188,12 +251,12 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
     back: (c) => <path d={sweep(146, 4)} fill={shade(c, -8)} {...S} />,
     front: (c) => (
       <g>
-        <circle cx={150} cy={34} r={31} fill={shade(c, -4)} {...S} />
+        <circle cx={150} cy={30} r={31} fill={shade(c, -4)} {...S} />
+        <Locks color={c} bottom={160} />
         <path d={BANGS_WISPY} fill={c} {...S} />
-        <path d="M 94 100 q -16 34 -6 58" fill="none" stroke={c} strokeWidth={11} strokeLinecap="round" />
-        <path d="M 206 100 q 16 34 6 58" fill="none" stroke={c} strokeWidth={11} strokeLinecap="round" />
+        <Shine color={c} />
         <path
-          d="M 132 30 q 18 -14 36 0"
+          d="M 132 24 q 18 -14 36 0"
           fill="none"
           stroke={shade(c, -20)}
           strokeWidth={4.5}
@@ -219,6 +282,7 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
     front: (c) => (
       <g>
         <path d={BANGS_CURTAIN} fill={c} {...S} />
+        <Shine color={c} />
         <path d="M 150 42 C 116 30 104 60 128 62 C 140 62 148 54 150 44 Z" fill={shade(c, -4)} {...S} />
         <path d="M 150 42 C 184 30 196 60 172 62 C 160 62 152 54 150 44 Z" fill={shade(c, -4)} {...S} />
         <circle cx={150} cy={48} r={8} fill="#FF7FA8" {...S} />
