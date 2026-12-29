@@ -81,6 +81,7 @@ export const HATS: Item[] = [
     id: 'witch',
     name: 'Witch Hat',
     theme: 'witch',
+    frame: '82 3 436 192',
     color: '#7F6299',
     fit: 'brim',
     draw: ({ color }) =>
@@ -110,6 +111,7 @@ export const HATS: Item[] = [
     id: 'fairy',
     name: 'Flower Crown',
     theme: 'fairy',
+    frame: '164 94 272 113',
     color: C.pink,
     fit: 'crown',
     draw: ({ color }) =>
@@ -127,6 +129,7 @@ export const HATS: Item[] = [
     id: 'cat',
     name: 'Kitty Hood',
     theme: 'cat',
+    frame: '90 49 420 313',
     color: C.black,
     fit: 'hood',
     draw: ({ color }) =>
@@ -149,6 +152,7 @@ export const HATS: Item[] = [
     id: 'dog',
     name: 'Puppy Hood',
     theme: 'dog',
+    frame: '54 84 492 272',
     color: '#A9714B',
     fit: 'hood',
     draw: ({ color }) =>
@@ -164,6 +168,7 @@ export const HATS: Item[] = [
     id: 'gothic',
     name: 'Rose Crown',
     theme: 'gothic',
+    frame: '151 88 301 128',
     color: '#C8453F',
     fit: 'crown',
     draw: ({ color }) =>
@@ -176,14 +181,14 @@ export const HATS: Item[] = [
         [332, 130, 1.4, 0, '#746B72'],
       ]
         .map(([x, y, s, a, c]) => at(+x, +y, +s, ROSE(c as string), +a))
-        .join('') +
-      at(300, 124, 2, SKULL()) +
-      earrings('#8E8590'),
+        .join('') + at(300, 124, 2, SKULL()),
+    pins: earrings('#8E8590'),
   },
   {
     id: 'mermaid',
     name: 'Shell Crown',
     theme: 'mermaid',
+    frame: '168 38 264 144',
     color: C.coral,
     fit: 'crown',
     draw: ({ color }) =>
@@ -201,13 +206,14 @@ export const HATS: Item[] = [
         P(SHELL, color, F('M 6 -20 H 20 V 14 H 4 Z', dk(color, 0.16)), 1) +
           L('M 0 8 L -8 -5 M 0 8 L -3 -8 M 0 8 L 3 -8 M 0 8 L 8 -5', dk(color, 0.4), 0.9),
       ) +
-      [256, 344].map((x) => P(circ(x, 124, 9), C.cream)).join('') +
-      earrings(C.gold),
+      [256, 344].map((x) => P(circ(x, 124, 9), C.cream)).join(''),
+    pins: earrings(C.gold),
   },
   {
     id: 'unicorn',
     name: 'Unicorn Hood',
     theme: 'unicorn',
+    frame: '93 -18 414 374',
     color: '#FBF3FA',
     fit: 'hood',
     draw: ({ color }) =>
@@ -226,6 +232,7 @@ export const HATS: Item[] = [
     id: 'ballerina',
     name: 'Ballet Bow',
     theme: 'ballerina',
+    frame: '206 66 188 112',
     color: '#F4A9B8',
     fit: 'crown',
     draw: ({ color }) =>
@@ -238,14 +245,14 @@ export const HATS: Item[] = [
           color,
           L('M -12 2 L -56 -10 M -12 6 L -52 14 M 12 2 L 56 -10 M 12 6 L 52 14', dk(color, 0.35), 3.5),
         ) + P(circ(0, 3, 17, 19), lt(color, 0.2)),
-      ) +
-      at(300, 125, 1.05, F(HEART, C.coral)) +
-      earrings(C.gold),
+      ) + at(300, 125, 1.05, F(HEART, C.coral)),
+    pins: earrings(C.gold),
   },
   {
     id: 'hero',
     name: 'Hero Goggles',
     theme: 'hero',
+    frame: '138 128 324 112',
     color: C.red,
     fit: 'band',
     draw: ({ color }) =>
@@ -259,6 +266,7 @@ export const HATS: Item[] = [
     id: 'bunny',
     name: 'Bunny Hood',
     theme: 'bunny',
+    frame: '96 1 413 349',
     color: '#FFF6EE',
     fit: 'hood',
     draw: ({ color }) =>
@@ -280,10 +288,11 @@ export const HATS: Item[] = [
     id: 'crown-pinkP',
     name: 'Pink Crown',
     theme: 'pinkP',
+    frame: '205 13 190 136',
     color: C.gold,
     fit: 'crown',
-    draw: ({ color }) =>
-      crown(color, C.pink, F(HEART, C.coral)) +
+    draw: ({ color }) => crown(color, C.pink, F(HEART, C.coral)),
+    pins:
       at(196, 186, 1.5, P(HEART, C.coral, '', 3), -14) +
       at(232, 154, 1.15, P(HEART, C.coral, '', 3.4), -8) +
       at(404, 186, 1.5, P(HEART, C.coral, '', 3), 14) +
@@ -293,22 +302,21 @@ export const HATS: Item[] = [
     id: 'crown-iceP',
     name: 'Ice Crown',
     theme: 'iceP',
+    frame: '205 13 190 136',
     color: '#9CCDE4',
     fit: 'crown',
-    draw: ({ color }) =>
-      crown(color, '#FFFFFF', FLAKE('#FFFFFF')) +
-      at(198, 184, 1.7, FLAKE('#6FAACB')) +
-      at(402, 184, 1.7, FLAKE('#6FAACB')) +
-      earrings('#8FC1DC'),
+    draw: ({ color }) => crown(color, '#FFFFFF', FLAKE('#FFFFFF')),
+    pins: at(198, 184, 1.7, FLAKE('#6FAACB')) + at(402, 184, 1.7, FLAKE('#6FAACB')) + earrings('#8FC1DC'),
   },
   {
     id: 'crown-fireP',
     name: 'Fire Crown',
     theme: 'fireP',
+    frame: '205 13 190 136',
     color: C.gold,
     fit: 'crown',
-    draw: ({ color }) =>
-      crown(color, '#D8483A', F(FLAME, '#D8483A')) +
+    draw: ({ color }) => crown(color, '#D8483A', F(FLAME, '#D8483A')),
+    pins:
       at(198, 182, 1.7, P(FLAME, C.gold, '', 2.4), -12) +
       at(402, 182, 1.7, P(FLAME, C.gold, '', 2.4), 12) +
       earrings(C.gold),
@@ -317,18 +325,21 @@ export const HATS: Item[] = [
     id: 'crown-rainbowP',
     name: 'Rainbow Crown',
     theme: 'rainbowP',
+    frame: '205 13 190 136',
     color: C.gold,
     fit: 'crown',
-    draw: ({ color }) => crown(color, RAINBOW[3], F(HEART, RAINBOW[0])) + earrings(C.gold),
+    draw: ({ color }) => crown(color, RAINBOW[3], F(HEART, RAINBOW[0])),
+    pins: earrings(C.gold),
   },
   {
     id: 'crown-midnightP',
     name: 'Midnight Crown',
     theme: 'midnightP',
+    frame: '205 13 190 136',
     color: C.lav,
     fit: 'crown',
-    draw: ({ color }) =>
-      crown(color, C.gold, F(MOON, '#FFF6D8')) +
+    draw: ({ color }) => crown(color, C.gold, F(MOON, '#FFF6D8')),
+    pins:
       [
         [190, 196, 1.5, -10],
         [226, 156, 1.1, 0],
@@ -336,17 +347,17 @@ export const HATS: Item[] = [
         [374, 156, 1.1, 0],
       ]
         .map(([x, y, s, a]) => at(x, y, s, P(STAR(10, 0.52), C.gold, '', 2.4), a))
-        .join('') +
-      earrings(C.gold),
+        .join('') + earrings(C.gold),
   },
   {
     id: 'crown-oceanP',
     name: 'Ocean Crown',
     theme: 'oceanP',
+    frame: '205 13 190 136',
     color: '#5FB3C4',
     fit: 'crown',
-    draw: ({ color }) =>
-      crown(color, C.cream, F(WAVE, '#FFFFFF')) +
+    draw: ({ color }) => crown(color, C.cream, F(WAVE, '#FFFFFF')),
+    pins:
       at(196, 186, 1.6, P(STAR(11, 0.55), C.coral, '', 2.4), -12) +
       at(404, 186, 1.6, P(STAR(11, 0.55), C.coral, '', 2.4), 12) +
       earrings(C.cream),

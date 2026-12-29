@@ -12,6 +12,7 @@ export type CategoryId = WearableId | 'doll' | 'hair' | 'eyes' | 'costume' | 'cl
 export interface DrawCtx {
   /** The colour the player picked for this item. */
   color: string;
+  /** Empty when nobody is wearing it, as on the menu buttons. */
   skin: string;
   /** Where her sleeve leaves her hand. */
   hand?: HandSpot;
@@ -25,6 +26,10 @@ export interface Item {
   name: string;
   /** Costume this piece belongs to; see data/themes.ts. */
   theme?: string;
+  /** Its menu button's picture, when the pieces need moving closer together. */
+  alone?: Draw;
+  /** The part of the drawing its menu button shows, if not the category's. */
+  frame?: string;
   /** Default colour, used until the player repaints it. */
   color: string;
   /** Drawn on the part of her it is worn on. */
@@ -37,6 +42,8 @@ export interface Item {
   legs?: (color: string) => Legwear;
   /** Clothes with sleeves: where her hands end up. */
   hand?: HandSpot;
+  /** Hats: earrings and hair pins that come with it. */
+  pins?: string;
   /** Hats: how her hair makes room. */
   fit?: HatFit;
   /** Makeup: what it does to her face. */

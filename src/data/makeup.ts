@@ -10,7 +10,7 @@ import type { Item } from '../types';
 const shade = (a: string, b?: string, o = 0.62) =>
   both(
     ellipse(230, 280, 50, 44, a, o) +
-      (b ? F('M 176 262 C 184 238 214 232 240 238 L 236 284 L 186 300 Z', b, 0.75) : ''),
+      (b ? F('M 176 262 C 184 238 214 232 240 238 C 224 252 226 282 188 302 Z', b, 0.75) : ''),
   );
 const cheek = (g: string, s = 1, x = 226, y = 336) => at(x, y, s, g) + at(600 - x, y, s, g);
 const whisk = (c: string) => both(L('M 244 331 L 204 324 M 246 340 L 210 343', c, 4));
@@ -70,6 +70,7 @@ export const MAKEUP: Item[] = [
     id: 'cat',
     name: 'Kitty Face',
     theme: 'cat',
+    frame: '182 208 236 206',
     color: C.pink,
     face: (color) => ({ mouth: 'cat', over: nose(color) + whisk(INK) }),
   },
@@ -77,6 +78,7 @@ export const MAKEUP: Item[] = [
     id: 'dog',
     name: 'Puppy Face',
     theme: 'dog',
+    frame: '182 208 236 206',
     color: '#A9714B',
     face: (color) => ({
       mouth: 'cat',
@@ -157,11 +159,19 @@ export const MAKEUP: Item[] = [
       over: cheek(F(HEART, '#E0566E'), 0.72),
     }),
   },
-  { id: 'hero', name: 'Hero Mask', theme: 'hero', color: C.blue, face: (color) => ({ under: mask(color) }) },
+  {
+    id: 'hero',
+    name: 'Hero Mask',
+    theme: 'hero',
+    frame: '160 170 280 246',
+    color: C.blue,
+    face: (color) => ({ under: mask(color) }),
+  },
   {
     id: 'bunny',
     name: 'Bunny Nose',
     theme: 'bunny',
+    frame: '182 208 236 206',
     color: C.pink,
     face: (color) => ({ blush: '#F07F8E', over: nose(color, 8) + whisk('#8C6F6A') + teeth }),
   },

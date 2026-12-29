@@ -15,15 +15,15 @@ export const STAGE = '10 0 580 665';
 export const PICTURE = '-20 -90 640 853';
 
 /** Chin at y 357, eyes at (238, 286) and (362, 286). */
-export const HEAD = fit(1.2, 300, 357, 300, 447);
+export const HEAD = fit(1.2, 300, 357, 300, 455);
 /** Shoulders at y 377, waist at 450, hems around 480 to 530. */
-export const BODY = fit(0.7, 300, 372, 300, 452);
+export const BODY = fit(0.7, 300, 372, 300, 460);
 /** Wings, tails and capes. */
-export const BACK = fit(0.88, 300, 372, 300, 447);
+export const BACK = fit(0.88, 300, 372, 300, 455);
 /** The left foot is drawn and then mirrored. Soles at y 641. */
-export const FEET = fit(0.75, 300, 641, 300, 641);
+export const FEET = fit(0.675, 300, 641, 300, 641);
 
-export const SHADOW = ellipse(300, 642, 168, 11, INK, 0.17);
+export const SHADOW = ellipse(300, 642, 154, 11, INK, 0.17);
 
 // --------------------------------------------------------------------- body
 
@@ -56,21 +56,19 @@ export const legs = ([c, stripe]: Legwear) =>
         F('M 230 500 H 290 V 534 H 230 Z', INK, 0.16),
     ),
   );
-/** Bare leg and foot are one shape, so there is no seam at the ankle. */
+/** Bare leg and foot are one shape, so there is no seam at the ankle. The left one. */
 export const bareleg = (skin: string, wear?: Legwear) =>
-  both(
-    P(
-      'M 245 505 H 286 V 630 Q 286 641 276 641 H 166 Q 149 641 147 626 C 145 608 168 594 200 590 C 228 586 245 578 245 554 Z',
-      skin,
-      F('M 120 629 C 180 637 240 635 300 623 V 650 H 120 Z M 274 500 H 300 V 650 H 270 Z', dk(skin, 0.13)) +
-        F('M 230 500 H 290 V 530 H 230 Z', INK, 0.16) +
-        (wear
-          ? F('M 230 500 H 300 V 556 Q 270 566 230 556 Z', wear[0]) +
-            (wear[1] ? [512, 530, 548].map((y) => F(`M 230 ${y} H 300 V ${y + 9} H 230 Z`, wear[1])).join('') : '') +
-            L('M 236 557 Q 268 565 292 557', INK, 4.5)
-          : ''),
-    ) + L('M 168 627 Q 165 618 170 612 M 188 626 Q 185 615 190 608', dk(skin, 0.5), 4),
-  );
+  P(
+    'M 245 505 H 286 V 630 Q 286 641 276 641 H 166 Q 149 641 147 626 C 145 608 168 594 200 590 C 228 586 245 578 245 554 Z',
+    skin,
+    F('M 120 629 C 180 637 240 635 300 623 V 650 H 120 Z M 274 500 H 300 V 650 H 270 Z', dk(skin, 0.13)) +
+      F('M 230 500 H 290 V 530 H 230 Z', INK, 0.16) +
+      (wear
+        ? F('M 230 500 H 300 V 556 Q 270 566 230 556 Z', wear[0]) +
+          (wear[1] ? [512, 530, 548].map((y) => F(`M 230 ${y} H 300 V ${y + 9} H 230 Z`, wear[1])).join('') : '') +
+          L('M 236 557 Q 268 565 292 557', INK, 4.5)
+        : ''),
+  ) + L('M 168 627 Q 165 618 170 612 M 188 626 Q 185 615 190 608', dk(skin, 0.5), 4);
 
 // --------------------------------------------------------------------- face
 
@@ -90,11 +88,17 @@ export const ears = (skin: string) =>
 
 const WHITE =
   'M 194 284 C 194 262 212 250 238 250 C 264 250 279 266 278 288 C 276 311 258 323 236 323 C 211 323 195 306 194 284 Z';
+/** Her left eye shut. */
+export const LID = L(
+  'M 194 292 C 210 306 262 308 280 290 M 206 300 L 196 312 M 222 305 L 216 319 M 240 306 L 240 320',
+  INK,
+  7,
+);
 /**
  * Her left eye: dark at the top, fading to the eye colour. The `eye` group is
  * squashed flat to blink, and `lid` is what shows while it is shut (index.css).
  */
-const eye = (color: string, mirror = false) => {
+export const eye = (color: string, mirror = false) => {
   const fade = 'g' + idFor(color);
   const clip = idFor(WHITE);
   return (
@@ -109,7 +113,7 @@ const eye = (color: string, mirror = false) => {
     ) +
     L('M 198 307 L 192 310 M 204 315 L 199 320', INK, 3) +
     '</g>' +
-    `<g class="lid" opacity="0">${L('M 194 292 C 210 306 262 308 280 290 M 206 300 L 196 312 M 222 305 L 216 319 M 240 306 L 240 320', INK, 7)}</g>`
+    `<g class="lid" opacity="0">${LID}</g>`
   );
 };
 
@@ -131,22 +135,26 @@ export interface FaceLook {
   over?: string;
 }
 
-export const face = (
-  skin: string,
-  eyes: string,
-  open: boolean,
-  { mouth = 'smile', blush = '#E8604F', freckles, lip, under = '', over = '' }: FaceLook = {},
-) =>
+const BLUSH = '#E8604F';
+const cheeks = (blush = BLUSH) => `<g opacity=".55">${both(ellipse(229, 336, 25, 10, blush))}</g>`;
+const features = (skin: string, eyes: string, { mouth = 'smile', lip, under = '', over = '' }: FaceLook) =>
+  L('M 295 311 Q 300 306 305 311', dk(skin, 0.42), 3.5) +
+  (lip ? F('M 288 332 Q 294 325 300 329 Q 306 325 312 332 Q 300 346 288 332 Z', lip) : L(MOUTH[mouth], '#7A2F2C', 4)) +
+  under +
+  eyes +
+  over;
+
+export const face = (skin: string, eyes: string, open: boolean, look: FaceLook = {}) =>
   P(
     open ? FOREHEAD : FACE,
     skin,
     (open ? '' : F('M 160 200 H 440 V 254 H 160 Z', dk(skin, 0.16))) +
-      `<g opacity=".55">${both(ellipse(229, 336, 25, 10, blush))}</g>` +
-      (freckles ? both(ellipse(284, 303, 2.2, 2.2, dk(skin, 0.42)) + ellipse(290, 297, 2.2, 2.2, dk(skin, 0.42))) : ''),
-  ) +
-  L('M 295 311 Q 300 306 305 311', dk(skin, 0.42), 3.5) +
-  (lip ? F('M 288 332 Q 294 325 300 329 Q 306 325 312 332 Q 300 346 288 332 Z', lip) : L(MOUTH[mouth], '#7A2F2C', 4)) +
-  under +
-  eye(eyes) +
-  flip(eye(eyes, true)) +
-  over;
+      cheeks(look.blush) +
+      (look.freckles
+        ? both(ellipse(284, 303, 2.2, 2.2, dk(skin, 0.42)) + ellipse(290, 297, 2.2, 2.2, dk(skin, 0.42)))
+        : ''),
+  ) + features(skin, eye(eyes) + flip(eye(eyes, true)), look);
+
+/** Makeup up close, on skin that fills the frame, with her eyes shut to show it off. */
+export const closeUp = (skin: string, look: FaceLook = {}) =>
+  F('M 0 0 H 600 V 600 H 0 Z', skin) + cheeks(look.blush) + features(skin, both(LID), look);

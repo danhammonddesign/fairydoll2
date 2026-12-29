@@ -35,11 +35,13 @@
   --paint: 44px;
   --tile: 84px;
   --tile-tall: 104px;
+  --tile-wide: 136px;
   @variant tablet {
     --pic: 112px;
     --paint: 60px;
     --tile: 124px;
     --tile-tall: 150px;
+    --tile-wide: 196px;
   }
 }
 .pic {
@@ -56,6 +58,9 @@
 .tile-tall {
   width: var(--tile-tall);
 }
+.tile-wide {
+  width: var(--tile-wide);
+}
 @variant side {
   .pic,
   .pic-tall {
@@ -68,7 +73,8 @@
     height: 150px;
   }
   .tile,
-  .tile-tall {
+  .tile-tall,
+  .tile-wide {
     width: 100%;
   }
   .tiles {

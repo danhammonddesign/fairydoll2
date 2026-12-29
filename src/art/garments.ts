@@ -16,12 +16,15 @@ export const HANDS = {
 export type HandSpot = keyof typeof HANDS;
 
 // ------------------------------------------------------------------ sleeves
-// Sleeves bring their own arm or hand, so nothing can poke out behind them.
+// Sleeves bring their own arm or hand, so nothing can poke out behind them. With
+// no skin colour there is nobody in them, as on the menu buttons.
+
+const hand = (x: number, y: number, skin: string) => (skin ? P(circ(x, y, 15.5), skin) : '');
 
 /** Long bell sleeves, tucked behind a loose top. */
 export const bellL = (skin: string, c: string, cuff?: string) =>
   both(
-    P(circ(204, 505, 15.5), skin) +
+    hand(204, 505, skin) +
       P(
         'M 278 377 C 244 384 190 438 164 478 C 158 494 176 503 198 503 C 224 503 242 497 250 485 L 290 410 Z',
         c,
@@ -42,7 +45,7 @@ export const bellS = (skin: string, c: string, trim?: string, inside = '') =>
 /** Long bell sleeves hanging over a draped dress, leaving its front clear. */
 export const overL = (skin: string, c: string, cuff?: string) =>
   both(
-    P(circ(192, 503, 15.5), skin) +
+    hand(192, 503, skin) +
       P(
         'M 274 377 C 240 384 182 438 154 478 C 148 494 166 503 188 503 C 212 503 228 497 235 486 L 268 402 Z',
         c,

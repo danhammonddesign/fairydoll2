@@ -16,6 +16,7 @@ import {
   shorts,
   vest,
 } from '../art/body';
+import { both } from '../art/ink';
 import { HAIR_STYLES, locks, type HairStyle } from '../art/hair';
 import { dollOf, findItem, paintOf } from '../data';
 import type { Item, Outfit, WearableId } from '../types';
@@ -63,7 +64,11 @@ function layers(outfit: Outfit): string[] {
     HEAD(style.back(hair, hat?.fit, own)),
     BACK(art('accessory', 'back')),
     // Shoes go on before the clothes, so that hems drape over them.
-    FEET(barefoot ? bareleg(skin, leggings || undefined) : legs(leggings || stockings || [skin]) + art('shoes')),
+    FEET(
+      barefoot
+        ? both(bareleg(skin, leggings || undefined))
+        : legs(leggings || stockings || [skin]) + both(art('shoes')),
+    ),
     BODY(neck(skin) + clothes + art('accessory')),
     HEAD(ears(skin) + face(skin, doll.eye, !!style.open, { freckles: doll.freckles, ...makeup })),
     HEAD(
@@ -71,7 +76,8 @@ function layers(outfit: Outfit): string[] {
         // A hood is pulled on over the strands by her ears.
         (style.locks && hat?.fit !== 'hood' ? locks(hair) : '') +
         (hat?.draw ? '' : (style.top?.(hair) ?? '')) +
-        art('hat'),
+        art('hat') +
+        (hat?.pins ?? ''),
     ),
     BODY(art('accessory', 'front')),
   ];

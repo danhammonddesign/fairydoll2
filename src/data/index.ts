@@ -18,10 +18,9 @@ export { themeOf } from './themes';
 export interface Category {
   id: CategoryId;
   label: string;
-  emoji: string;
   items: Item[];
-  /** Region of the doll shown in this category's preview buttons. */
-  thumb: string;
+  /** The part of the stage its menu buttons show; see components/ItemSvg.tsx. */
+  frame: string;
 }
 
 /** Dolls and costumes aren't single garments, so they get stand-in item lists. */
@@ -30,20 +29,20 @@ const SCENE_ITEMS: Item[] = SCENES.map((s) => ({ id: s.id, name: s.name, color: 
 const COSTUME_ITEMS: Item[] = THEMES.map((t) => ({ id: t.id, name: t.name, theme: t.id, color: '' }));
 
 export const CATEGORIES: Category[] = [
-  { id: 'doll', label: 'Doll', emoji: '👧', items: DOLL_ITEMS, thumb: '10 20 580 650' },
-  { id: 'hair', label: 'Hair', emoji: '💇‍♀️', items: HAIR_COLORS, thumb: '10 30 580 560' },
-  { id: 'eyes', label: 'Eyes', emoji: '👀', items: EYE_COLORS, thumb: '140 262 320 200' },
-  { id: 'costume', label: 'Costumes', emoji: '👸', items: COSTUME_ITEMS, thumb: STAGE },
+  { id: 'doll', label: 'Doll', items: DOLL_ITEMS, frame: '10 20 580 650' },
+  { id: 'hair', label: 'Hair', items: HAIR_COLORS, frame: '70 20 460 500' },
+  { id: 'eyes', label: 'Eyes', items: EYE_COLORS, frame: '190 236 220 94' },
+  { id: 'costume', label: 'Costumes', items: COSTUME_ITEMS, frame: STAGE },
   // The closet's items are the player's own looks, so the app fills them in.
-  { id: 'closet', label: 'Closet', emoji: '💖', items: [], thumb: PICTURE },
-  { id: 'scene', label: 'Places', emoji: '🏰', items: SCENE_ITEMS, thumb: PICTURE },
-  { id: 'hat', label: 'Hats', emoji: '👑', items: HATS, thumb: '30 0 540 440' },
-  { id: 'dress', label: 'Dresses', emoji: '👗', items: DRESSES, thumb: '172 432 256 222' },
-  { id: 'shirt', label: 'Shirts', emoji: '👚', items: SHIRTS, thumb: '185 432 230 145' },
-  { id: 'pants', label: 'Pants', emoji: '👖', items: PANTS, thumb: '170 465 260 190' },
-  { id: 'shoes', label: 'Shoes', emoji: '👟', items: SHOES, thumb: '140 525 320 130' },
-  { id: 'accessory', label: 'Extras', emoji: '🧚', items: ACCESSORIES, thumb: '40 310 520 345' },
-  { id: 'makeup', label: 'Makeup', emoji: '💄', items: MAKEUP, thumb: '130 268 340 190' },
+  { id: 'closet', label: 'Closet', items: [], frame: PICTURE },
+  { id: 'scene', label: 'Places', items: SCENE_ITEMS, frame: PICTURE },
+  { id: 'hat', label: 'Hats', items: HATS, frame: '80 -20 440 390' },
+  { id: 'dress', label: 'Dresses', items: DRESSES, frame: '128 363 344 224' },
+  { id: 'shirt', label: 'Shirts', items: SHIRTS, frame: '153 366 294 145' },
+  { id: 'pants', label: 'Pants', items: PANTS, frame: '146 437 308 144' },
+  { id: 'shoes', label: 'Shoes', items: SHOES, frame: '101 455 280 193' },
+  { id: 'accessory', label: 'Extras', items: ACCESSORIES, frame: '40 310 520 345' },
+  { id: 'makeup', label: 'Makeup', items: MAKEUP, frame: '160 222 156 138' },
 ];
 
 export const ITEMS: Record<WearableId, Item[]> = {

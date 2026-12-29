@@ -10,9 +10,11 @@ import { bow } from './motifs';
 export type HatFit = 'crown' | 'band' | 'brim' | 'hood';
 
 export interface HairStyle {
+  /** Where it is, for the menu buttons. */
+  frame: string;
   /** Everything behind her head. `own` is the doll's natural colour. */
   back: (h: string, hat: HatFit | undefined, own: string) => string;
-  /** The fringe. */
+  /** The fringe. Without a skin colour there is no face under it. */
   front: (h: string, skin: string, own: string) => string;
   /** Bows and tufts, for when nothing else is on her head. */
   top?: (h: string) => string;
@@ -37,7 +39,9 @@ const fringe = (h: string, skin: string, inside = '', lines = [196, 268, 300, 33
       inside +
         F('M 150 246 C 170 236 200 230 300 230 C 400 230 430 236 450 246 Z', dk(h, 0.15)) +
         F('M 366 116 C 440 134 462 190 446 250 L 424 250 C 436 190 416 146 366 116 Z', dk(h, 0.15)) +
-        slits.map((x) => F(`M ${x - 7} 250 L ${x + (x < 300 ? 4 : -4)} 184 L ${x + 7} 250 Z`, skin)).join(''),
+        slits
+          .map((x) => F(`M ${x - 7} 250 L ${x + (x < 300 ? 4 : -4)} 184 L ${x + 7} 250 Z`, skin || dk(h, 0.32)))
+          .join(''),
     ) +
     slits.map((x) => L(`M ${x - 6} 241 L ${x + (x < 300 ? 4 : -4)} 186 L ${x + 6} 241`, INK, 3)).join('') +
     lines
@@ -54,8 +58,8 @@ const fringe = (h: string, skin: string, inside = '', lines = [196, 268, 300, 33
 const bangs = (h: string, skin: string) => fringe(h, skin);
 const SHINE = 'M 366 116 C 440 134 462 190 446 250 L 424 250 C 436 190 416 146 366 116 Z';
 const brows = (c: string) => both(P('M 214 226 C 220 214 242 212 252 220 C 244 230 224 234 214 226 Z', c, '', 2.5));
-const swept = (h: string) =>
-  brows(dk(h, 0.35)) +
+const swept = (h: string, skin: string) =>
+  (skin && brows(dk(h, 0.35))) +
   P(
     'M 156 246 C 142 150 212 112 300 112 C 388 112 458 150 444 246 L 424 246 C 414 214 384 188 330 172 C 300 214 226 242 156 246 Z',
     h,
@@ -242,37 +246,46 @@ const curls = (h: string) =>
 const tuft = (h: string) => P('M 292 116 C 280 92 288 66 316 58 C 310 74 326 76 330 90 C 334 104 322 116 314 118 Z', h);
 
 export const HAIR_STYLES = {
-  longWavy: { back: wavy, front: bangs, locks: true },
+  longWavy: { frame: '93 101 414 400', back: wavy, front: bangs, locks: true },
   twinTails: {
+    frame: '59 101 482 338',
     back: (h, hat) => bunches(h, hat) + underHair(h),
     front: bangs,
     locks: true,
     top: () => both(at(172, 184, 0.8, bow(C.coral), -20)),
   },
-  afro: { back: afro, front: curly },
+  afro: { frame: '92 28 416 418', back: afro, front: curly },
   ponytail: {
+    frame: '143 101 399 332',
     back: (h, hat) => underHair(h) + (hat === 'hood' ? at(123, 165, 0.72, ponytail(h)) : ponytail(h)),
     front: swept,
     open: true,
     locks: true,
     top: () => at(414, 184, 0.85, bow(C.gold), 24),
   },
-  braids: { back: (h) => both(braid([h], C.coral)) + underHair(h), front: bangs },
-  spaceBuns: { back: (h, hat) => highBuns(h, hat) + straight(h), front: bangs, locks: true },
-  bob: { back: bobB, front: bangs },
-  pixie: { back: pixB, front: choppy, top: tuft },
-  longStraight: { back: straight, front: bangs },
-  sideBraid: { back: (h) => underHair(h) + braid([h], C.lav), front: swept, open: true },
-  halfUp: { back: wavy, front: parted, open: true, top: () => at(300, 112, 1.25, bow('#C8453F')) },
-  messyBun: { back: (h, hat) => topBun(h, hat) + underHair(h), front: choppy, locks: true },
-  puffs: { back: puffs, front: curly },
-  flame: { back: (h, hat) => (covers(hat) ? '' : both(flame(h))) + wavy(h), front: bangs, locks: true },
+  braids: { frame: '87 101 426 396', back: (h) => both(braid([h], C.coral)) + underHair(h), front: bangs },
+  spaceBuns: { frame: '99 70 402 419', back: (h, hat) => highBuns(h, hat) + straight(h), front: bangs, locks: true },
+  bob: { frame: '117 101 366 296', back: bobB, front: bangs },
+  pixie: { frame: '124 47 352 286', back: pixB, front: choppy, top: tuft },
+  longStraight: { frame: '115 101 370 388', back: straight, front: bangs },
+  sideBraid: { frame: '87 101 369 396', back: (h) => underHair(h) + braid([h], C.lav), front: swept, open: true },
+  halfUp: { frame: '93 79 414 422', back: wavy, front: parted, open: true, top: () => at(300, 112, 1.25, bow('#C8453F')) },
+  messyBun: { frame: '143 18 314 397', back: (h, hat) => topBun(h, hat) + underHair(h), front: choppy, locks: true },
+  puffs: { frame: '79 52 442 212', back: puffs, front: curly },
+  flame: {
+    frame: '81 15 438 486',
+    back: (h, hat) => (covers(hat) ? '' : both(flame(h))) + wavy(h),
+    front: bangs,
+    locks: true,
+  },
   curls: {
+    frame: '80 101 440 353',
     back: (h, hat) => (hat === 'hood' ? at(42, 100, 0.86, curls(h)) : curls(h)) + underHair(h),
     front: parted,
     open: true,
   },
   rainbow: {
+    frame: '87 70 426 427',
     back: (h, hat, own) => {
       const r = bandsFor(h, own);
       const [x, y, s] = covers(hat) ? [130, 378, 42] : [166, 134, 56];

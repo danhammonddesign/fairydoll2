@@ -8,7 +8,6 @@ import { C } from '../art/palette';
 export interface Theme {
   id: string;
   name: string;
-  emoji: string;
 }
 
 /** The princesses share one silhouette and differ by palette and emblem. */
@@ -25,16 +24,16 @@ export interface Princess extends Theme {
 }
 
 const CHARACTERS: Theme[] = [
-  { id: 'witch', name: 'Witch', emoji: '🧙‍♀️' },
-  { id: 'fairy', name: 'Fairy', emoji: '🧚' },
-  { id: 'cat', name: 'Cat', emoji: '🐱' },
-  { id: 'dog', name: 'Puppy', emoji: '🐶' },
-  { id: 'gothic', name: 'Gothic', emoji: '🖤' },
-  { id: 'mermaid', name: 'Mermaid', emoji: '🧜‍♀️' },
-  { id: 'unicorn', name: 'Unicorn', emoji: '🦄' },
-  { id: 'ballerina', name: 'Ballerina', emoji: '🩰' },
-  { id: 'hero', name: 'Superhero', emoji: '🦸‍♀️' },
-  { id: 'bunny', name: 'Bunny', emoji: '🐰' },
+  { id: 'witch', name: 'Witch' },
+  { id: 'fairy', name: 'Fairy' },
+  { id: 'cat', name: 'Cat' },
+  { id: 'dog', name: 'Puppy' },
+  { id: 'gothic', name: 'Gothic' },
+  { id: 'mermaid', name: 'Mermaid' },
+  { id: 'unicorn', name: 'Unicorn' },
+  { id: 'ballerina', name: 'Ballerina' },
+  { id: 'hero', name: 'Superhero' },
+  { id: 'bunny', name: 'Bunny' },
 ];
 
 export const PRINCESSES: Princess[] = [
@@ -42,7 +41,6 @@ export const PRINCESSES: Princess[] = [
     id: 'pinkP',
     name: 'Pink Princess',
     short: 'Pink',
-    emoji: '👑',
     color: C.pink,
     pale: '#FBD3DB',
     trim: C.gold,
@@ -53,7 +51,6 @@ export const PRINCESSES: Princess[] = [
     id: 'iceP',
     name: 'Ice Princess',
     short: 'Ice',
-    emoji: '❄️',
     color: '#A9D3E6',
     pale: '#DDEFF7',
     trim: '#FFFFFF',
@@ -64,7 +61,6 @@ export const PRINCESSES: Princess[] = [
     id: 'fireP',
     name: 'Fire Princess',
     short: 'Fire',
-    emoji: '🔥',
     color: '#E9774B',
     pale: '#F2A65A',
     trim: C.gold,
@@ -75,7 +71,6 @@ export const PRINCESSES: Princess[] = [
     id: 'rainbowP',
     name: 'Rainbow Princess',
     short: 'Rainbow',
-    emoji: '🌈',
     color: '#F6B4C2',
     pale: C.cream,
     trim: C.gold,
@@ -86,7 +81,6 @@ export const PRINCESSES: Princess[] = [
     id: 'midnightP',
     name: 'Midnight Princess',
     short: 'Midnight',
-    emoji: '🌙',
     color: '#4B4775',
     pale: C.lav,
     trim: C.gold,
@@ -97,7 +91,6 @@ export const PRINCESSES: Princess[] = [
     id: 'oceanP',
     name: 'Ocean Princess',
     short: 'Ocean',
-    emoji: '🌊',
     color: '#4E97BE',
     pale: '#DDF0F4',
     trim: C.cream,

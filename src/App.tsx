@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Closet } from './components/Closet';
 import { DollSvg } from './components/DollSvg';
+import { Icon } from './components/Icon';
+import { ItemSvg } from './components/ItemSvg';
 import { SceneSvg } from './components/SceneSvg';
 import { Sparkles } from './components/Sparkles';
 import { Tile } from './components/Tile';
@@ -27,19 +29,20 @@ import {
 import { PALETTE } from './art/palette';
 import { PICTURE } from './art/body';
 import { GRAIN } from './art/grain';
+import { BUTTON_ICONS, TAB_ICONS } from './art/icons';
 import { savePicture } from './savePicture';
 import { play, setSound, soundOn } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
-
 /** The round buttons in the top corners. */
 const CORNER =
-  'tap grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200 tablet:h-16 tablet:w-16 tablet:text-3xl';
+  'tap grid h-12 w-12 place-items-center rounded-full bg-white/90 shadow-lg ring-2 ring-pink-200 tablet:h-16 tablet:w-16';
+const CORNER_ICON = 'h-7 w-7 tablet:h-10 tablet:w-10';
 
 /** How many taps Undo can take back. */
 const UNDO_STEPS = 50;
 
-/** Everything off, so the doll or her hair can be seen properly. */
+/** Everything off, so the doll herself can be seen properly. */
 const UNDRESSED = {
   hat: 'none',
   shirt: 'none',
@@ -50,31 +53,11 @@ const UNDRESSED = {
   shoes: 'none',
 };
 
-/** The outfit drawn on one option button. */
-function previewOf(outfit: Outfit, cat: CategoryId, item: Item): Outfit {
-  const next = applyItem(outfit, cat, item.id);
-  switch (cat) {
-    case 'doll':
-      return { ...next, ...UNDRESSED };
-    case 'hair':
-    case 'eyes':
-      return { ...next, hat: 'none' };
-    case 'shirt':
-    case 'pants':
-      return { ...next, dress: 'none' };
-    case 'shoes':
-      // Long skirts would hide the shoes being previewed.
-      return { ...next, dress: 'none', pants: 'none' };
-    default:
-      return next;
-  }
-}
-
 export default function App() {
   /** What she's wearing, and the looks before it for Undo. */
   const [{ outfit, past }, setGame] = useState(() => ({ outfit: loadOutfit(), past: [] as Outfit[] }));
   const [active, setActive] = useState<CategoryId>('doll');
-  const [cheer, setCheer] = useState<string | null>(null);
+  const [cheer, setCheer] = useState<{ text: string; icon: keyof typeof BUTTON_ICONS } | null>(null);
   /** The latest burst of stars; a new id plays it again. */
   const [burst, setBurst] = useState<{ id: number; at: CategoryId } | null>(null);
   /** Bumped by Surprise and Undo, so the tray also moves to the new pick. */
@@ -137,21 +120,21 @@ export default function App() {
   function surprise() {
     change(randomOutfit(outfit), 'costume', 'sparkle');
     setRolls((n) => n + 1);
-    flash('Ta-da! ✨');
+    flash('Ta-da!', 'star');
   }
 
   function keepLook() {
     if (closet.some((look) => sameLook(look, outfit))) {
       play('tap');
-      flash('Already in here! 💖');
+      flash('Already in here!', 'heart');
     } else if (closet.length >= CLOSET_SIZE) {
       play('tap');
-      flash('The closet is full!');
+      flash('The closet is full!', 'heart');
     } else {
       play('tada');
       setCloset([lookFrom(outfit), ...closet]);
       setRolls((n) => n + 1);
-      flash('In the closet! 💖');
+      flash('In the closet!', 'heart');
     }
   }
 
@@ -161,24 +144,29 @@ export default function App() {
     play('tada');
   }
 
-  function flash(msg: string) {
-    setCheer(msg);
+  function flash(text: string, icon: keyof typeof BUTTON_ICONS) {
+    setCheer({ text, icon });
     window.clearTimeout(cheerTimer.current);
     cheerTimer.current = window.setTimeout(() => setCheer(null), 1600);
   }
 
   async function save() {
     if (!stageRef.current || !sceneRef.current) return;
-    const result = await savePicture([sceneRef.current, stageRef.current], PICTURE, `${dollOf(outfit).name}-dressup.png`);
+    const result = await savePicture(
+      [sceneRef.current, stageRef.current],
+      PICTURE,
+      `${dollOf(outfit).name}-dressup.png`,
+    );
     if (result === 'saved') {
       play('tada');
-      flash('Saved! 💾');
+      flash('Saved!', 'save');
     }
-    if (result === 'failed') flash('Could not save 😢');
+    if (result === 'failed') flash('Could not save', 'sad');
   }
 
+  /** What tapping each option would give, for the pictures on the buttons. */
   const previews = useMemo(
-    () => category.items.map((item) => previewOf(outfit, active, item)),
+    () => category.items.map((item) => applyItem(outfit, active, item.id)),
     [outfit, active, category],
   );
 
@@ -203,46 +191,28 @@ export default function App() {
             aria-label="Undo"
             className={`${CORNER} transition-opacity disabled:opacity-40`}
           >
-            <svg viewBox="0 0 24 24" className="h-6 w-6 text-pink-500 tablet:h-8 tablet:w-8" aria-hidden>
-              <path
-                d="M 9 4 L 4 9 L 9 14 M 4 9 H 14 A 5.5 5.5 0 0 1 14 20 H 9"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={3.2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Icon art={BUTTON_ICONS.undo} className={CORNER_ICON} />
           </button>
-          <button
-            onClick={toggleSound}
-            aria-label="Sound"
-            aria-pressed={loud}
-            className={CORNER}
-          >
-            {loud ? '🔊' : '🔇'}
+          <button onClick={toggleSound} aria-label="Sound" aria-pressed={loud} className={CORNER}>
+            <Icon art={loud ? BUTTON_ICONS.soundOn : BUTTON_ICONS.soundOff} className={CORNER_ICON} />
           </button>
         </div>
 
         <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex gap-2">
-          <button
-            onClick={surprise}
-            aria-label="Surprise me with a random outfit"
-            className={CORNER}
-          >
-            🎲
+          <button onClick={surprise} aria-label="Surprise me with a random outfit" className={CORNER}>
+            <Icon art={BUTTON_ICONS.dice} className={CORNER_ICON} />
           </button>
-          <button
-            onClick={save}
-            aria-label="Save a picture of your doll"
-            className={CORNER}
-          >
-            💾
+          <button onClick={save} aria-label="Save a picture of your doll" className={CORNER}>
+            <Icon art={BUTTON_ICONS.save} className={CORNER_ICON} />
           </button>
         </div>
 
         <div className="sway relative h-full w-full">
-          <DollSvg ref={stageRef} outfit={outfit} className="alive overflow-visible h-full w-full p-3 roomy:p-6 tablet:p-6 drop-shadow-xl" />
+          <DollSvg
+            ref={stageRef}
+            outfit={outfit}
+            className="alive overflow-visible h-full w-full p-3 roomy:p-6 tablet:p-6 drop-shadow-xl"
+          />
           {burst && (
             <Sparkles
               key={burst.id}
@@ -255,8 +225,9 @@ export default function App() {
         <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRAIN }} aria-hidden />
 
         {cheer && (
-          <div className="pop absolute top-1/4 left-1/2 -translate-x-1/2 z-20 rounded-full bg-white/95 px-6 py-2 text-xl font-extrabold text-pink-500 shadow-lg ring-2 ring-pink-200">
-            {cheer}
+          <div className="pop absolute top-1/4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 whitespace-nowrap rounded-full bg-white/95 px-6 py-2 text-xl font-extrabold text-pink-500 shadow-lg ring-2 ring-pink-200">
+            {cheer.text}
+            <Icon art={BUTTON_ICONS[cheer.icon]} className="h-7 w-7" />
           </div>
         )}
       </main>
@@ -281,8 +252,10 @@ export default function App() {
                   on ? 'bg-pink-400 text-white shadow-md' : 'bg-pink-50 text-pink-400'
                 }`}
               >
-                <span className="text-2xl leading-none tablet:text-4xl">{c.emoji}</span>
-                <span className="mt-1 text-[11px] font-extrabold uppercase tracking-wide tablet:text-[13px] roomy:text-[10px] roomy:tracking-normal">{c.label}</span>
+                <Icon art={TAB_ICONS[c.id]} className="h-8 w-8 tablet:h-12 tablet:w-12" />
+                <span className="mt-1 text-[11px] font-extrabold uppercase tracking-wide tablet:text-[13px] roomy:text-[10px] roomy:tracking-normal">
+                  {c.label}
+                </span>
               </button>
             );
           })}
@@ -312,16 +285,25 @@ export default function App() {
                 name={item.name}
                 on={item.id === chosenId}
                 tall={tall}
-                badge={themeOf(item.theme)}
+                wide={active === 'eyes'}
+                theme={themeOf(item.theme)}
                 onClick={() => choose(item)}
               >
                 {active === 'scene' ? (
                   <SceneSvg scene={item.id} framed className="pic-photo w-full rounded-t-xl" />
-                ) : (
+                ) : active === 'doll' || active === 'costume' ? (
                   <DollSvg
-                    outfit={previews[i]}
-                    viewBox={category.thumb}
-                    className={`w-full ${active === 'costume' ? 'pic-body' : tall ? 'pic-tall' : 'pic'}`}
+                    outfit={active === 'doll' ? { ...previews[i], ...UNDRESSED } : previews[i]}
+                    viewBox={category.frame}
+                    className={`w-full ${active === 'costume' ? 'pic-body' : 'pic-tall'}`}
+                  />
+                ) : (
+                  <ItemSvg
+                    category={category}
+                    item={item}
+                    color={isWearable(active) ? (paintOf(previews[i], active) ?? item.color) : item.color}
+                    doll={dollOf(previews[i])}
+                    className={`w-full ${active === 'makeup' ? 'rounded-t-xl' : ''} ${tall ? 'pic-tall' : 'pic'}`}
                   />
                 )}
               </Tile>
@@ -334,9 +316,7 @@ export default function App() {
           <div className="no-bar flex h-[var(--paint)] shrink-0 items-center gap-2 overflow-x-auto">
             {worn && (
               <>
-                <span className="shrink-0 text-lg" aria-hidden>
-                  🎨
-                </span>
+                <Icon art={BUTTON_ICONS.paint} className="h-7 w-7 shrink-0 tablet:h-9 tablet:w-9" />
                 {/* First dot puts the item's own colour back. */}
                 {[null, ...PALETTE].map((c) => (
                   <button

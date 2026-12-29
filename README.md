@@ -17,8 +17,8 @@ The princesses are a family of six that share one silhouette and differ by
 palette and emblem:
 👑 Pink · ❄️ Ice · 🔥 Fire · 🌈 Rainbow · 🌙 Midnight · 🌊 Ocean
 
-Each option button carries its costume's badge, so matching pieces are easy to
-spot without reading. Mixing costumes is entirely allowed.
+Each option button shows just the piece itself, with its costume's badge in the corner,
+so matching pieces are easy to spot without reading. Mixing costumes is entirely allowed.
 
 | Tab | Options |
 | --- | --- |
@@ -37,9 +37,9 @@ spot without reading. Mixing costumes is entirely allowed.
 | 💄 Makeup | 17 + natural — whiskers, masks, gems, themed lids and lips |
 
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
-away the dress — the way a real dress-up box works. **🎲** dresses the same doll
-in a random costume, and **💾** saves her, in the place she's standing, as a PNG.
-**🔇** turns on soft chimes; sound starts off.
+away the dress — the way a real dress-up box works. The **dice** dresses the same doll
+in a random costume, and the **disk** saves her, in the place she's standing, as a PNG.
+The **speaker** turns on soft chimes; sound starts off.
 
 Every piece remembers the colour it was painted, each doll remembers her own
 hair and eye colour, and the outfit and closet are kept in the browser's
@@ -67,6 +67,10 @@ only leggings and tights hug the legs. Long hair makes room for hats, so buns an
 slide down under a brim or a hood. `src/art/grain.ts` lays a fine paper grain over the
 finished picture. Nothing is generated or fetched while playing, so outfits change
 instantly.
+
+The buttons draw one piece at a time with nobody wearing it (`src/components/ItemSvg.tsx`);
+`frame` on an item or category says which part of the drawing to show. The pictures on
+the tabs and round buttons are in `src/art/icons.ts`.
 
 Layers stack back-to-front in `src/components/DollSvg.tsx`:
 back hair → wings and tails → legs and shoes → clothes → face → fringe → hat →

@@ -51,17 +51,27 @@ const rainbowTail = (bands: string[]) =>
       )
       .join(''),
   );
+const ribbon = (c: string) => P('M 262 372 Q 300 400 338 372 L 342 386 Q 300 416 258 386 Z', c);
+const cottontail = (color: string) =>
+  P(
+    'M 408 486 C 400 462 426 450 440 462 C 458 450 480 464 476 484 C 494 498 482 524 462 520 C 450 538 424 534 420 518 C 400 516 394 498 408 486 Z',
+    color,
+    F('M 396 506 C 430 524 470 516 492 494 V 540 H 396 Z', dk(color, 0.13)),
+  );
+const collarBell =
+  ribbon(C.pink) + at(300, 404, 1, P(circ(0, 0, 12), C.gold, '', 3.5) + L('M -5 2 H 5 M 0 2 V 7', INK, 3));
+const collarBone = ribbon(C.coral) + at(300, 412, 0.85, BONE_EDGE + bone('#FFFDF6'));
+const collarBow = (c: string) => ribbon(c) + at(300, 398, 0.42, bow(C.pink));
 const cape = (c: string) =>
   P(
     'M 262 378 C 180 410 110 470 60 530 C 92 530 98 560 130 554 C 156 548 170 576 204 562 H 396 C 430 576 444 548 470 554 C 502 560 508 530 540 530 C 490 470 420 410 338 378 Z',
     c,
     F('M 180 580 C 220 500 250 440 262 378 H 338 C 350 440 380 500 420 580 Z', dk(c, 0.3)),
   ) + both(L('M 240 408 C 190 446 150 500 134 548', dk(c, 0.45), 3.5));
-const ribbon = (c: string) => P('M 262 372 Q 300 400 338 372 L 342 386 Q 300 416 258 386 Z', c);
 /** Something in her hand, wherever her sleeve leaves it. */
 const held = (ctx: DrawCtx, art: string, turn: number) => {
   const [x, y] = HANDS[ctx.hand ?? 'bare'];
-  return at(x + 2, y - 4, 1.25, art, turn) + P(circ(x, y, 14), ctx.skin);
+  return at(x + 2, y - 4, 1.25, art, turn) + (ctx.skin && P(circ(x, y, 14), ctx.skin));
 };
 const bat = (c: string, x: number, y: number, s: number, r = 0) =>
   at(
@@ -110,6 +120,7 @@ export const ACCESSORIES: Item[] = [
     id: 'witch',
     name: 'Broomstick',
     theme: 'witch',
+    frame: '282 459 140 163',
     color: C.gold,
     front: (ctx) =>
       held(
@@ -125,29 +136,48 @@ export const ACCESSORIES: Item[] = [
         24,
       ),
   },
-  { id: 'fairy', name: 'Fairy Wings', theme: 'fairy', color: '#D5EAF0', back: ({ color }) => both(wing(color)) },
+  {
+    id: 'fairy',
+    name: 'Fairy Wings',
+    theme: 'fairy',
+    frame: '53 378 494 236',
+    color: '#D5EAF0',
+    back: ({ color }) => both(wing(color)),
+  },
   {
     id: 'cat',
     name: 'Tail & Bell',
     theme: 'cat',
+    frame: '262 372 330 236',
+    alone: ({ color }) => tail(color, C.pink) + at(-270, -390, 2.1, collarBell),
     color: C.black,
     back: ({ color }) => tail(color, C.pink),
-    draw: () =>
-      ribbon(C.pink) + at(300, 404, 1, P(circ(0, 0, 12), C.gold, '', 3.5) + L('M -5 2 H 5 M 0 2 V 7', INK, 3)),
+    draw: () => collarBell,
   },
   {
     id: 'dog',
     name: 'Bone Collar',
     theme: 'dog',
+    frame: '262 372 330 236',
+    alone: ({ color }) => tail(color, C.cream) + at(-270, -390, 2.1, collarBone),
     color: '#A9714B',
     back: ({ color }) => tail(color, C.cream),
-    draw: () => ribbon(C.coral) + at(300, 412, 0.85, BONE_EDGE + bone('#FFFDF6')),
+    draw: () => collarBone,
   },
-  { id: 'gothic', name: 'Bat Wings', theme: 'gothic', color: '#5B4C57', back: ({ color }) => both(batWing(color)) },
+  {
+    id: 'gothic',
+    name: 'Bat Wings',
+    theme: 'gothic',
+    frame: '48 401 504 165',
+    color: '#5B4C57',
+    back: ({ color }) => both(batWing(color)),
+  },
   {
     id: 'batclip',
     name: 'Bat Swarm',
     theme: 'gothic',
+    frame: '4 -6 192 140',
+    alone: ({ color }) => bat(color, 62, 40, 1.9, -10) + bat(color, 142, 62, 1.5, 12) + bat(color, 76, 100, 1.4, 6),
     color: '#5B4C57',
     front: ({ color }) =>
       bat(color, 150, 398, 1.5, -10) +
@@ -159,6 +189,7 @@ export const ACCESSORIES: Item[] = [
     id: 'mermaid',
     name: 'Pearl Shells',
     theme: 'mermaid',
+    frame: '230 430 140 112',
     color: C.pink,
     draw: ({ color }) =>
       [0, 1, 2, 3, 4, 5, 6, 7, 8]
@@ -179,6 +210,7 @@ export const ACCESSORIES: Item[] = [
     id: 'unicorn',
     name: 'Rainbow Tail',
     theme: 'unicorn',
+    frame: '282 485 256 164',
     color: RAINBOW[4],
     back: ({ color }) => rainbowTail(bandsFor(color, RAINBOW[4])),
   },
@@ -186,6 +218,7 @@ export const ACCESSORIES: Item[] = [
     id: 'ballerina',
     name: 'Rose Bouquet',
     theme: 'ballerina',
+    frame: '316 449 140 112',
     color: C.pink,
     front: (ctx) =>
       held(
@@ -207,6 +240,7 @@ export const ACCESSORIES: Item[] = [
     id: 'hero',
     name: 'Hero Cape',
     theme: 'hero',
+    frame: '79 450 442 185',
     color: C.gold,
     back: ({ color }) => cape(color),
     draw: ({ color }) =>
@@ -216,24 +250,17 @@ export const ACCESSORIES: Item[] = [
     id: 'bunny',
     name: 'Cottontail',
     theme: 'bunny',
+    frame: '52 58 166 142',
+    alone: ({ color }) => at(-330, -404, 1.05, cottontail(color)) + at(-270, -370, 1.35, collarBow(color)),
     color: '#FFF6EE',
-    back: ({ color }) =>
-      at(
-        -44,
-        -4,
-        1,
-        P(
-          'M 408 486 C 400 462 426 450 440 462 C 458 450 480 464 476 484 C 494 498 482 524 462 520 C 450 538 424 534 420 518 C 400 516 394 498 408 486 Z',
-          color,
-          F('M 396 506 C 430 524 470 516 492 494 V 540 H 396 Z', dk(color, 0.13)),
-        ),
-      ),
-    draw: ({ color }) => ribbon(color) + at(300, 398, 0.42, bow(C.pink)),
+    back: ({ color }) => at(-44, -4, 1, cottontail(color)),
+    draw: ({ color }) => collarBow(color),
   },
   {
     id: 'skullbag',
     name: 'Skull Bag',
     theme: 'gothic',
+    frame: '262 452 140 128',
     color: C.coral,
     front: ({ color }) =>
       L('M 270 382 C 300 420 350 450 378 474', INK, 15) +
@@ -257,6 +284,7 @@ export const ACCESSORIES: Item[] = [
       id: `wand-${p.id}`,
       name: `${p.short} Wand`,
       theme: p.id,
+      frame: '319 428 166 142',
       color: own,
       front: (ctx) => held(ctx, stick(p.trim) + at(0, -58, 0.36, bow(p.pale)) + head(ctx.color), 50),
     };

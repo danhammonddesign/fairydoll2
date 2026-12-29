@@ -87,6 +87,7 @@ export const PANTS: Item[] = [
     id: 'cat',
     name: 'Paw Leggings',
     theme: 'cat',
+    frame: '205 436 190 110',
     color: C.black,
     legs: (color) => [color],
     draw: ({ color }) => snug(color, at(263, 506, 1, F(PAW, C.pink)) + at(337, 506, 1, F(PAW, C.pink))) + band(C.pink),
@@ -163,6 +164,7 @@ export const PANTS: Item[] = [
     id: 'hero',
     name: 'Hero Leggings',
     theme: 'hero',
+    frame: '205 436 190 110',
     color: C.blue,
     legs: (color) => [color],
     draw: ({ color }) =>
@@ -237,6 +239,7 @@ export const PANTS: Item[] = [
     id: 'witchtights',
     name: 'Spell Tights',
     theme: 'witch',
+    frame: '205 436 190 110',
     color: '#7F6299',
     legs: (color) => [C.cream, color],
     draw: ({ color }) => snug(C.cream, '', color) + band('#463A44', at(300, 462, 1, P(STAR(11, 0.52), C.gold, '', 3))),

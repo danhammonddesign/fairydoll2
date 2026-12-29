@@ -47,7 +47,7 @@ export const at = (x: number, y: number, scale: number, art: string, turn = 0) =
 
 /** An arm: a thick line of skin with ink around it. */
 export const limb = (d: string, skin: string, w = 20) =>
-  `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 9}" data-o="${w}"/>` + L(d, skin, w);
+  skin && `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 9}" data-o="${w}"/>` + L(d, skin, w);
 
 /** The same small drawing scattered about: [x, y, turn, scale]. */
 export const spread = (d: string, color: string, spots: number[][], scale = 1) =>

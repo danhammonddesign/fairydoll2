@@ -1,7 +1,11 @@
 import { STAGE } from './art/body';
+import { BUTTON_ICONS, TAB_ICONS, THEME_ICONS } from './art/icons';
 import { DollSvg } from './components/DollSvg';
+import { Icon } from './components/Icon';
+import { ItemSvg } from './components/ItemSvg';
 import { SceneSvg } from './components/SceneSvg';
-import { CATEGORIES, DEFAULT_OUTFIT, DOLLS, HATS, PANTS, THEMES, applyItem } from './data';
+import { CATEGORIES, DEFAULT_OUTFIT, DOLLS, HATS, PANTS, THEMES, applyItem, dollOf } from './data';
+import { HAIR_COLORS } from './data/looks';
 import type { Outfit } from './types';
 
 const BARE: Outfit = {
@@ -35,16 +39,52 @@ function Sheet({ id, looks, viewBox = STAGE }: { id: string; looks: [string, Out
 export default function Showcase() {
   return (
     <div className="w-[1450px]">
+      <section id="icons" className="flex flex-wrap gap-3 bg-pink-50 p-3">
+        {[...Object.entries(TAB_ICONS), ...Object.entries(BUTTON_ICONS), ...Object.entries(THEME_ICONS)].map(
+          ([name, art]) => (
+            <div key={name} className="w-[90px] text-center text-xs">
+              <Icon art={art} className="h-[84px] w-full" />
+              <Icon art={art} className="mx-auto h-[28px] w-[28px]" />
+              {name}
+            </div>
+          ),
+        )}
+      </section>
+
       {CATEGORIES.filter((c) => c.id !== 'closet' && c.id !== 'scene').map((c) => (
         <div key={c.id}>
           <Sheet id={c.id} looks={c.items.map((item) => [item.name, applyItem(BARE, c.id, item.id)])} />
-          <Sheet
-            id={`${c.id}-buttons`}
-            viewBox={c.thumb}
-            looks={c.items.map((item) => [item.name, applyItem(BARE, c.id, item.id)])}
-          />
+          <section id={`${c.id}-buttons`} className="flex flex-wrap gap-2 bg-white p-3">
+            {c.items.map((item) => (
+              <div key={item.id} data-item={`${c.id}:${item.id}`} className="w-[130px] text-center text-xs">
+                <ItemSvg
+                  category={c}
+                  item={item}
+                  color={item.color}
+                  doll={dollOf(applyItem(BARE, c.id, item.id))}
+                  className="h-[114px] w-full rounded bg-pink-50"
+                />
+                {item.name}
+              </div>
+            ))}
+          </section>
         </div>
       ))}
+
+      <section id="wigs" className="flex flex-wrap gap-2 bg-white p-3">
+        {DOLLS.map((d) => (
+          <div key={d.id} data-item={`wig:${d.hairStyle}`} className="w-[130px] text-center text-xs">
+            <ItemSvg
+              category={CATEGORIES.find((c) => c.id === 'hair')!}
+              item={HAIR_COLORS[0]}
+              color=""
+              doll={dollOf({ ...BARE, doll: d.id })}
+              className="h-[157px] w-full rounded bg-pink-50"
+            />
+            {d.name}
+          </div>
+        ))}
+      </section>
 
       {/* Hair has to make room for every hat. */}
       {HATS.slice(1).map((hat) => (

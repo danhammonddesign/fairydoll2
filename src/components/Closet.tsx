@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { PICTURE } from '../art/body';
 import { dollOf, sameLook } from '../data';
 import type { Outfit } from '../types';
+import { BUTTON_ICONS } from '../art/icons';
 import { DollSvg } from './DollSvg';
+import { Icon } from './Icon';
 import { SceneSvg } from './SceneSvg';
 import { Tile } from './Tile';
 
@@ -48,9 +50,9 @@ export function Closet({ looks, outfit, onKeep, onWear, onThrowAway }: Props) {
                   onThrowAway(i);
                 }}
                 aria-label={`Throw away ${dollOf(look).name}'s look`}
-                className="tap grid h-12 w-12 place-items-center rounded-full bg-pink-100 text-2xl shadow ring-2 ring-pink-300"
+                className="tap grid h-12 w-12 place-items-center rounded-full bg-pink-100 shadow ring-2 ring-pink-300"
               >
-                🗑️
+                <Icon art={BUTTON_ICONS.bin} className="h-8 w-8" />
               </button>
               <button
                 onClick={() => setAsking(null)}
