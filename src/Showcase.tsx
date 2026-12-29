@@ -5,7 +5,6 @@ import { Icon } from './components/Icon';
 import { ItemSvg } from './components/ItemSvg';
 import { SceneSvg } from './components/SceneSvg';
 import { CATEGORIES, DEFAULT_OUTFIT, DOLLS, HATS, PANTS, THEMES, applyItem, dollOf } from './data';
-import { HAIR_COLORS } from './data/looks';
 import type { Outfit } from './types';
 
 const BARE: Outfit = {
@@ -76,7 +75,7 @@ export default function Showcase() {
           <div key={d.id} data-item={`wig:${d.hairStyle}`} className="w-[130px] text-center text-xs">
             <ItemSvg
               category={CATEGORIES.find((c) => c.id === 'hair')!}
-              item={HAIR_COLORS[0]}
+              item={{ id: d.hairStyle, name: d.name, color: '' }}
               color=""
               doll={dollOf({ ...BARE, doll: d.id })}
               className="h-[157px] w-full rounded bg-pink-50"

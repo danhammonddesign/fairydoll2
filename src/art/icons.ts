@@ -164,11 +164,15 @@ export const TAB_ICONS = {
 const waves = 'M 68 36 Q 78 50 68 64 M 80 24 Q 96 50 80 76';
 const speaker = p('M 10 38 H 26 L 50 16 V 84 L 26 62 H 10 Z', C.gold, F('M 0 56 H 60 V 100 H 0 Z', dk(C.gold, 0.15)));
 
+const HANGER = 'M 38 28 A 13 13 0 1 1 57 38 Q 50 42 50 50 L 88 74 Q 92 82 84 84 H 16 Q 8 82 12 74 L 50 50';
+
 /** The round buttons, and little pictures for messages. */
 export const BUTTON_ICONS = {
   undo:
     L('M 36 14 L 14 36 L 36 58 M 14 36 H 58 A 24 24 0 0 1 58 84 H 34', INK, 24) +
     L('M 36 14 L 14 36 L 36 58 M 14 36 H 58 A 24 24 0 0 1 58 84 H 34', C.pink, 11),
+  // An empty hanger: nothing on.
+  reset: L(HANGER, INK, 22) + L(HANGER, C.coral, 9),
   soundOn: speaker + L(waves, INK, 8),
   soundOff: speaker + L('M 64 36 L 92 64 M 92 36 L 64 64', INK, 17) + L('M 64 36 L 92 64 M 92 36 L 64 64', C.coral, 7),
   dice:

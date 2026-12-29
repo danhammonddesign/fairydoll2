@@ -50,19 +50,21 @@ export interface Item {
   face?: (color: string) => FaceLook;
 }
 
+export type HairStyleId = keyof typeof HAIR_STYLES;
+
 export interface Doll {
   id: string;
   name: string;
   skin: string;
   hair: string;
-  hairStyle: keyof typeof HAIR_STYLES;
+  hairStyle: HairStyleId;
   eye: string;
   freckles?: boolean;
 }
 
 export interface Outfit extends Record<WearableId, string> {
   doll: string;
-  /** Where she's standing; see data/scenes.tsx. */
+  /** Where she's standing; see data/scenes.ts. */
   scene: string;
   /**
    * Colours the player chose, keyed by `paintKey`. Anything missing keeps its
@@ -70,4 +72,6 @@ export interface Outfit extends Record<WearableId, string> {
    * and each doll keeps her own hair and eye colour.
    */
   paints: Record<string, string>;
+  /** Hairstyles the player chose, by doll. Anyone missing has her own. */
+  hairdos: Record<string, HairStyleId>;
 }

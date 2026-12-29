@@ -23,7 +23,7 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | Tab | Options |
 | --- | --- |
 | 👧 Doll | 16 characters, each with their own skin tone, hair style, hair colour and eyes |
-| 💇‍♀️ Hair | 14 hair colours + her own |
+| 💇‍♀️ Hair | 16 hairstyles for any doll, and dots above them for 14 hair colours + her own |
 | 👀 Eyes | 14 eye colours + her own |
 | 👸 Costumes | All 16, each putting on the whole matching set in one tap |
 | 💖 Closet | Up to 30 of her own saved looks |
@@ -40,9 +40,10 @@ Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
 away the dress — the way a real dress-up box works. The **dice** dresses the same doll
 in a random costume, and the **disk** saves her, in the place she's standing, as a PNG.
 The **speaker** turns on soft chimes; sound starts off.
+The **hanger** takes everything off, leaving the doll, her hair and the place as they are.
 
 Every piece remembers the colour it was painted, each doll remembers her own
-hair and eye colour, and the outfit and closet are kept in the browser's
+hairstyle and hair and eye colour, and the outfit and closet are kept in the browser's
 `localStorage` for next time, on that device only. The first dot in the paint row (↺) puts an item's
 original colour back. The arrow in the
 top-left corner takes back up to the last 50 changes.

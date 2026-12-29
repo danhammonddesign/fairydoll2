@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Closet } from './components/Closet';
 import { DollSvg } from './components/DollSvg';
+import { Dots } from './components/Dots';
 import { Icon } from './components/Icon';
 import { ItemSvg } from './components/ItemSvg';
 import { SceneSvg } from './components/SceneSvg';
@@ -9,13 +10,16 @@ import { Tile } from './components/Tile';
 import {
   CATEGORIES,
   CLOSET_SIZE,
+  HAIR_COLORS,
   applyItem,
   dollOf,
   findItem,
+  hairPaintOf,
   isWearable,
   loadCloset,
   loadOutfit,
   lookFrom,
+  paintHair,
   paintItem,
   paintOf,
   randomOutfit,
@@ -23,10 +27,11 @@ import {
   saveCloset,
   saveOutfit,
   selectedId,
+  takeAllOff,
   themeOf,
   wearLook,
 } from './data';
-import { PALETTE } from './art/palette';
+import { PALETTE, RAINBOW } from './art/palette';
 import { PICTURE } from './art/body';
 import { GRAIN } from './art/grain';
 import { BUTTON_ICONS, TAB_ICONS } from './art/icons';
@@ -42,16 +47,7 @@ const CORNER_ICON = 'h-7 w-7 tablet:h-10 tablet:w-10';
 /** How many taps Undo can take back. */
 const UNDO_STEPS = 50;
 
-/** Everything off, so the doll herself can be seen properly. */
-const UNDRESSED = {
-  hat: 'none',
-  shirt: 'none',
-  pants: 'none',
-  dress: 'none',
-  accessory: 'none',
-  makeup: 'none',
-  shoes: 'none',
-};
+const PAINTS = PALETTE.map((color) => ({ name: color, color }));
 
 export default function App() {
   /** What she's wearing, and the looks before it for Undo. */
@@ -74,7 +70,8 @@ export default function App() {
 
   /** The worn item in this tab, if it is something that can be repainted. */
   const worn = isWearable(active) && outfit[active] !== 'none' ? findItem(active, outfit[active]) : undefined;
-  const paint = isWearable(active) ? paintOf(outfit, active) : undefined;
+  const doll = dollOf(outfit);
+  const bare = sameLook(outfit, takeAllOff(outfit));
 
   useEffect(() => saveOutfit(outfit), [outfit]);
   useEffect(() => saveCloset(closet), [closet]);
@@ -113,8 +110,15 @@ export default function App() {
     setRolls((n) => n + 1);
   }
 
+  /** Back to just the doll, with nothing on. */
+  function reset() {
+    change(takeAllOff(outfit), 'doll', 'takeOff');
+    setRolls((n) => n + 1);
+  }
+
   function repaint(color: string | null) {
-    if (isWearable(active)) change(paintItem(outfit, active, color), active, 'paint');
+    if (active === 'hair') change(paintHair(outfit, color), active, 'paint');
+    else if (isWearable(active)) change(paintItem(outfit, active, color), active, 'paint');
   }
 
   function surprise() {
@@ -172,7 +176,7 @@ export default function App() {
 
   // Tabs without a paint row use that space for bigger pictures, so the tray
   // is the same height everywhere and the doll never jumps.
-  const tall = !isWearable(active);
+  const tall = !isWearable(active) && active !== 'hair';
 
   return (
     <div className="h-[100dvh] w-full flex flex-col side:flex-row bg-[#F7E3DD] overflow-hidden">
@@ -184,7 +188,7 @@ export default function App() {
           className="pointer-events-none absolute inset-0 h-full w-full p-3 pt-[calc(0.75rem+env(safe-area-inset-top))] roomy:p-6 roomy:pt-[calc(1.5rem+env(safe-area-inset-top))] tablet:p-6 tablet:pt-[calc(1.5rem+env(safe-area-inset-top))]"
         />
 
-        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] z-10 flex gap-2">
+        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] z-10 flex gap-2 side:gap-1 roomy:gap-2">
           <button
             onClick={undo}
             disabled={!past.length}
@@ -193,12 +197,20 @@ export default function App() {
           >
             <Icon art={BUTTON_ICONS.undo} className={CORNER_ICON} />
           </button>
+          <button
+            onClick={reset}
+            disabled={bare}
+            aria-label="Reset: take everything off"
+            className={`${CORNER} transition-opacity disabled:opacity-40`}
+          >
+            <Icon art={BUTTON_ICONS.reset} className={CORNER_ICON} />
+          </button>
           <button onClick={toggleSound} aria-label="Sound" aria-pressed={loud} className={CORNER}>
             <Icon art={loud ? BUTTON_ICONS.soundOn : BUTTON_ICONS.soundOff} className={CORNER_ICON} />
           </button>
         </div>
 
-        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex gap-2">
+        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex gap-2 side:gap-1 roomy:gap-2">
           <button onClick={surprise} aria-label="Surprise me with a random outfit" className={CORNER}>
             <Icon art={BUTTON_ICONS.dice} className={CORNER_ICON} />
           </button>
@@ -261,6 +273,17 @@ export default function App() {
           })}
         </div>
 
+        {active === 'hair' && (
+          <Dots
+            label="Hair colour"
+            colors={HAIR_COLORS}
+            own={doll.hairStyle === 'rainbow' ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : doll.naturalHair}
+            value={hairPaintOf(outfit) ?? null}
+            small
+            onPick={repaint}
+          />
+        )}
+
         {/* options */}
         <div
           key={active}
@@ -293,7 +316,7 @@ export default function App() {
                   <SceneSvg scene={item.id} framed className="pic-photo w-full rounded-t-xl" />
                 ) : active === 'doll' || active === 'costume' ? (
                   <DollSvg
-                    outfit={active === 'doll' ? { ...previews[i], ...UNDRESSED } : previews[i]}
+                    outfit={active === 'doll' ? takeAllOff(previews[i]) : previews[i]}
                     viewBox={category.frame}
                     className={`w-full ${active === 'costume' ? 'pic-body' : 'pic-tall'}`}
                   />
@@ -312,34 +335,18 @@ export default function App() {
         </div>
 
         {/* colours */}
-        {!tall && (
-          <div className="no-bar flex h-[var(--paint)] shrink-0 items-center gap-2 overflow-x-auto">
-            {worn && (
-              <>
-                <Icon art={BUTTON_ICONS.paint} className="h-7 w-7 shrink-0 tablet:h-9 tablet:w-9" />
-                {/* First dot puts the item's own colour back. */}
-                {[null, ...PALETTE].map((c) => (
-                  <button
-                    key={c ?? 'own'}
-                    onClick={() => repaint(c)}
-                    aria-label={c ? `Colour ${c}` : 'Original colour'}
-                    aria-pressed={(paint ?? null) === c}
-                    className={`tap grid h-9 w-9 tablet:h-12 tablet:w-12 shrink-0 place-items-center rounded-full border-4 ${
-                      (paint ?? null) === c ? 'border-pink-500' : 'border-white'
-                    } shadow`}
-                    style={{ backgroundColor: c ?? worn.color }}
-                  >
-                    {!c && (
-                      <span className="grid h-5 w-5 place-items-center rounded-full bg-white/90 text-sm font-extrabold leading-none text-pink-500">
-                        ↺
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </>
-            )}
-          </div>
-        )}
+        {isWearable(active) &&
+          (worn ? (
+            <Dots
+              label="Colour"
+              colors={PAINTS}
+              own={worn.color}
+              value={paintOf(outfit, active) ?? null}
+              onPick={repaint}
+            />
+          ) : (
+            <div className="h-[var(--paint)] shrink-0" />
+          ))}
       </section>
     </div>
   );
