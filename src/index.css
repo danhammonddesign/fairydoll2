@@ -1,5 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
+
+/* Kept with the game, not fetched from Google, so it works without internet. */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url('@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Turned sideways: doll on the left, tray on the right. Otherwise the tray sits
+   underneath. `roomy` is sideways with space for every tab at once; `tablet` is
+   a big screen held upright, where everything grows. */
+@custom-variant side {
+  @media (orientation: landscape) and (min-width: 560px) {
+    @slot;
+  }
+}
+@custom-variant roomy {
+  @media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) {
+    @slot;
+  }
+}
+@custom-variant tablet {
+  @media (orientation: portrait) and (min-width: 700px) {
+    @slot;
+  }
+}
+
+/* Sizes in the tray. A tab without a paint row makes its pictures taller by
+   exactly that much, which keeps the tray, and so the doll, from moving. */
+:root {
+  --pic: 74px;
+  --paint: 44px;
+  --tile: 84px;
+  --tile-tall: 104px;
+  @variant tablet {
+    --pic: 112px;
+    --paint: 60px;
+    --tile: 124px;
+    --tile-tall: 150px;
+  }
+}
+.pic {
+  height: var(--pic);
+}
+.pic-tall,
+.pic-photo,
+.pic-body {
+  height: calc(var(--pic) + var(--paint) + 0.5rem);
+}
+.tile {
+  width: var(--tile);
+}
+.tile-tall {
+  width: var(--tile-tall);
+}
+@variant side {
+  .pic,
+  .pic-tall {
+    height: 92px;
+  }
+  .pic-photo {
+    height: 124px;
+  }
+  .pic-body {
+    height: 150px;
+  }
+  .tile,
+  .tile-tall {
+    width: 100%;
+  }
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  }
+}
+@media (max-height: 500px) {
+  /* Room for the longest costume name on a phone turned sideways. */
+  .tiles:has(.tile-tall) {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}
 
 @theme {
   --font-sans: 'Baloo 2', ui-rounded, 'Segoe UI', system-ui, sans-serif;

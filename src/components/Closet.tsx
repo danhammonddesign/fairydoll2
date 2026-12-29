@@ -14,7 +14,7 @@ interface Props {
   onThrowAway: (index: number) => void;
 }
 
-const FRAME = 'h-[126px] w-full md:h-[124px]';
+const FRAME = 'pic-photo w-full';
 
 /** The player's saved looks, newest first, after a button to save this one. */
 export function Closet({ looks, outfit, onKeep, onWear, onThrowAway }: Props) {

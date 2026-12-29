@@ -57,8 +57,7 @@ Every item is hand-drawn SVG on a shared 300-wide stage. `src/art/body.tsx`
 holds the head, arm, leg and torso coordinates that all clothing is drawn
 against, and one outline colour and stroke weight are used everywhere — so the
 whole wardrobe looks like it came from the same sketchbook. Nothing is generated
-or downloaded at runtime, so outfits change instantly and the game works
-offline.
+or fetched while playing, so outfits change instantly.
 
 Layers stack back-to-front in `src/components/DollSvg.tsx`:
 wings → back hair → body → face → makeup → shoes → underclothes → clothes → front
@@ -77,6 +76,21 @@ hair → hat → front accessories.
 - `src/savePicture.ts` — turns the doll into a PNG
 - `src/Showcase.tsx` — dev-only contact sheet of every item, at `/?showcase`
 
+## Playing without internet
+
+After one visit online, `src/service-worker.js` keeps a copy of the whole game on
+the device, so it opens with no connection. With a connection it always opens the
+newest version. The build fills in the list of files (`offline` in
+`vite.config.ts`). It can also be added to a phone's or tablet's home screen,
+where it opens full screen with its own icon.
+
+## Putting it online
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which publishes the game
+to GitHub Pages. That needs **Settings → Pages → Source** set to **GitHub
+Actions** once. To check that build locally, run
+`GITHUB_PAGES=true npm run build`, then `GITHUB_PAGES=true npm run preview`.
+
 ## Run locally
 
 **Prerequisites:** Node.js
@@ -88,4 +102,4 @@ npm run build    # production build
 npm run lint     # type-check
 ```
 
-No API keys or network access required.
+No API keys needed.

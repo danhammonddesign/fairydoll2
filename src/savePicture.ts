@@ -54,6 +54,18 @@ async function offer(data: Blob, filename: string) {
     await downloads.save({ filename, data });
     return;
   }
+  // iPhones and iPads (the only ones with `standalone`) put downloads in Files,
+  // or nowhere from a home-screen app. Their share sheet has "Save Image".
+  const file = new File([data], filename, { type: 'image/png' });
+  if ('standalone' in navigator && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return;
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') throw e;
+      // Not allowed right now: download it instead.
+    }
+  }
   const link = document.createElement('a');
   link.href = URL.createObjectURL(data);
   link.download = filename;
@@ -67,7 +79,8 @@ export async function savePicture(layers: SVGSVGElement[], viewBox: string, file
     await offer(await toPng(layers, viewBox), filename);
     return 'saved';
   } catch (e) {
-    // Saying no to the artifact page's prompt isn't an error worth reporting.
-    return (e as { code?: string } | null)?.code === 'declined' ? 'cancelled' : 'failed';
+    // Changing her mind at the prompt isn't an error worth reporting.
+    const { code, name } = (e ?? {}) as { code?: unknown; name?: string };
+    return code === 'declined' || name === 'AbortError' ? 'cancelled' : 'failed';
   }
 }

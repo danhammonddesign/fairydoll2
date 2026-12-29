@@ -42,6 +42,10 @@ const FLOATERS = [
   { e: '✨', x: 24, y: 30, s: 16, d: 3.4 },
 ];
 
+/** The round buttons in the top corners. */
+const CORNER =
+  'tap grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200 tablet:h-16 tablet:w-16 tablet:text-3xl';
+
 /** How many taps Undo can take back. */
 const UNDO_STEPS = 50;
 
@@ -193,13 +197,13 @@ export default function App() {
   const tall = !isWearable(active);
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col md:flex-row bg-[#FFEAF4] overflow-hidden">
+    <div className="h-[100dvh] w-full flex flex-col side:flex-row bg-[#FFEAF4] overflow-hidden">
       {/* ---------------------------------------------------------------- stage */}
       <main className="relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFE3F1] via-[#F6E6FF] to-[#E4F4FF]">
         <SceneSvg
           ref={sceneRef}
           scene={outfit.scene}
-          className="pointer-events-none absolute inset-0 h-full w-full p-3 md:p-6 pt-[calc(0.75rem+env(safe-area-inset-top))] md:pt-[calc(1.5rem+env(safe-area-inset-top))]"
+          className="pointer-events-none absolute inset-0 h-full w-full p-3 pt-[calc(0.75rem+env(safe-area-inset-top))] roomy:p-6 roomy:pt-[calc(1.5rem+env(safe-area-inset-top))] tablet:p-6 tablet:pt-[calc(1.5rem+env(safe-area-inset-top))]"
         />
         {outfit.scene === 'plain' && (
           <div className="pointer-events-none absolute inset-0">
@@ -220,14 +224,14 @@ export default function App() {
           </div>
         )}
 
-        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] left-3 z-10 flex gap-2">
+        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] z-10 flex gap-2">
           <button
             onClick={undo}
             disabled={!past.length}
             aria-label="Undo"
-            className="tap grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200 transition-opacity disabled:opacity-40"
+            className={`${CORNER} transition-opacity disabled:opacity-40`}
           >
-            <svg viewBox="0 0 24 24" className="h-6 w-6 text-pink-500" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-6 w-6 text-pink-500 tablet:h-8 tablet:w-8" aria-hidden>
               <path
                 d="M 9 4 L 4 9 L 9 14 M 4 9 H 14 A 5.5 5.5 0 0 1 14 20 H 9"
                 fill="none"
@@ -242,7 +246,7 @@ export default function App() {
             onClick={toggleSound}
             aria-label="Sound"
             aria-pressed={loud}
-            className="tap grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200"
+            className={CORNER}
           >
             {loud ? '🔊' : '🔇'}
           </button>
@@ -252,26 +256,26 @@ export default function App() {
           <button
             onClick={surprise}
             aria-label="Surprise me with a random outfit"
-            className="tap grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200"
+            className={CORNER}
           >
             🎲
           </button>
           <button
             onClick={save}
             aria-label="Save a picture of your doll"
-            className="tap grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200"
+            className={CORNER}
           >
             💾
           </button>
         </div>
 
         <div className="sway relative h-full w-full">
-          <DollSvg ref={stageRef} outfit={outfit} className="alive h-full w-full p-3 md:p-6 drop-shadow-xl" />
+          <DollSvg ref={stageRef} outfit={outfit} className="alive h-full w-full p-3 roomy:p-6 tablet:p-6 drop-shadow-xl" />
           {burst && (
             <Sparkles
               key={burst.id}
               at={burst.at}
-              className="pointer-events-none absolute inset-0 h-full w-full p-3 md:p-6"
+              className="pointer-events-none absolute inset-0 h-full w-full p-3 roomy:p-6 tablet:p-6"
             />
           )}
         </div>
@@ -284,9 +288,9 @@ export default function App() {
       </main>
 
       {/* ----------------------------------------------------------------- tray */}
-      <section className="shrink-0 md:w-[440px] md:h-full bg-white/95 shadow-[0_-8px_24px_rgba(255,150,190,0.25)] md:shadow-[-8px_0_24px_rgba(255,150,190,0.2)] flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <section className="shrink-0 side:w-[min(440px,50vw)] side:h-full bg-white/95 shadow-[0_-8px_24px_rgba(255,150,190,0.25)] side:shadow-[-8px_0_24px_rgba(255,150,190,0.2)] flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] side:pr-[max(0.75rem,env(safe-area-inset-right))]">
         {/* categories */}
-        <div className="no-bar flex gap-2 overflow-x-auto md:grid md:grid-cols-7 md:gap-1.5 md:overflow-visible">
+        <div className="no-bar flex gap-2 shrink-0 overflow-x-auto roomy:grid roomy:grid-cols-7 roomy:gap-1.5 roomy:overflow-visible">
           {CATEGORIES.map((c) => {
             const on = c.id === active;
             return (
@@ -299,12 +303,12 @@ export default function App() {
                   // Swiped-past tabs pull themselves back into view when tapped.
                   e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                 }}
-                className={`tap flex w-[74px] shrink-0 flex-col items-center justify-center rounded-2xl px-1 py-1.5 transition-colors md:w-auto md:px-0 ${
+                className={`tap flex w-[74px] shrink-0 flex-col items-center justify-center rounded-2xl px-1 py-1.5 transition-colors tablet:w-[96px] tablet:py-2.5 roomy:w-auto roomy:px-0 ${
                   on ? 'bg-pink-400 text-white shadow-md' : 'bg-pink-50 text-pink-400'
                 }`}
               >
-                <span className="text-2xl leading-none">{c.emoji}</span>
-                <span className="mt-1 text-[11px] font-extrabold uppercase tracking-wide md:text-[10px] md:tracking-normal">{c.label}</span>
+                <span className="text-2xl leading-none tablet:text-4xl">{c.emoji}</span>
+                <span className="mt-1 text-[11px] font-extrabold uppercase tracking-wide tablet:text-[13px] roomy:text-[10px] roomy:tracking-normal">{c.label}</span>
               </button>
             );
           })}
@@ -314,7 +318,7 @@ export default function App() {
         <div
           key={active}
           ref={optionsRef}
-          className="no-bar flex gap-2 overflow-x-auto py-1 md:grid md:grid-cols-4 md:auto-rows-min md:content-start md:gap-3 md:flex-1 md:overflow-y-auto"
+          className="no-bar tiles flex gap-2 overflow-x-auto py-1 side:grid side:min-h-0 side:auto-rows-min side:content-start side:gap-3 side:flex-1 side:overflow-y-auto"
         >
           {active === 'closet' ? (
             <Closet
@@ -338,12 +342,12 @@ export default function App() {
                 onClick={() => choose(item)}
               >
                 {active === 'scene' ? (
-                  <SceneSvg scene={item.id} framed className="h-[126px] w-full rounded-t-xl md:h-[124px]" />
+                  <SceneSvg scene={item.id} framed className="pic-photo w-full rounded-t-xl" />
                 ) : (
                   <DollSvg
                     outfit={previews[i]}
                     viewBox={category.thumb}
-                    className={`w-full ${tall ? 'h-[126px]' : 'h-[74px]'} ${active === 'costume' ? 'md:h-[150px]' : 'md:h-[92px]'}`}
+                    className={`w-full ${active === 'costume' ? 'pic-body' : tall ? 'pic-tall' : 'pic'}`}
                   />
                 )}
               </Tile>
@@ -353,7 +357,7 @@ export default function App() {
 
         {/* colours */}
         {!tall && (
-          <div className="no-bar flex h-11 shrink-0 items-center gap-2 overflow-x-auto">
+          <div className="no-bar flex h-[var(--paint)] shrink-0 items-center gap-2 overflow-x-auto">
             {worn && (
               <>
                 <span className="shrink-0 text-lg" aria-hidden>
@@ -366,7 +370,7 @@ export default function App() {
                     onClick={() => repaint(c)}
                     aria-label={c ? `Colour ${c}` : 'Original colour'}
                     aria-pressed={(paint ?? null) === c}
-                    className={`tap grid h-9 w-9 shrink-0 place-items-center rounded-full border-4 ${
+                    className={`tap grid h-9 w-9 tablet:h-12 tablet:w-12 shrink-0 place-items-center rounded-full border-4 ${
                       (paint ?? null) === c ? 'border-pink-500' : 'border-white'
                     } shadow`}
                     style={{ backgroundColor: c ?? worn.color }}
