@@ -181,7 +181,7 @@ export const HATS: Item[] = [
   // One crown shape, six princesses — the gem and emblem do the telling apart.
   ...PRINCESSES.map<Item>((p) => ({
     id: `crown-${p.id}`,
-    name: p.name,
+    name: `${p.short} Crown`,
     theme: p.id,
     color: p.trim,
     draw: ({ color }) => (

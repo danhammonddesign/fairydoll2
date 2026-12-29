@@ -27,7 +27,7 @@ export const MAKEUP: Item[] = [
     draw: ({ color }) => (
       <g>
         {pair(
-          <path d="M 112 94 Q 126 80 140 94 L 150 84" fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" />,
+          <path d="M 140 94 Q 126 80 112 94 L 102 86" fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" />,
         )}
         <path
           d="M 136 139 Q 143 131 150 137 Q 157 131 164 139 Q 150 158 136 139 Z"
@@ -109,7 +109,7 @@ export const MAKEUP: Item[] = [
         {pair(
           <g>
             <path d="M 110 94 Q 126 78 142 94 Q 126 86 110 94 Z" fill="#2B2130" opacity={0.9} />
-            <path d="M 110 94 Q 126 84 141 93 L 152 82" fill="none" stroke="#2B2130" strokeWidth={5.5} strokeLinecap="round" />
+            <path d="M 141 93 Q 126 84 110 94 L 100 84" fill="none" stroke="#2B2130" strokeWidth={5.5} strokeLinecap="round" />
             <path d="M 120 130 l 5 8 l -5 8 l -5 -8 Z" fill={color} stroke={OUTLINE} strokeWidth={2.4} />
           </g>,
         )}
@@ -198,7 +198,7 @@ export const MAKEUP: Item[] = [
     name: 'Hero Mask',
     theme: 'hero',
     color: '#4F8CFF',
-    draw: ({ color }) => (
+    draw: ({ color, eye }) => (
       <g>
         <path
           d="M 96 100 Q 150 84 204 100 Q 206 122 196 128 Q 174 132 162 118 Q 150 112 138 118
@@ -210,8 +210,13 @@ export const MAKEUP: Item[] = [
         />
         <ellipse cx={126} cy={108} rx={15} ry={12} fill="#FFFFFF" />
         <ellipse cx={174} cy={108} rx={15} ry={12} fill="#FFFFFF" />
-        <ellipse cx={126} cy={109} rx={8} ry={9} fill="#33212C" />
-        <ellipse cx={174} cy={109} rx={8} ry={9} fill="#33212C" />
+        {[126, 174].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy={109} r={9.5} fill={eye} />
+            <circle cx={x} cy={110} r={5.5} fill="#33212C" />
+            <circle cx={x - 3} cy={105} r={2.6} fill="#FFFFFF" />
+          </g>
+        ))}
         <path d={bolt(150, 96, 9)} fill="#FFD166" stroke={OUTLINE} strokeWidth={2.2} />
       </g>
     ),
@@ -242,7 +247,7 @@ export const MAKEUP: Item[] = [
   // Royal faces: matching lids, cheek gems and lips.
   ...PRINCESSES.map<Item>((p) => ({
     id: `face-${p.id}`,
-    name: `${p.name} Face`,
+    name: `${p.short} Face`,
     theme: p.id,
     color: p.color,
     draw: ({ color }) => (

@@ -138,7 +138,7 @@ export const SHIRTS: Item[] = [
 
   {
     id: 'unicorn',
-    name: 'Unicorn Sweater',
+    name: 'Unicorn Knit',
     theme: 'unicorn',
     color: '#C79BFF',
     draw: ({ color }) => (
@@ -236,7 +236,7 @@ export const SHIRTS: Item[] = [
   // Royal bodices: same cut, six palettes and emblems.
   ...PRINCESSES.map<Item>((p) => ({
     id: `top-${p.id}`,
-    name: `${p.name} Top`,
+    name: `${p.short} Top`,
     theme: p.id,
     color: p.color,
     draw: ({ color }) => (

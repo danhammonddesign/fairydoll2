@@ -3,7 +3,7 @@ import { Motif } from '../art/motifs';
 import { OUTLINE, shade } from '../art/palette';
 import { bat, bone, flower, shell, starPoints } from '../art/shapes';
 import type { Item } from '../types';
-import { PRINCESSES, RAINBOW_BANDS } from './themes';
+import { PRINCESSES, bandsFor } from './themes';
 
 export const ACCESSORIES: Item[] = [
   { id: 'none', name: 'Nothing', color: '#FFB3CB' },
@@ -125,11 +125,11 @@ export const ACCESSORIES: Item[] = [
     name: 'Rainbow Tail',
     theme: 'unicorn',
     color: '#C79BFF',
-    back: () => (
+    back: ({ color }) => (
       <g>
-        {RAINBOW_BANDS.map((c, i) => (
+        {bandsFor(color, '#C79BFF').map((c, i) => (
           <path
-            key={c}
+            key={i}
             d={`M ${196 + i * 3} ${278} C ${240 + i * 4} ${296 + i * 6} ${248 + i * 4} ${340 + i * 6} ${228 + i * 3} ${372 + i * 5}`}
             fill="none"
             stroke={c}
@@ -209,7 +209,7 @@ export const ACCESSORIES: Item[] = [
   // Royal wands: one shape, six palettes and emblems.
   ...PRINCESSES.map<Item>((p) => ({
     id: `wand-${p.id}`,
-    name: `${p.name} Wand`,
+    name: `${p.short} Wand`,
     theme: p.id,
     color: p.trim,
     draw: ({ color }) => (

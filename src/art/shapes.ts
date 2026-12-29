@@ -108,9 +108,15 @@ export function wave(cx: number, cy: number, s: number): string {
   );
 }
 
-/** A crescent, for witchy and night-time trims. */
+/**
+ * A crescent, for witchy and night-time trims. The tips sit past the middle of
+ * the outer circle; the inner arc has to span them, or it flattens to nothing.
+ */
 export function moon(cx: number, cy: number, r: number): string {
-  return `M ${cx} ${cy - r} A ${r} ${r} 0 1 0 ${cx} ${cy + r} A ${r * 0.78} ${r * 0.78} 0 1 1 ${cx} ${cy - r} Z`;
+  const tipX = cx + r * 0.5;
+  const tipY = r * 0.866;
+  const inner = r * 0.872;
+  return `M ${tipX} ${cy - tipY} A ${r} ${r} 0 1 0 ${tipX} ${cy + tipY} A ${inner} ${inner} 0 1 1 ${tipX} ${cy - tipY} Z`;
 }
 
 export function flower(cx: number, cy: number, r: number): string {

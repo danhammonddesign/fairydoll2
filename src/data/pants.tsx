@@ -3,7 +3,7 @@ import { Motif } from '../art/motifs';
 import { OUTLINE, shade } from '../art/palette';
 import { bolt, paw, starPoints } from '../art/shapes';
 import type { Item } from '../types';
-import { PRINCESSES, RAINBOW_BANDS } from './themes';
+import { PRINCESSES, bandsFor } from './themes';
 
 /** Fitted scale skirt, wide enough to hide the legs behind it. */
 const SCALE_SKIRT =
@@ -246,18 +246,18 @@ export const PANTS: Item[] = [
 
   {
     id: 'rainbowskirt',
-    name: 'Rainbow Skirt',
+    name: 'Stripy Skirt',
     theme: 'rainbowP',
     color: '#FF6F91',
-    draw: () => (
+    draw: ({ color }) => (
       <g>
         <clipPath id="clip-skirt-rainbow">
           <path d={SKIRT} />
         </clipPath>
         <path d={SKIRT} fill="#FFFFFF" {...S} />
         <g clipPath="url(#clip-skirt-rainbow)">
-          {RAINBOW_BANDS.map((c, i) => (
-            <rect key={c} x={70} y={252 + i * 17} width={160} height={18} fill={c} />
+          {bandsFor(color, '#FF6F91').map((c, i) => (
+            <rect key={i} x={70} y={252 + i * 17} width={160} height={18} fill={c} />
           ))}
         </g>
         <path d={SKIRT} fill="none" {...S} />
@@ -269,7 +269,7 @@ export const PANTS: Item[] = [
   // Royal skirts: one A-line, six palettes and emblems.
   ...PRINCESSES.map<Item>((p) => ({
     id: `skirt-${p.id}`,
-    name: `${p.name} Skirt`,
+    name: `${p.short} Skirt`,
     theme: p.id,
     color: p.color,
     draw: ({ color }) => (

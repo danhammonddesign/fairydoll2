@@ -20,24 +20,32 @@ palette and emblem:
 Each option button carries its costume's badge, so matching pieces are easy to
 spot without reading. Mixing costumes is entirely allowed.
 
-| Category | Options |
+| Tab | Options |
 | --- | --- |
-| 👧 Dolls | 12 characters, each with their own skin tone, hair style, hair colour and eye style |
+| 👧 Doll | 12 characters, each with their own skin tone, hair style, hair colour and eyes |
+| 💇‍♀️ Hair | 14 hair colours + her own |
+| 👀 Eyes | 14 eye colours + her own |
+| 👸 Costumes | All 16, each putting on the whole matching set in one tap |
 | 👑 Hats | 16 + "no hat" — one per costume |
 | 👗 Dresses | 16 + "no dress" |
-| 👚 Shirts | 16 + "no shirt" |
-| 👖 Pants | 16 + "no pants" — skirts, tutus, leggings and shorts |
+| 👚 Shirts | 17 + "no shirt" |
+| 👖 Pants | 18 + "no pants" — skirts, tutus, leggings and shorts |
 | 👟 Shoes | 16 + bare feet |
-| 🧚 Extras | 16 + "nothing" — wings, tails, capes, wands, collars |
+| 🧚 Extras | 17 + "nothing" — wings, tails, capes, wands, collars |
 | 💄 Makeup | 16 + natural — whiskers, masks, gems, themed lids and lips |
 
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
-away the dress — the way a real dress-up box works. **Surprise!** dresses the
-doll head-to-toe in one random costume, and **Save** downloads her as a PNG.
+away the dress — the way a real dress-up box works. **🎲** dresses the same doll
+in a random costume, and **💾** saves her as a PNG.
+
+Every piece remembers the colour it was painted, each doll remembers her own
+hair and eye colour, and the whole outfit is kept in the browser's
+`localStorage` for next time. The first dot in the paint row (↺) puts an item's
+original colour back.
 
 ## How the art works
 
-Every item is hand-drawn SVG on a shared 300 × 470 stage. `src/art/body.tsx`
+Every item is hand-drawn SVG on a shared 300-wide stage. `src/art/body.tsx`
 holds the head, arm, leg and torso coordinates that all clothing is drawn
 against, and one outline colour and stroke weight are used everywhere — so the
 whole wardrobe looks like it came from the same sketchbook. Nothing is generated
@@ -45,7 +53,7 @@ or downloaded at runtime, so outfits change instantly and the game works
 offline.
 
 Layers stack back-to-front in `src/components/DollSvg.tsx`:
-wings → back hair → body → face → makeup → clothes → shoes → front hair → hat →
+wings → back hair → body → face → makeup → shoes → clothes → front hair → hat →
 front accessories.
 
 - `src/art/` — palette, shape and motif helpers, body and hair art, and
@@ -53,7 +61,10 @@ front accessories.
   is assembled from
 - `src/data/themes.ts` — the 16 costumes and their palettes
 - `src/data/` — one file per wardrobe category
+- `src/data/looks.ts` — the hair and eye colours
+- `src/data/index.ts` — what tapping an option does, and saving between visits
 - `src/App.tsx` — the kid-facing UI
+- `src/savePicture.ts` — turns the doll into a PNG
 - `src/Showcase.tsx` — dev-only contact sheet of every item, at `/?showcase`
 
 ## Run locally

@@ -2,12 +2,13 @@ import { OUTLINE, shade } from './palette';
 import type { Doll } from '../types';
 
 // ---------------------------------------------------------------------------
-// The doll lives on a fixed 300 x 470 stage. Every hat, shirt and shoe in the
-// game is drawn against these exact coordinates, which is why the layers
-// always line up.
+// The doll stands on a fixed 300-wide stage, soles near y = 420. Every hat,
+// shirt and shoe in the game is drawn against these exact coordinates, which
+// is why the layers always line up. The stage starts above zero to leave
+// headroom for tall hats like the bunny ears.
 // ---------------------------------------------------------------------------
 
-export const STAGE = '0 0 300 470';
+export const STAGE = '0 -36 300 480';
 
 export const HEAD = { cx: 150, cy: 100, rx: 54, ry: 58 };
 export const ARM_L = 'M 120 190 C 104 216 98 250 102 284';
@@ -74,19 +75,6 @@ const EYE_Y = 108;
 
 function Eye({ x, color, style }: { x: number; color: string; style: Doll['eyeStyle'] }) {
   const flip = x > 150 ? -1 : 1;
-
-  if (style === 'happy') {
-    // Upside-down U — the classic "^_^" smiling eye.
-    return (
-      <path
-        d={`M ${x - 13} ${EYE_Y + 5} Q ${x} ${EYE_Y - 15} ${x + 13} ${EYE_Y + 5}`}
-        fill="none"
-        stroke={OUTLINE}
-        strokeWidth={6}
-        strokeLinecap="round"
-      />
-    );
-  }
 
   const rx = style === 'cat' ? 11 : 13;
   const ry = style === 'cat' ? 14 : 16;

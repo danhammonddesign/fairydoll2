@@ -1,21 +1,18 @@
 import type { ReactNode } from 'react';
 
-export type CategoryId =
-  | 'doll'
-  | 'hat'
-  | 'shirt'
-  | 'pants'
-  | 'dress'
-  | 'accessory'
-  | 'makeup'
-  | 'shoes';
+/** Things the doll puts on. */
+export type WearableId = 'hat' | 'shirt' | 'pants' | 'dress' | 'accessory' | 'makeup' | 'shoes';
+
+/** Every tab in the tray. */
+export type CategoryId = WearableId | 'doll' | 'hair' | 'eyes' | 'costume';
 
 /** Everything a drawing function is allowed to know about the doll. */
 export interface DrawCtx {
-  /** The colour the player picked for this category. */
+  /** The colour the player picked for this item. */
   color: string;
   skin: string;
   hair: string;
+  eye: string;
 }
 
 export interface Item {
@@ -38,17 +35,15 @@ export interface Doll {
   hair: string;
   hairStyle: string;
   eye: string;
-  eyeStyle: 'round' | 'sparkle' | 'happy' | 'cat';
+  eyeStyle: 'round' | 'sparkle' | 'cat';
 }
 
-export interface Outfit {
+export interface Outfit extends Record<WearableId, string> {
   doll: string;
-  hat: string;
-  shirt: string;
-  pants: string;
-  dress: string;
-  accessory: string;
-  makeup: string;
-  shoes: string;
-  colors: Record<CategoryId, string>;
+  /**
+   * Colours the player chose, keyed by `paintKey`. Anything missing keeps its
+   * own colour, so a repainted hat is still repainted after trying another on,
+   * and each doll keeps her own hair and eye colour.
+   */
+  paints: Record<string, string>;
 }

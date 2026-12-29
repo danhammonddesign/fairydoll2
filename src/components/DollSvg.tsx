@@ -1,8 +1,8 @@
 import { forwardRef } from 'react';
 import { Body, Face, STAGE } from '../art/body';
 import { HAIR_STYLES } from '../art/hair';
-import { DOLLS, findItem } from '../data';
-import type { CategoryId, DrawCtx, Outfit } from '../types';
+import { dollOf, findItem, paintOf } from '../data';
+import type { Outfit, WearableId } from '../types';
 
 interface Props {
   outfit: Outfit;
@@ -18,19 +18,17 @@ export const DollSvg = forwardRef<SVGSVGElement, Props>(function DollSvg(
   { outfit, viewBox = STAGE, className },
   ref,
 ) {
-  const doll = DOLLS.find((d) => d.id === outfit.doll) ?? DOLLS[0];
+  const doll = dollOf(outfit);
   const hair = HAIR_STYLES[doll.hairStyle];
 
-  const ctx = (cat: CategoryId): DrawCtx => ({
-    color: outfit.colors[cat],
-    skin: doll.skin,
-    hair: doll.hair,
-  });
-
-  const layer = (cat: CategoryId, which: 'draw' | 'back' = 'draw') => {
-    const item = findItem(cat, outfit[cat as keyof Omit<Outfit, 'colors'>] as string);
-    const fn = item?.[which];
-    return fn ? fn(ctx(cat)) : null;
+  const layer = (cat: WearableId, which: 'draw' | 'back' = 'draw') => {
+    const item = findItem(cat, outfit[cat]);
+    return item?.[which]?.({
+      color: paintOf(outfit, cat) ?? item.color,
+      skin: doll.skin,
+      hair: doll.hair,
+      eye: doll.eye,
+    });
   };
 
   const wearingDress = outfit.dress !== 'none';

@@ -270,7 +270,7 @@ export const DRESSES: Item[] = [
   // Royal gowns: one silhouette, six palettes and emblems.
   ...PRINCESSES.map<Item>((p) => ({
     id: `gown-${p.id}`,
-    name: `${p.name} Gown`,
+    name: `${p.short} Gown`,
     theme: p.id,
     color: p.color,
     draw: ({ color }) => (

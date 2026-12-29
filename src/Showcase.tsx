@@ -1,5 +1,5 @@
 import { DollSvg } from './components/DollSvg';
-import { CATEGORIES, DEFAULT_OUTFIT, DRESSES, PANTS, randomOutfit } from './data';
+import { CATEGORIES, DEFAULT_OUTFIT, DRESSES, PANTS, applyItem, randomOutfit } from './data';
 import type { Item, Outfit } from './types';
 
 /** Dev-only contact sheet: every option in the wardrobe on one page. */
@@ -23,7 +23,6 @@ export default function Showcase() {
         dress: cat === 'dress' ? item.id : 'none',
         pants: cat === 'pants' ? item.id : 'none',
         shirt: cat === 'pants' ? 'none' : DEFAULT_OUTFIT.shirt,
-        colors: { ...DEFAULT_OUTFIT.colors, [cat]: item.color, shoes: '#FF4F5A' },
       };
       return (
         <div key={item.id} className="w-[104px]">
@@ -72,27 +71,10 @@ export default function Showcase() {
           <h2 className="font-bold text-pink-600">{c.label}</h2>
           <div className="flex flex-wrap gap-1">
             {c.items.map((item) => {
-              const o: Outfit = {
-                ...DEFAULT_OUTFIT,
-                hat: 'none',
-                accessory: 'none',
-                makeup: 'none',
-                colors: { ...DEFAULT_OUTFIT.colors, [c.id]: item.color },
-              };
-              if (c.id === 'doll') {
-                Object.assign(o, {
-                  doll: item.id,
-                  dress: 'none',
-                  shoes: 'none',
-                });
-              } else {
-                (o as unknown as Record<string, unknown>)[c.id] = item.id;
-                if (c.id === 'shirt' || c.id === 'pants') o.dress = 'none';
-                if (c.id === 'shoes') {
-                  o.dress = 'none';
-                  o.pants = 'none';
-                }
-              }
+              const bare = { ...DEFAULT_OUTFIT, hat: 'none', accessory: 'none', makeup: 'none' };
+              if (['doll', 'shirt', 'pants', 'shoes'].includes(c.id)) bare.dress = 'none';
+              if (c.id === 'doll') bare.shoes = 'none';
+              const o = applyItem(bare, c.id, item.id);
               return (
                 <div key={item.id} className="w-[110px]">
                   <DollSvg outfit={o} viewBox={c.thumb} className="h-[110px] w-full bg-pink-50 rounded" />

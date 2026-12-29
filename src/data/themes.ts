@@ -1,4 +1,5 @@
 import type { MotifKind } from '../art/motifs';
+import { shade } from '../art/palette';
 
 /**
  * Costumes. Every category has one piece per theme, so a whole outfit can be
@@ -15,6 +16,8 @@ export interface Theme {
 
 /** The princesses share one silhouette and differ by palette and emblem. */
 export interface Princess extends Theme {
+  /** Fits on an option button: "Ice Gown", not "Ice Princess Gown". */
+  short: string;
   gem: string;
   motif: MotifKind;
 }
@@ -33,17 +36,21 @@ const CHARACTERS: Theme[] = [
 ];
 
 export const PRINCESSES: Princess[] = [
-  { id: 'pinkP', name: 'Pink Princess', emoji: '👑', color: '#FF9FC4', trim: '#FFD166', gem: '#FF5C8A', motif: 'heart' },
-  { id: 'iceP', name: 'Ice Princess', emoji: '❄️', color: '#A8E6FF', trim: '#EAF7FF', gem: '#7FD6FF', motif: 'snow' },
-  { id: 'fireP', name: 'Fire Princess', emoji: '🔥', color: '#FF7A3C', trim: '#FFD166', gem: '#FF3B30', motif: 'flame' },
-  { id: 'rainbowP', name: 'Rainbow Princess', emoji: '🌈', color: '#FF6F91', trim: '#FFF0A8', gem: '#6EC6FF', motif: 'rainbow' },
-  { id: 'midnightP', name: 'Midnight Princess', emoji: '🌙', color: '#241C2E', trim: '#C9A9FF', gem: '#B98CFF', motif: 'moon' },
-  { id: 'oceanP', name: 'Ocean Princess', emoji: '🌊', color: '#2E9BD6', trim: '#9FE8E0', gem: '#45C4C0', motif: 'wave' },
+  { id: 'pinkP', name: 'Pink Princess', short: 'Pink', emoji: '👑', color: '#FF9FC4', trim: '#FFD166', gem: '#FF5C8A', motif: 'heart' },
+  { id: 'iceP', name: 'Ice Princess', short: 'Ice', emoji: '❄️', color: '#A8E6FF', trim: '#EAF7FF', gem: '#7FD6FF', motif: 'snow' },
+  { id: 'fireP', name: 'Fire Princess', short: 'Fire', emoji: '🔥', color: '#FF7A3C', trim: '#FFD166', gem: '#FF3B30', motif: 'flame' },
+  { id: 'rainbowP', name: 'Rainbow Princess', short: 'Rainbow', emoji: '🌈', color: '#FF6F91', trim: '#FFF0A8', gem: '#6EC6FF', motif: 'rainbow' },
+  { id: 'midnightP', name: 'Midnight Princess', short: 'Midnight', emoji: '🌙', color: '#241C2E', trim: '#C9A9FF', gem: '#B98CFF', motif: 'moon' },
+  { id: 'oceanP', name: 'Ocean Princess', short: 'Ocean', emoji: '🌊', color: '#2E9BD6', trim: '#9FE8E0', gem: '#45C4C0', motif: 'wave' },
 ];
 
 export const THEMES: Theme[] = [...CHARACTERS, ...PRINCESSES];
 
 export const RAINBOW_BANDS = ['#FF6F91', '#FF9E6D', '#FFD166', '#B8E986', '#6EC6FF', '#B98CFF'];
+
+/** Rainbow stripes, until the player picks a colour: then shades of that one. */
+export const bandsFor = (color: string, own: string) =>
+  color === own ? RAINBOW_BANDS : [24, 14, 4, -6, -16, -26].map((amt) => shade(color, amt));
 
 export function themeOf(id?: string): Theme | undefined {
   return THEMES.find((t) => t.id === id);
