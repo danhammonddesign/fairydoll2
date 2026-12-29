@@ -26,21 +26,11 @@ import {
 } from './data';
 import { PALETTE } from './art/palette';
 import { PICTURE } from './art/body';
+import { GRAIN } from './art/grain';
 import { savePicture } from './savePicture';
 import { play, setSound, soundOn } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
-/** Fixed positions so the floating background never re-shuffles on render. */
-const FLOATERS = [
-  { e: '💖', x: 8, y: 14, s: 26, d: 0 },
-  { e: '⭐', x: 84, y: 10, s: 22, d: 1.4 },
-  { e: '🌸', x: 16, y: 74, s: 24, d: 2.2 },
-  { e: '✨', x: 90, y: 62, s: 20, d: 0.8 },
-  { e: '🦋', x: 6, y: 44, s: 22, d: 3 },
-  { e: '💕', x: 92, y: 86, s: 20, d: 2.6 },
-  { e: '⭐', x: 74, y: 34, s: 16, d: 1.9 },
-  { e: '✨', x: 24, y: 30, s: 16, d: 3.4 },
-];
 
 /** The round buttons in the top corners. */
 const CORNER =
@@ -197,32 +187,14 @@ export default function App() {
   const tall = !isWearable(active);
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col side:flex-row bg-[#FFEAF4] overflow-hidden">
+    <div className="h-[100dvh] w-full flex flex-col side:flex-row bg-[#F7E3DD] overflow-hidden">
       {/* ---------------------------------------------------------------- stage */}
-      <main className="relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFE3F1] via-[#F6E6FF] to-[#E4F4FF]">
+      <main className="relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-[#F2D3CE]">
         <SceneSvg
           ref={sceneRef}
           scene={outfit.scene}
           className="pointer-events-none absolute inset-0 h-full w-full p-3 pt-[calc(0.75rem+env(safe-area-inset-top))] roomy:p-6 roomy:pt-[calc(1.5rem+env(safe-area-inset-top))] tablet:p-6 tablet:pt-[calc(1.5rem+env(safe-area-inset-top))]"
         />
-        {outfit.scene === 'plain' && (
-          <div className="pointer-events-none absolute inset-0">
-            {FLOATERS.map((f, i) => (
-              <span
-                key={i}
-                className="absolute float-soft select-none opacity-70"
-                style={{
-                  left: `${f.x}%`,
-                  top: `${f.y}%`,
-                  fontSize: f.s,
-                  animationDelay: `${f.d}s`,
-                }}
-              >
-                {f.e}
-              </span>
-            ))}
-          </div>
-        )}
 
         <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] z-10 flex gap-2">
           <button
@@ -270,7 +242,7 @@ export default function App() {
         </div>
 
         <div className="sway relative h-full w-full">
-          <DollSvg ref={stageRef} outfit={outfit} className="alive h-full w-full p-3 roomy:p-6 tablet:p-6 drop-shadow-xl" />
+          <DollSvg ref={stageRef} outfit={outfit} className="alive overflow-visible h-full w-full p-3 roomy:p-6 tablet:p-6 drop-shadow-xl" />
           {burst && (
             <Sparkles
               key={burst.id}
@@ -280,6 +252,8 @@ export default function App() {
           )}
         </div>
 
+        <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRAIN }} aria-hidden />
+
         {cheer && (
           <div className="pop absolute top-1/4 left-1/2 -translate-x-1/2 z-20 rounded-full bg-white/95 px-6 py-2 text-xl font-extrabold text-pink-500 shadow-lg ring-2 ring-pink-200">
             {cheer}
@@ -288,7 +262,7 @@ export default function App() {
       </main>
 
       {/* ----------------------------------------------------------------- tray */}
-      <section className="shrink-0 side:w-[min(440px,50vw)] side:h-full bg-white/95 shadow-[0_-8px_24px_rgba(255,150,190,0.25)] side:shadow-[-8px_0_24px_rgba(255,150,190,0.2)] flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] side:pr-[max(0.75rem,env(safe-area-inset-right))]">
+      <section className="shrink-0 side:w-[min(440px,50vw)] side:h-full bg-[#FCF6EF] shadow-[0_-8px_24px_rgba(150,90,80,0.18)] side:shadow-[-8px_0_24px_rgba(150,90,80,0.15)] flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] side:pr-[max(0.75rem,env(safe-area-inset-right))]">
         {/* categories */}
         <div className="no-bar flex gap-2 shrink-0 overflow-x-auto roomy:grid roomy:grid-cols-7 roomy:gap-1.5 roomy:overflow-visible">
           {CATEGORIES.map((c) => {

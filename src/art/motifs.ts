@@ -1,0 +1,129 @@
+import { C, INK, RAINBOW, dk, lt } from './palette';
+import { F, L, P, at, circ } from './ink';
+
+// Small pictures used all over the wardrobe, each about 25 wide around 0,0.
+
+export const HEART =
+  'M 0 9 C -14 -1 -11 -12 -4.5 -11 C -1.5 -10.5 0 -8 0 -6 C 0 -8 1.5 -10.5 4.5 -11 C 11 -12 14 -1 0 9 Z';
+export const STAR = (r = 10, k = 0.5, p = 5) =>
+  'M ' +
+  [...Array(p * 2)]
+    .map((_, i) => {
+      const q = i % 2 ? r * k : r,
+        a = Math.PI * (i / p) - Math.PI / 2;
+      return `${(q * Math.cos(a)).toFixed(1)} ${(q * Math.sin(a)).toFixed(1)}`;
+    })
+    .join(' L ') +
+  ' Z';
+export const MOON = 'M 3 -11 A 11 11 0 1 0 11 5 A 9 9 0 0 1 3 -11 Z';
+export const BOLT = 'M 3 -13 L -9 2 L -1 2 L -4 13 L 9 -3 L 1 -3 Z';
+export const PAW = [
+  circ(0, 4, 6.5, 5.5),
+  circ(-8, -3, 2.8, 3.4),
+  circ(-3, -8, 2.8, 3.4),
+  circ(3.5, -8, 2.8, 3.4),
+  circ(8.5, -3, 2.8, 3.4),
+].join(' ');
+export const SHELL = 'M 0 10 L -5 8 C -14 2 -13 -7 -8 -7 C -7 -12 -2 -12 0 -9 C 2 -12 7 -12 8 -7 C 13 -7 14 2 5 8 Z';
+
+/** A friendly skull. */
+export const SKULL = (c = '#FFF8EE') =>
+  P(
+    'M -13 -2 C -13 -17 13 -17 13 -2 C 13 3 10 6 7.5 7 L 7 11 Q 5 13.5 2.6 11 Q 0 13.5 -2.6 11 Q -5 13.5 -7 11 L -7.5 7 C -10 6 -13 3 -13 -2 Z',
+    c,
+    '',
+    2.6,
+  ) +
+  F(circ(-5.2, -1, 3.2, 3.9) + ' ' + circ(5.2, -1, 3.2, 3.9), INK) +
+  F('M 0 3 l -1.8 3 h 3.6 Z', INK);
+/** The same with no outline, for printing on cloth. */
+export const skullFlat = (c: string, bg: string) =>
+  F(
+    'M -13 -2 C -13 -17 13 -17 13 -2 C 13 3 10 6 7.5 7 L 7 11 Q 5 13.5 2.6 11 Q 0 13.5 -2.6 11 Q -5 13.5 -7 11 L -7.5 7 C -10 6 -13 3 -13 -2 Z',
+    c,
+  ) + F(circ(-5.2, -1, 3.2, 3.9) + ' ' + circ(5.2, -1, 3.2, 3.9) + ' M 0 3 l -1.8 3 h 3.6 Z', bg);
+export const FLAKE = (c: string, w = 2.4) =>
+  L(
+    [0, 60, 120]
+      .map((a) => {
+        const x = Math.cos((a * Math.PI) / 180),
+          y = Math.sin((a * Math.PI) / 180),
+          p = (r, d) => `${(r * x - d * y).toFixed(1)} ${(r * y + d * x).toFixed(1)}`;
+        return `M ${p(-11, 0)} L ${p(11, 0)} M ${p(10, -4)} L ${p(6, 0)} L ${p(10, 4)} M ${p(-10, -4)} L ${p(-6, 0)} L ${p(-10, 4)}`;
+      })
+      .join(' '),
+    c,
+    w,
+  );
+export const FLAME =
+  'M 0 12 C -13 10 -11 -3 -5 -8 C -5 -4 -3 -3 -1 -4 C -3 -10 0 -14 4 -17 C 3 -10 12 -5 10 4 C 9 9 6 12 0 12 Z';
+export const WAVE = 'M -12 9 C -12 -8 2 -14 10 -6 C 14 0 6 5 3 0 C 0 4 4 9 12 9 Z';
+export const FLOWER = (c: string, m = C.gold, o = true) => {
+  const p = [0, 72, 144, 216, 288].map((a) => {
+    const t = ((a - 90) * Math.PI) / 180;
+    return [9 * Math.cos(t), 9 * Math.sin(t)];
+  });
+  return (
+    (o ? p.map(([x, y]) => F(circ(x, y, 9.6), INK)).join('') : '') +
+    p.map(([x, y]) => F(circ(x, y, 7), c)).join('') +
+    (o ? P(circ(0, 0, 5), m, '', 2.4) : F(circ(0, 0, 4.5), m))
+  );
+};
+export const ROSE = (c: string) =>
+  P(
+    'M -14 2 C -16 -12 -2 -17 6 -13 C 16 -12 17 2 11 9 C 4 17 -11 14 -14 2 Z',
+    c,
+    F('M 0 14 C 10 8 12 -2 10 -14 H 22 V 18 Z', dk(c)),
+    2.6,
+  ) + L('M -5 2 C -8 -6 4 -10 6 -2 C 7 5 -3 7 -8 3 M 6 -2 C 10 -4 12 -8 9 -12', dk(c, 0.55), 2.4);
+export const kitty = (c: string) =>
+  P('M -20 -6 L -20 -24 L -8 -16 H 8 L 20 -24 V -6 C 24 14 -24 14 -20 -6 Z', c, '', 3) +
+  L('M -8 -3 v 2 M 8 -3 v 2', INK, 5) +
+  F('M -3 2 h 6 l -3 4 Z', C.pink);
+export const bone = (c: string) =>
+  F('M -16 -4 C -24 -14 -36 -4 -28 2 C -36 8 -24 18 -16 8 H 16 C 24 18 36 8 28 2 C 36 -4 24 -14 16 -4 Z', c);
+export const BONE_EDGE = L(
+  'M -16 -4 C -24 -14 -36 -4 -28 2 C -36 8 -24 18 -16 8 H 16 C 24 18 36 8 28 2 C 36 -4 24 -14 16 -4 Z',
+  INK,
+  7,
+);
+export const bow = (c: string, s = 1) =>
+  at(
+    0,
+    0,
+    s,
+    P(
+      'M -5 0 C -24 -26 -48 -20 -46 0 C -48 20 -24 26 -5 0 Z M 5 0 C 24 -26 48 -20 46 0 C 48 20 24 26 5 0 Z',
+      c,
+      F('M -60 6 H 60 V 30 H -60 Z', dk(c, 0.16)),
+      4,
+    ) + P(circ(0, 0, 10), lt(c, 0.15), '', 4),
+  );
+/** Lines on a shell. */
+export const shellLines = (c: string) => L('M 0 8 L -6 -6 M 0 8 V -8 M 0 8 L 6 -6', dk(c, 0.35), 1.6);
+export const bowFlat = 'M 14 0 C 2 -12 -12 -8 -10 0 C -12 8 2 12 14 0 Z';
+/** Four stripes of a tiny rainbow. */
+export const arc = (bands = RAINBOW) =>
+  [0, 1, 2, 3]
+    .map((i) => L(`M ${-12 + i * 3} 7 A ${12 - i * 3} ${12 - i * 3} 0 0 1 ${12 - i * 3} 7`, bands[i], 3.1))
+    .join('');
+export const rainbowBadge = (bands = RAINBOW) =>
+  P('M -14 8 A 14 14 0 0 1 14 8 H 1.5 A 1.5 1.5 0 0 0 -1.5 8 Z', bands[3], arc(bands), 1.8);
+export type MotifKind = 'heart' | 'snow' | 'flame' | 'rainbow' | 'moon' | 'wave';
+/** Each princess's emblem, flat, in any colour. */
+export const emblem = (kind: MotifKind, c: string): string => {
+  switch (kind) {
+    case 'heart':
+      return F(HEART, c);
+    case 'snow':
+      return FLAKE(c);
+    case 'flame':
+      return F(FLAME, c);
+    case 'rainbow':
+      return arc();
+    case 'moon':
+      return F(MOON, c);
+    case 'wave':
+      return F(WAVE, c);
+  }
+};

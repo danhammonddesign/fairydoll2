@@ -1,3 +1,5 @@
+import { grainOver } from './art/grain';
+
 /** Set when the page is hosted as a claude.ai artifact; see `offer`. */
 interface ArtifactHost {
   use(name: 'downloads'): Promise<{ save(file: { filename: string; data: Blob }): Promise<unknown> } | null>;
@@ -20,14 +22,15 @@ function load(src: string): Promise<HTMLImageElement> {
 
 /** Stack the drawings, back to front, into one picture framed by `viewBox`. */
 async function toPng(layers: SVGSVGElement[], viewBox: string): Promise<Blob> {
-  const [, , w, h] = viewBox.split(' ').map(Number);
+  const [x, y, w, h] = viewBox.split(' ').map(Number);
   const height = Math.round((WIDTH * h) / w);
   const picture = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   picture.setAttribute('viewBox', viewBox);
   picture.setAttribute('width', String(WIDTH));
   picture.setAttribute('height', String(height));
   for (const layer of layers) picture.append(...layer.cloneNode(true).childNodes);
-  const source = new XMLSerializer().serializeToString(picture);
+  const drawn = new XMLSerializer().serializeToString(picture);
+  const source = drawn.replace(/<\/svg>$/, `${grainOver(x, y, w, h)}</svg>`);
 
   // Some hosts block blob: in img-src, others block data:. Try both.
   const blobUrl = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));

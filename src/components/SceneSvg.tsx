@@ -1,6 +1,7 @@
 import { forwardRef, memo } from 'react';
 import { PICTURE, STAGE } from '../art/body';
 import { sceneOf } from '../data/scenes';
+import { Art } from './Art';
 
 interface Props {
   scene: string;
@@ -20,7 +21,9 @@ export const SceneSvg = memo(
         className={`${framed ? '' : 'overflow-visible'} ${className}`}
         aria-hidden
       >
-        {sceneOf(scene).draw()}
+        <g strokeLinejoin="round" strokeLinecap="round">
+          <Art svg={sceneOf(scene).draw()} />
+        </g>
       </svg>
     );
   }),

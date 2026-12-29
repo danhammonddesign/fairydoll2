@@ -83,6 +83,13 @@
 }
 
 @theme {
+  /* Dusty rose, to match the art. */
+  --color-pink-50: #faeee8;
+  --color-pink-100: #f3ddd5;
+  --color-pink-200: #ecc9c1;
+  --color-pink-300: #dfa69f;
+  --color-pink-400: #c4706f;
+  --color-pink-500: #ac5457;
   --font-sans: 'Baloo 2', ui-rounded, 'Segoe UI', system-ui, sans-serif;
 }
 
@@ -96,7 +103,7 @@ body {
   margin: 0;
   overflow: hidden;
   font-family: var(--font-sans);
-  background: #ffeaf4;
+  background: #f7e3dd;
   /* Keep taps snappy and stop kids double-tap-zooming the doll away. */
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -118,19 +125,6 @@ body {
 }
 .tap:active {
   transform: scale(0.93);
-}
-
-@keyframes floatSoft {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-6deg);
-  }
-  50% {
-    transform: translateY(-18px) rotate(6deg);
-  }
-}
-.float-soft {
-  animation: floatSoft 5s ease-in-out infinite;
 }
 
 @keyframes popIn {
@@ -239,7 +233,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .float-soft,
   .pop,
   .sway,
   .alive .eye,

@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import type { FaceLook, Legwear } from './art/body';
+import type { HandSpot } from './art/garments';
+import type { HAIR_STYLES, HatFit } from './art/hair';
 
 /** Things the doll puts on. */
 export type WearableId = 'hat' | 'shirt' | 'pants' | 'dress' | 'accessory' | 'makeup' | 'shoes';
@@ -11,9 +13,12 @@ export interface DrawCtx {
   /** The colour the player picked for this item. */
   color: string;
   skin: string;
-  hair: string;
-  eye: string;
+  /** Where her sleeve leaves her hand. */
+  hand?: HandSpot;
 }
+
+/** Drawings are strings of SVG; see art/ink.ts. */
+type Draw = (ctx: DrawCtx) => string;
 
 export interface Item {
   id: string;
@@ -22,10 +27,20 @@ export interface Item {
   theme?: string;
   /** Default colour, used until the player repaints it. */
   color: string;
-  /** Drawn in front of the body. */
-  draw?: (ctx: DrawCtx) => ReactNode;
-  /** Drawn behind the body (wings, tails, backpacks). */
-  back?: (ctx: DrawCtx) => ReactNode;
+  /** Drawn on the part of her it is worn on. */
+  draw?: Draw;
+  /** Drawn behind her (wings, tails, capes). */
+  back?: Draw;
+  /** Drawn in front of everything (wands, bags). */
+  front?: Draw;
+  /** Clothes: what is on her legs under them. */
+  legs?: (color: string) => Legwear;
+  /** Clothes with sleeves: where her hands end up. */
+  hand?: HandSpot;
+  /** Hats: how her hair makes room. */
+  fit?: HatFit;
+  /** Makeup: what it does to her face. */
+  face?: (color: string) => FaceLook;
 }
 
 export interface Doll {
@@ -33,9 +48,9 @@ export interface Doll {
   name: string;
   skin: string;
   hair: string;
-  hairStyle: string;
+  hairStyle: keyof typeof HAIR_STYLES;
   eye: string;
-  eyeStyle: 'round' | 'sparkle' | 'cat';
+  freckles?: boolean;
 }
 
 export interface Outfit extends Record<WearableId, string> {

@@ -1,0 +1,227 @@
+import { C, INK, bandsFor, dk, lt } from '../art/palette';
+import { F, L, P, at, both, circ, spread } from '../art/ink';
+import { STAR, MOON, BOLT, PAW, SHELL, SKULL, FLOWER, kitty, bone, BONE_EDGE, shellLines, emblem } from '../art/motifs';
+import { bellL, bellS, stripesS, loose, side, collar, curve, scallops } from '../art/garments';
+import { PRINCESSES } from './themes';
+import type { Item } from '../types';
+
+// Drawn at the body's size. Each top brings its own sleeves and hands.
+
+export const SHIRTS: Item[] = [
+  { id: 'none', name: 'No Shirt', color: C.pink },
+  {
+    id: 'witch',
+    name: 'Witch Top',
+    theme: 'witch',
+    color: '#7F6299',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, C.coral) +
+      P(
+        'M 268 377 H 332 C 341 410 368 440 384 466 L 366 490 L 344 474 L 322 496 L 300 478 L 278 496 L 256 474 L 234 490 L 216 466 C 232 440 259 410 268 377 Z',
+        color,
+        F('M 332 370 C 346 410 356 450 362 540 H 420 V 370 Z', INK, 0.12) +
+          spread(STAR(9), '#F8DE98', [
+            [266, 448],
+            [330, 452, 10, 0.9],
+          ]) +
+          spread(MOON, '#F8DE98', [[299, 462, 0, 0.9]]),
+      ) +
+      P('M 256 374 Q 300 398 344 374 L 354 392 L 328 404 L 300 396 L 272 404 L 246 392 Z', C.cream) +
+      at(300, 406, 1, SKULL()),
+  },
+  {
+    id: 'fairy',
+    name: 'Petal Top',
+    theme: 'fairy',
+    color: C.sage,
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, lt(color, 0.3), C.pink) +
+      [
+        [246, 20],
+        [354, -20],
+        [264, 12],
+        [336, -12],
+        [282, 6],
+        [318, -6],
+        [300, 0],
+      ]
+        .map(([x, a], i) =>
+          at(
+            x,
+            440,
+            1,
+            P(
+              'M -4 -14 C -26 10 -20 36 0 52 C 20 36 26 10 4 -14 Z',
+              i % 2 ? color : lt(color, 0.22),
+              L('M 0 0 V 42', dk(color, 0.35), 3),
+            ),
+            a,
+          ),
+        )
+        .join('') +
+      P(
+        'M 268 377 H 332 C 340 404 356 426 370 446 Q 300 466 230 446 C 244 426 260 404 268 377 Z',
+        color,
+        F('M 332 370 H 390 V 500 H 346 Z', INK, 0.11),
+      ) +
+      at(300, 416, 1.5, FLOWER(C.cream)),
+  },
+  {
+    id: 'cat',
+    name: 'Kitty Tee',
+    theme: 'cat',
+    color: C.black,
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, color, C.pink) +
+      loose(color, '', { band: C.pink }) +
+      collar(C.pink) +
+      at(300, 436, 1.4, kitty(C.cream)),
+  },
+  {
+    id: 'dog',
+    name: 'Puppy Hoodie',
+    theme: 'dog',
+    color: '#A9714B',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, C.cream) +
+      loose(color, '', { band: C.cream }) +
+      collar('#C99570') +
+      L('M 288 404 V 422 M 312 404 V 422', C.cream, 4) +
+      at(300, 446, 1.9, F(PAW, C.cream)),
+  },
+  {
+    id: 'gothic',
+    name: 'Corset Top',
+    theme: 'gothic',
+    color: '#463A44',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, lt(color, 0.12), '#C8453F') +
+      loose(color, F('M 286 370 H 314 L 322 510 H 278 Z', '#C8453F') + curve(464, 30, lt(color, 0.12))) +
+      L('M 286 414 L 314 430 M 314 414 L 286 430 M 284 438 L 316 454 M 316 438 L 284 454', C.cream, 4) +
+      at(300, 392, 1.05, SKULL()),
+  },
+  {
+    id: 'mermaid',
+    name: 'Shell Top',
+    theme: 'mermaid',
+    color: '#7FBFA8',
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, lt(color, 0.4), C.pink) +
+      loose(color, scallops(408, 5, dk(color, 0.4)) + curve(464, 40, lt(color, 0.4))) +
+      both(at(281, 398, 1.5, P(SHELL, C.pink, shellLines(C.pink), 2.6))),
+  },
+  {
+    id: 'unicorn',
+    name: 'Unicorn Knit',
+    theme: 'unicorn',
+    color: C.lav,
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, C.cream) +
+      loose(
+        color,
+        bandsFor(color, C.lav)
+          .map((c, i) => curve(410 + i * 9, 9, c))
+          .join(''),
+        { band: C.cream },
+      ) +
+      collar(C.cream) +
+      at(300, 408, 1, P(STAR(12, 0.52), C.gold, '', 3)),
+  },
+  {
+    id: 'ballerina',
+    name: 'Ballet Top',
+    theme: 'ballerina',
+    color: '#F4A9B8',
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, lt(color, 0.4), C.cream) +
+      loose(color, curve(464, 40, lt(color, 0.4))) +
+      L('M 280 398 L 320 434 M 320 398 L 280 434', C.cream, 6) +
+      P('M 255 440 Q 300 452 345 440 L 351 454 Q 300 468 249 454 Z', C.gold),
+  },
+  {
+    id: 'hero',
+    name: 'Hero Top',
+    theme: 'hero',
+    color: C.red,
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      stripesS(skin, C.cream, color) +
+      loose(color, '', { band: C.blue }) +
+      collar(C.gold) +
+      at(300, 432, 1, P(circ(0, 0, 21), C.gold) + at(0, 0, 1.15, F(BOLT, C.cream) + L(BOLT, INK, 2.6))),
+  },
+  {
+    id: 'bunny',
+    name: 'Fluffy Top',
+    theme: 'bunny',
+    color: '#FFF6EE',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, C.pink) +
+      P(
+        'M 268 377 H 332 C 341 410 366 440 380 464 q 4 16 -12 18 q -12 11 -24 3 q -10 10 -22 3 q -11 8 -22 0 q -11 8 -22 0 q -12 7 -22 -3 q -12 8 -24 -3 q -16 -2 -12 -18 C 234 440 259 410 268 377 Z',
+        color,
+        F('M 332 370 C 346 410 356 450 362 540 H 420 V 370 Z', INK, 0.09),
+      ) +
+      collar(C.pink) +
+      at(
+        300,
+        442,
+        1.15,
+        P('M -14 -4 C -20 -34 -8 -38 -5 -14 H 5 C 8 -38 20 -34 14 -4 C 20 16 -20 16 -14 -4 Z', C.pink, '', 3) +
+          L('M -5 -1 v 2 M 5 -1 v 2', INK, 4.5),
+      ),
+  },
+  {
+    id: 'dogbone',
+    name: 'Bone Tee',
+    theme: 'dog',
+    color: C.coral,
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, color) +
+      loose(C.cream, [392, 416, 440, 464].map((y) => curve(y, 11, '#EFC3A4')).join('')) +
+      collar(color) +
+      at(300, 434, 1.2, BONE_EDGE + bone('#FFFFFF')),
+  },
+  {
+    id: 'skull',
+    name: 'Skull Tee',
+    theme: 'gothic',
+    color: '#463A44',
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      stripesS(skin, C.cream, color) + loose(color) + collar('#C8453F') + at(300, 436, 2, SKULL()),
+  },
+  ...PRINCESSES.map((p): Item => {
+    const long = p.id === 'iceP' || p.id === 'midnightP';
+    return {
+      id: `top-${p.id}`,
+      name: `${p.short} Top`,
+      theme: p.id,
+      color: p.color,
+      hand: long ? 'long' : 'short',
+      draw: ({ color, skin }) => {
+        const pale = color === p.color ? p.pale : lt(color, 0.5);
+        return (
+          (long ? bellL : bellS)(skin, pale, p.trim) +
+          P(
+            'M 268 377 H 332 C 338 400 344 420 350 436 C 366 450 380 466 386 478 Q 366 494 346 483 Q 324 498 300 487 Q 276 498 254 483 Q 234 494 214 478 C 220 466 234 450 250 436 C 256 420 262 400 268 377 Z',
+            color,
+            side + F('M 200 470 Q 300 494 400 470 V 510 H 200 Z', pale),
+          ) +
+          P('M 250 430 Q 300 443 350 430 L 353 444 Q 300 458 247 444 Z', p.trim) +
+          at(300, 407, 1.3, emblem(p.emblem, p.mark))
+        );
+      },
+    };
+  }),
+];

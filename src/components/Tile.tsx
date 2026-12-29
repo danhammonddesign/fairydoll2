@@ -18,7 +18,7 @@ export function Tile({ name, on = false, tall = false, badge, onClick, children 
       onClick={onClick}
       aria-label={name}
       aria-pressed={on}
-      className={`tap relative shrink-0 ${tall ? 'tile-tall' : 'tile'} rounded-2xl border-4 bg-gradient-to-b from-[#FFF6FB] to-[#F3ECFF] p-0.5 transition-colors ${
+      className={`tap relative shrink-0 ${tall ? 'tile-tall' : 'tile'} rounded-2xl border-4 bg-gradient-to-b from-[#FBF1EA] to-[#F3E0D9] p-0.5 transition-colors ${
         on ? 'border-pink-400 shadow-md' : 'border-pink-100'
       }`}
     >
@@ -31,7 +31,9 @@ export function Tile({ name, on = false, tall = false, badge, onClick, children 
           {badge.emoji}
         </span>
       )}
-      <span className="block truncate rounded-b-xl bg-white/70 text-[10px] tablet:text-[13px] font-bold text-pink-500">{name}</span>
+      <span className="block truncate rounded-b-xl bg-white/70 text-[10px] tablet:text-[13px] font-bold text-pink-500">
+        {name}
+      </span>
       {on && (
         <span className="absolute -top-2 -right-2 grid h-6 w-6 place-items-center rounded-full bg-pink-400 text-xs text-white shadow">
           ✓

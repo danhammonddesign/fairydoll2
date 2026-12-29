@@ -22,19 +22,19 @@ spot without reading. Mixing costumes is entirely allowed.
 
 | Tab | Options |
 | --- | --- |
-| 👧 Doll | 12 characters, each with their own skin tone, hair style, hair colour and eyes |
+| 👧 Doll | 16 characters, each with their own skin tone, hair style, hair colour and eyes |
 | 💇‍♀️ Hair | 14 hair colours + her own |
 | 👀 Eyes | 14 eye colours + her own |
 | 👸 Costumes | All 16, each putting on the whole matching set in one tap |
 | 💖 Closet | Up to 30 of her own saved looks |
-| 🏰 Places | 12 backgrounds — castle, beach, forest, under the sea… |
+| 🏰 Places | 18 backgrounds — castle, beach, city, under the sea, volcano… |
 | 👑 Hats | 16 + "no hat" — one per costume |
 | 👗 Dresses | 16 + "no dress" |
-| 👚 Shirts | 17 + "no shirt" |
-| 👖 Pants | 18 + "no pants" — skirts, tutus, leggings and shorts |
+| 👚 Shirts | 18 + "no shirt" |
+| 👖 Pants | 20 + "no pants" — skirts, tutus, leggings, shorts, flares and baggies |
 | 👟 Shoes | 16 + bare feet |
-| 🧚 Extras | 17 + "nothing" — wings, tails, capes, wands, collars |
-| 💄 Makeup | 16 + natural — whiskers, masks, gems, themed lids and lips |
+| 🧚 Extras | 18 + "nothing" — wings, tails, capes, wands, bags |
+| 💄 Makeup | 17 + natural — whiskers, masks, gems, themed lids and lips |
 
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
 away the dress — the way a real dress-up box works. **🎲** dresses the same doll
@@ -53,28 +53,37 @@ reduced motion.
 
 ## How the art works
 
-Every item is hand-drawn SVG on a shared 300-wide stage. `src/art/body.tsx`
-holds the head, arm, leg and torso coordinates that all clothing is drawn
-against, and one outline colour and stroke weight are used everywhere — so the
-whole wardrobe looks like it came from the same sketchbook. Nothing is generated
-or fetched while playing, so outfits change instantly.
+Every item is hand-drawn SVG on one 600-wide stage, with the doll's soles at y = 641.
+Drawings are plain strings built from a few helpers in `src/art/ink.ts`: `P` is a
+shape with an ink outline, `F` a flat patch of colour and `L` a line. The head, body
+and feet are each drawn at a comfortable size, then scaled to meet at the chin and the
+hem (`HEAD`, `BODY`, `BACK` and `FEET` in `src/art/body.ts`), which gives her a big
+head, a little body and big shoes. That step also evens out the ink, so every outline
+is the same thickness.
+
+The look: dark ink outlines, flat colour with a single shade, and big eyes that fade
+from dark to bright. Dresses, skirts and pants are baggy and flare out over the shoes;
+only leggings and tights hug the legs. Long hair makes room for hats, so buns and puffs
+slide down under a brim or a hood. `src/art/grain.ts` lays a fine paper grain over the
+finished picture. Nothing is generated or fetched while playing, so outfits change
+instantly.
 
 Layers stack back-to-front in `src/components/DollSvg.tsx`:
-wings → back hair → body → face → makeup → shoes → underclothes → clothes → front
-hair → hat → front accessories.
+back hair → wings and tails → legs and shoes → clothes → face → fringe → hat →
+whatever is in her hand.
 
-- `src/art/` — palette, shape and motif helpers, body and hair art, and
-  `garments.tsx`: the shared sleeves, skirts, bodices and boots every costume
+- `src/art/` — palette, drawing helpers, small motifs, body and hair, and
+  `garments.ts`: the shared sleeves, skirts, bodices and shoes every costume
   is assembled from
 - `src/data/themes.ts` — the 16 costumes and their palettes
 - `src/data/` — one file per wardrobe category
 - `src/data/looks.ts` — the hair and eye colours
 - `src/data/index.ts` — what tapping an option does, and saving between visits
-- `src/data/scenes.tsx` — the places behind the doll
+- `src/data/scenes.ts` — the places behind the doll
 - `src/App.tsx` — the kid-facing UI
 - `src/sounds.ts` — the chimes, made with Web Audio rather than sound files
 - `src/savePicture.ts` — turns the doll into a PNG
-- `src/Showcase.tsx` — dev-only contact sheet of every item, at `/?showcase`
+- `src/Showcase.tsx` — dev-only contact sheets of every item, and every hat on every hairstyle, at `/?showcase`
 
 ## Playing without internet
 

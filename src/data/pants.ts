@@ -1,0 +1,285 @@
+import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
+import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
+import { HEART, STAR, MOON, BOLT, PAW, SHELL, SKULL, FLOWER, bone, bowFlat, emblem } from '../art/motifs';
+import { scallops, band, skirtOf, skirt, tier, baggy, baggyShorts, snug } from '../art/garments';
+import { PRINCESSES } from './themes';
+import type { Item } from '../types';
+
+// Drawn at the body's size, waist at y 450. Skirts, shorts and pants flare out over
+// the shoes; only leggings and tights are snug.
+
+const CREASE = F('M 338 440 C 350 480 370 520 378 590 H 430 V 440 Z M 276 502 H 300 V 590 H 266 Z', INK, 0.12);
+/** Hem and lower pattern of each princess's skirt. */
+const SKIRTS: Record<string, { hem: 'scallop' | 'spike' | 'round'; pattern?: (pale: string) => string }> = {
+  pinkP: { hem: 'scallop' },
+  iceP: { hem: 'spike' },
+  fireP: {
+    hem: 'spike',
+    pattern: (pale) =>
+      F(
+        'M 190 545 V 506 C 214 492 222 502 230 486 C 242 508 254 506 264 490 C 276 512 288 508 300 488 C 312 508 324 512 336 490 C 346 506 358 508 370 486 C 378 502 386 492 412 506 V 545 Z',
+        pale,
+      ),
+  },
+  rainbowP: {
+    hem: 'round',
+    pattern: () =>
+      RAINBOW.slice(0, 3)
+        .map((c, i) => F(`M 190 ${496 + i * 10} Q 300 ${512 + i * 10} 410 ${496 + i * 10} V 550 H 190 Z`, c))
+        .join(''),
+  },
+  midnightP: { hem: 'round' },
+  oceanP: {
+    hem: 'scallop',
+    pattern: (pale) => F('M 190 545 V 502 q 17 -15 33 0 t 33 0 t 33 0 t 33 0 t 33 0 t 36 0 V 545 Z', pale),
+  },
+};
+
+export const PANTS: Item[] = [
+  { id: 'none', name: 'No Pants', color: C.pink },
+  {
+    id: 'witch',
+    name: 'Witch Skirt',
+    theme: 'witch',
+    color: '#7F6299',
+    draw: ({ color }) =>
+      skirt(
+        'spike',
+        color,
+        spread(STAR(9), '#F8DE98', [
+          [262, 484],
+          [330, 492, 8],
+        ]) +
+          spread(MOON, '#F8DE98', [
+            [296, 498],
+            [356, 504, 0, 0.7],
+            [234, 506, 0, 0.7],
+          ]),
+      ) + band(C.coral, at(300, 462, 1, P('M -9 -9 h 18 v 18 h -18 Z', C.gold, '', 3.5))),
+  },
+  {
+    id: 'fairy',
+    name: 'Petal Skirt',
+    theme: 'fairy',
+    color: C.sage,
+    draw: ({ color }) =>
+      drape(
+        [
+          [204, -42],
+          [396, 42],
+          [236, -24],
+          [364, 24],
+          [268, -10],
+          [332, 10],
+          [300, 0],
+        ]
+          .map(
+            ([x, r], i) =>
+              `<g transform="translate(${300 + (x - 300) * 0.45} 452) rotate(${-r * 0.8})">${P('M 0 0 C -26 24 -22 54 0 76 C 22 54 26 24 0 0 Z', i % 3 ? color : lt(color, 0.22), L('M 0 10 V 68', dk(color, 0.35), 3))}</g>`,
+          )
+          .join(''),
+        450,
+        1.42,
+        1.45,
+      ) + band(C.pink, at(300, 462, 0.95, FLOWER(C.cream))),
+  },
+  {
+    id: 'cat',
+    name: 'Paw Leggings',
+    theme: 'cat',
+    color: C.black,
+    legs: (color) => [color],
+    draw: ({ color }) => snug(color, at(263, 506, 1, F(PAW, C.pink)) + at(337, 506, 1, F(PAW, C.pink))) + band(C.pink),
+  },
+  {
+    id: 'dog',
+    name: 'Puppy Shorts',
+    theme: 'dog',
+    color: '#A9714B',
+    draw: ({ color }) =>
+      baggyShorts(
+        color,
+        F('M 180 520 Q 245 544 300 526 Q 355 544 420 520 V 560 H 180 Z', C.cream) + at(346, 498, 1.25, F(PAW, C.cream)),
+      ) + band(dk(color, 0.25), at(300, 462, 0.55, bone(C.cream))),
+  },
+  {
+    id: 'gothic',
+    name: 'Lace Mini',
+    theme: 'gothic',
+    color: '#463A44',
+    draw: ({ color }) =>
+      skirt(
+        'scallop',
+        color,
+        F('M 200 498 Q 300 522 400 498 V 540 H 200 Z', '#C8453F') + L('M 206 502 Q 300 524 394 502', C.cream, 3),
+      ) + band('#C8453F', at(300, 462, 1, SKULL())),
+  },
+  {
+    id: 'mermaid',
+    name: 'Scale Skirt',
+    theme: 'mermaid',
+    color: '#7FBFA8',
+    draw: ({ color }) =>
+      skirtOf(
+        'M 254 450 H 346 C 352 474 358 486 364 496 C 384 502 396 506 402 524 C 370 532 336 520 300 528 C 264 520 230 532 198 524 C 204 506 216 502 236 496 C 242 486 248 474 254 450 Z',
+        color,
+        scallops(458, 3, dk(color, 0.4)) +
+          F('M 190 498 Q 300 516 410 498 V 540 H 190 Z', lt(color, 0.35)) +
+          L('M 236 497 Q 300 510 364 497', INK, 4),
+        1.32,
+        1.45,
+      ) + band(C.pink, at(300, 462, 1, P(SHELL, C.cream, '', 2.8))),
+  },
+  {
+    id: 'unicorn',
+    name: 'Star Tutu',
+    theme: 'unicorn',
+    color: C.lav,
+    draw: ({ color }) =>
+      drape(
+        tier(508, 106, lt(color, 0.7)) +
+          tier(494, 98, lt(color, 0.38)) +
+          tier(480, 88, color) +
+          spread(STAR(8), C.gold, [
+            [262, 470],
+            [300, 476],
+            [338, 470],
+          ]),
+        446,
+        1.32,
+        1.5,
+      ) + band(RAINBOW[0], L('M 252 460 Q 300 472 348 460', RAINBOW[1], 4)),
+  },
+  {
+    id: 'ballerina',
+    name: 'Tutu',
+    theme: 'ballerina',
+    color: '#F4A9B8',
+    draw: ({ color }) =>
+      drape(tier(508, 112, lt(color, 0.4)) + tier(494, 102, lt(color, 0.18)) + tier(480, 90, color), 446, 1.32, 1.5) +
+      band(C.gold),
+  },
+  {
+    id: 'hero',
+    name: 'Hero Leggings',
+    theme: 'hero',
+    color: C.blue,
+    legs: (color) => [color],
+    draw: ({ color }) =>
+      snug(color, L('M 246 470 V 545 M 354 470 V 545', C.gold, 9)) +
+      band(C.gold, at(300, 462, 1, P(circ(0, 0, 11), C.red, '', 3.5) + at(0, 0, 0.62, F(BOLT, C.cream)))),
+  },
+  {
+    id: 'bunny',
+    name: 'Fluffy Shorts',
+    theme: 'bunny',
+    color: '#FFF6EE',
+    draw: ({ color }) =>
+      P(
+        'M 252 450 H 348 C 364 474 392 498 402 518 q 4 16 -12 18 q -12 10 -24 3 q -14 10 -28 1 q -16 6 -28 -6 L 300 502 L 290 534 q -12 12 -28 6 q -14 9 -28 -1 q -12 7 -24 -3 q -16 -2 -12 -18 C 208 498 236 474 252 450 Z',
+        color,
+        CREASE,
+      ) + band(C.pink, both(at(284, 466, 1, P(bowFlat, C.coral, '', 3)))),
+  },
+  {
+    id: 'starflares',
+    name: 'Star Flares',
+    theme: 'unicorn',
+    color: '#6E9CC4',
+    draw: ({ color }) =>
+      baggy(
+        color,
+        F('M 170 546 Q 240 572 300 552 Q 360 572 430 546 V 600 H 170 Z', C.cream) +
+          spread(STAR(12, 0.52), C.gold, [
+            [240, 520, -10],
+            [362, 508, 12],
+          ]) +
+          spread(STAR(12, 0.52), C.pink, [
+            [262, 484, 8, 0.7],
+            [336, 538, -8, 0.8],
+            [212, 546, 0, 0.7],
+          ]),
+      ) + band(dk(color, 0.25), at(300, 462, 1, P(HEART, C.coral, '', 3))),
+  },
+  {
+    id: 'skullbaggies',
+    name: 'Skull Baggies',
+    theme: 'gothic',
+    color: '#8A9A68',
+    draw: ({ color }) =>
+      baggy(
+        color,
+        [
+          [236, 500, 1],
+          [270, 540, 0.8],
+          [356, 520, 1],
+          [322, 484, 0.7],
+          [386, 548, 0.8],
+          [210, 544, 0.7],
+        ]
+          .map(([x, y, k]) =>
+            at(
+              x,
+              y,
+              k,
+              F(
+                'M -16 4 C -22 -10 -8 -16 0 -10 C 10 -18 22 -8 14 2 C 18 14 0 16 -4 10 C -10 14 -16 10 -16 4 Z',
+                dk(color, 0.2),
+              ),
+            ),
+          )
+          .join(''),
+      ) +
+      at(346, 506, 1.15, SKULL()) +
+      band('#463A44', at(300, 462, 1, P('M -9 -9 h 18 v 18 h -18 Z', C.gold, '', 3.5))),
+  },
+  {
+    id: 'witchtights',
+    name: 'Spell Tights',
+    theme: 'witch',
+    color: '#7F6299',
+    legs: (color) => [C.cream, color],
+    draw: ({ color }) => snug(C.cream, '', color) + band('#463A44', at(300, 462, 1, P(STAR(11, 0.52), C.gold, '', 3))),
+  },
+  {
+    id: 'rainbowskirt',
+    name: 'Stripy Skirt',
+    theme: 'rainbowP',
+    color: RAINBOW[0],
+    draw: ({ color }) =>
+      skirt(
+        'round',
+        C.cream,
+        bandsFor(color, RAINBOW[0])
+          .map((c, i) => F(`M 190 ${466 + i * 12} Q 300 ${486 + i * 12} 410 ${466 + i * 12} V 550 H 190 Z`, c))
+          .join(''),
+      ) + band(C.gold),
+  },
+  ...PRINCESSES.map((p): Item => ({
+    id: `skirt-${p.id}`,
+    name: `${p.short} Skirt`,
+    theme: p.id,
+    color: p.color,
+    draw: ({ color }) => {
+      const { hem, pattern } = SKIRTS[p.id];
+      const pale = color === p.color ? (p.id === 'fireP' ? C.gold : p.pale) : lt(color, 0.5);
+      const low = !pattern;
+      return (
+        skirt(
+          hem,
+          color,
+          (pattern ? pattern(pale) : F('M 200 500 Q 300 526 400 500 V 545 H 200 Z', pale)) +
+            [
+              [258, 486],
+              [300, 492],
+              [342, 486],
+            ]
+              .map(([x, y]) =>
+                at(x, low ? y : y - 7, 0.95, p.emblem === 'rainbow' ? F(HEART, C.cream) : emblem(p.emblem, p.mark)),
+              )
+              .join(''),
+        ) + band(p.trim)
+      );
+    },
+  })),
+];

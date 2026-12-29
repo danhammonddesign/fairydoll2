@@ -1,4 +1,4 @@
-import { PICTURE } from '../art/body';
+import { PICTURE, STAGE } from '../art/body';
 import type { CategoryId, Doll, Item, Outfit, WearableId } from '../types';
 import { DOLLS } from './dolls';
 import { HATS } from './hats';
@@ -8,7 +8,7 @@ import { DRESSES } from './dresses';
 import { ACCESSORIES } from './accessories';
 import { MAKEUP } from './makeup';
 import { SHOES } from './shoes';
-import { EYE_COLORS, HAIR_COLORS, NATURAL } from './looks';
+import { EYE_COLORS, HAIR_COLORS, NATURAL, renewColor } from './looks';
 import { SCENES } from './scenes';
 import { THEMES } from './themes';
 
@@ -27,23 +27,23 @@ export interface Category {
 /** Dolls and costumes aren't single garments, so they get stand-in item lists. */
 const DOLL_ITEMS: Item[] = DOLLS.map((d) => ({ id: d.id, name: d.name, color: d.hair }));
 const SCENE_ITEMS: Item[] = SCENES.map((s) => ({ id: s.id, name: s.name, color: '' }));
-const COSTUME_ITEMS: Item[] = THEMES.map((t) => ({ id: t.id, name: t.name, theme: t.id, color: t.color }));
+const COSTUME_ITEMS: Item[] = THEMES.map((t) => ({ id: t.id, name: t.name, theme: t.id, color: '' }));
 
 export const CATEGORIES: Category[] = [
-  { id: 'doll', label: 'Doll', emoji: '👧', items: DOLL_ITEMS, thumb: '78 0 144 160' },
-  { id: 'hair', label: 'Hair', emoji: '💇‍♀️', items: HAIR_COLORS, thumb: '62 -6 176 200' },
-  { id: 'eyes', label: 'Eyes', emoji: '👀', items: EYE_COLORS, thumb: '94 62 112 90' },
-  { id: 'costume', label: 'Costumes', emoji: '👸', items: COSTUME_ITEMS, thumb: '20 -32 260 480' },
+  { id: 'doll', label: 'Doll', emoji: '👧', items: DOLL_ITEMS, thumb: '10 20 580 650' },
+  { id: 'hair', label: 'Hair', emoji: '💇‍♀️', items: HAIR_COLORS, thumb: '10 30 580 560' },
+  { id: 'eyes', label: 'Eyes', emoji: '👀', items: EYE_COLORS, thumb: '140 262 320 200' },
+  { id: 'costume', label: 'Costumes', emoji: '👸', items: COSTUME_ITEMS, thumb: STAGE },
   // The closet's items are the player's own looks, so the app fills them in.
   { id: 'closet', label: 'Closet', emoji: '💖', items: [], thumb: PICTURE },
   { id: 'scene', label: 'Places', emoji: '🏰', items: SCENE_ITEMS, thumb: PICTURE },
-  { id: 'hat', label: 'Hats', emoji: '👑', items: HATS, thumb: '56 -34 188 188' },
-  { id: 'dress', label: 'Dresses', emoji: '👗', items: DRESSES, thumb: '48 150 204 220' },
-  { id: 'shirt', label: 'Shirts', emoji: '👚', items: SHIRTS, thumb: '72 150 156 160' },
-  { id: 'pants', label: 'Pants', emoji: '👖', items: PANTS, thumb: '64 232 172 160' },
-  { id: 'shoes', label: 'Shoes', emoji: '👟', items: SHOES, thumb: '84 330 132 116' },
-  { id: 'accessory', label: 'Extras', emoji: '🧚', items: ACCESSORIES, thumb: '4 44 292 348' },
-  { id: 'makeup', label: 'Makeup', emoji: '💄', items: MAKEUP, thumb: '94 56 112 112' },
+  { id: 'hat', label: 'Hats', emoji: '👑', items: HATS, thumb: '30 0 540 440' },
+  { id: 'dress', label: 'Dresses', emoji: '👗', items: DRESSES, thumb: '172 432 256 222' },
+  { id: 'shirt', label: 'Shirts', emoji: '👚', items: SHIRTS, thumb: '185 432 230 145' },
+  { id: 'pants', label: 'Pants', emoji: '👖', items: PANTS, thumb: '170 465 260 190' },
+  { id: 'shoes', label: 'Shoes', emoji: '👟', items: SHOES, thumb: '140 525 320 130' },
+  { id: 'accessory', label: 'Extras', emoji: '🧚', items: ACCESSORIES, thumb: '40 310 520 345' },
+  { id: 'makeup', label: 'Makeup', emoji: '💄', items: MAKEUP, thumb: '130 268 340 190' },
 ];
 
 export const ITEMS: Record<WearableId, Item[]> = {
@@ -87,10 +87,11 @@ export const paintItem = (o: Outfit, cat: WearableId, color: string | null) =>
   withPaint(o, paintKey(cat, o[cat]), color);
 
 /** The doll, wearing whatever hair and eye colour the player gave her. */
-export function dollOf(o: Outfit): Doll {
+export function dollOf(o: Outfit): Doll & { naturalHair: string } {
   const doll = DOLLS.find((d) => d.id === o.doll) ?? DOLLS[0];
   return {
     ...doll,
+    naturalHair: doll.hair,
     hair: o.paints[paintKey('hair', doll.id)] ?? doll.hair,
     eye: o.paints[paintKey('eyes', doll.id)] ?? doll.eye,
   };
@@ -122,7 +123,10 @@ export function applyItem(o: Outfit, cat: CategoryId, id: string): Outfit {
     case 'eyes':
       return withPaint(o, paintKey(cat, o.doll), id === NATURAL ? null : id);
     case 'costume':
-      return wear(o, COSTUME_PARTS.map((part) => [part, themed(part, id)]));
+      return wear(
+        o,
+        COSTUME_PARTS.map((part) => [part, themed(part, id)]),
+      );
   }
   const next: Outfit = { ...o, [cat]: id };
   // A dress replaces a shirt-and-pants outfit, and vice versa.
@@ -155,7 +159,7 @@ export const DEFAULT_OUTFIT: Outfit = {
   paints: {},
 };
 
-const oneOf = <T,>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
+const oneOf = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
 
 /**
  * Dresses the doll head-to-toe in a costume she isn't already wearing. She
@@ -168,7 +172,10 @@ export function randomOutfit(current: Outfit): Outfit {
 
   // Half the time wear the costume's dress, half the time its top and bottom.
   const clothes: WearableId[] = Math.random() < 0.5 ? ['dress'] : ['shirt', 'pants'];
-  return wear(current, [...clothes, 'hat', 'accessory', 'makeup', 'shoes'].map((c) => pick(c as WearableId)));
+  return wear(
+    current,
+    [...clothes, 'hat', 'accessory', 'makeup', 'shoes'].map((c) => pick(c as WearableId)),
+  );
 }
 
 // -------------------------------------------------------------------- closet
@@ -230,7 +237,7 @@ function mend(saved: unknown): Outfit {
   if (SCENES.some((s) => s.id === from.scene)) next.scene = from.scene!;
   for (const cat of WEARABLES) if (findItem(cat, from[cat] ?? '')) next[cat] = from[cat]!;
   for (const [key, color] of Object.entries(from.paints ?? {})) {
-    if (typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color)) next.paints[key] = color;
+    if (typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color)) next.paints[key] = renewColor(key, color);
   }
   return next;
 }
