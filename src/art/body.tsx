@@ -111,7 +111,7 @@ function Eye({ x, color, style }: { x: number; color: string; style: Doll['eyeSt
   const ry = style === 'cat' ? 14 : 16;
 
   return (
-    <g>
+    <g className="eye">
       <ellipse cx={x} cy={EYE_Y} rx={rx} ry={ry} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={4} />
       <ellipse cx={x} cy={EYE_Y + 1} rx={rx - 2} ry={ry - 2} fill={color} />
       <ellipse cx={x} cy={EYE_Y + 3} rx={rx - 6} ry={ry - 6} fill="#33212C" />
@@ -142,6 +142,21 @@ function Eye({ x, color, style }: { x: number; color: string; style: Doll['eyeSt
   );
 }
 
+/** The closed eye that shows for a moment mid-blink; see index.css. */
+export function Lid({ x }: { x: number }) {
+  return (
+    <path
+      className="lid"
+      d={`M ${x - 12} ${EYE_Y + 1} Q ${x} ${EYE_Y + 11} ${x + 12} ${EYE_Y + 1}`}
+      fill="none"
+      stroke={OUTLINE}
+      strokeWidth={5}
+      strokeLinecap="round"
+      opacity={0}
+    />
+  );
+}
+
 /** Eyes, brows, nose, mouth and a default hint of blush. */
 export function Face({ doll }: { doll: Doll }) {
   const brow = shade(doll.hair, -20);
@@ -152,6 +167,8 @@ export function Face({ doll }: { doll: Doll }) {
 
       <Eye x={EYE_L} color={doll.eye} style={doll.eyeStyle} />
       <Eye x={EYE_R} color={doll.eye} style={doll.eyeStyle} />
+      <Lid x={EYE_L} />
+      <Lid x={EYE_R} />
 
       <path d="M 116 82 Q 126 76 136 81" fill="none" stroke={brow} strokeWidth={4.5} strokeLinecap="round" />
       <path d="M 164 81 Q 174 76 184 82" fill="none" stroke={brow} strokeWidth={4.5} strokeLinecap="round" />

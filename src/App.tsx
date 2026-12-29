@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DollSvg } from './components/DollSvg';
+import { Sparkles } from './components/Sparkles';
 import {
   CATEGORIES,
   applyItem,
@@ -30,6 +31,9 @@ const FLOATERS = [
   { e: '⭐', x: 74, y: 34, s: 16, d: 1.9 },
   { e: '✨', x: 24, y: 30, s: 16, d: 3.4 },
 ];
+
+/** How many taps Undo can take back. */
+const UNDO_STEPS = 50;
 
 /** Everything off, so the doll or her hair can be seen properly. */
 const UNDRESSED = {
@@ -63,10 +67,13 @@ function previewOf(outfit: Outfit, cat: CategoryId, item: Item): Outfit {
 }
 
 export default function App() {
-  const [outfit, setOutfit] = useState<Outfit>(loadOutfit);
+  /** What she's wearing, and the looks before it for Undo. */
+  const [{ outfit, past }, setGame] = useState(() => ({ outfit: loadOutfit(), past: [] as Outfit[] }));
   const [active, setActive] = useState<CategoryId>('doll');
   const [cheer, setCheer] = useState<string | null>(null);
-  /** Bumped by Surprise, so the tray also moves to the new pick. */
+  /** The latest burst of stars; a new id plays it again. */
+  const [burst, setBurst] = useState<{ id: number; at: CategoryId } | null>(null);
+  /** Bumped by Surprise and Undo, so the tray also moves to the new pick. */
   const [rolls, setRolls] = useState(0);
   const stageRef = useRef<SVGSVGElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
@@ -92,12 +99,25 @@ export default function App() {
     tray.scrollTop += o.top + o.height / 2 - (t.top + t.height / 2);
   }, [active, rolls]);
 
+  /** Every change goes through here, so that all of them can be undone. */
+  function change(next: Outfit, at: CategoryId, sparkle = true) {
+    if (JSON.stringify(next) === JSON.stringify(outfit)) return;
+    setGame({ outfit: next, past: [...past, outfit].slice(-UNDO_STEPS) });
+    if (sparkle) setBurst((b) => ({ id: (b?.id ?? 0) + 1, at }));
+  }
+
+  function undo() {
+    if (!past.length) return;
+    setGame({ outfit: past[past.length - 1], past: past.slice(0, -1) });
+    setRolls((n) => n + 1);
+  }
+
   function repaint(color: string | null) {
-    if (isWearable(active)) setOutfit((prev) => paintItem(prev, active, color));
+    if (isWearable(active)) change(paintItem(outfit, active, color), active);
   }
 
   function surprise() {
-    setOutfit(randomOutfit);
+    change(randomOutfit(outfit), 'costume');
     setRolls((n) => n + 1);
     flash('Ta-da! ✨');
   }
@@ -145,6 +165,24 @@ export default function App() {
           ))}
         </div>
 
+        <button
+          onClick={undo}
+          disabled={!past.length}
+          aria-label="Undo"
+          className="tap absolute top-[max(0.75rem,env(safe-area-inset-top))] left-3 z-10 grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200 transition-opacity disabled:opacity-40"
+        >
+          <svg viewBox="0 0 24 24" className="h-6 w-6 text-pink-500" aria-hidden>
+            <path
+              d="M 9 4 L 4 9 L 9 14 M 4 9 H 14 A 5.5 5.5 0 0 1 14 20 H 9"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={3.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
         <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex gap-2">
           <button
             onClick={surprise}
@@ -162,7 +200,16 @@ export default function App() {
           </button>
         </div>
 
-        <DollSvg ref={stageRef} outfit={outfit} className="h-full w-full max-h-full p-3 md:p-6 drop-shadow-xl" />
+        <div className="sway relative h-full w-full">
+          <DollSvg ref={stageRef} outfit={outfit} className="alive h-full w-full p-3 md:p-6 drop-shadow-xl" />
+          {burst && (
+            <Sparkles
+              key={burst.id}
+              at={burst.at}
+              className="pointer-events-none absolute inset-0 h-full w-full p-3 md:p-6"
+            />
+          )}
+        </div>
 
         {cheer && (
           <div className="pop absolute top-1/4 left-1/2 -translate-x-1/2 z-20 rounded-full bg-white/95 px-6 py-2 text-xl font-extrabold text-pink-500 shadow-lg ring-2 ring-pink-200">
@@ -208,7 +255,7 @@ export default function App() {
             return (
               <button
                 key={item.id}
-                onClick={() => setOutfit((prev) => applyItem(prev, active, item.id))}
+                onClick={() => change(applyItem(outfit, active, item.id), active, item.id !== 'none')}
                 aria-label={item.name}
                 aria-pressed={on}
                 className={`tap relative shrink-0 ${tall ? 'w-[104px]' : 'w-[84px]'} md:w-full rounded-2xl border-4 bg-gradient-to-b from-[#FFF6FB] to-[#F3ECFF] p-0.5 transition-colors ${

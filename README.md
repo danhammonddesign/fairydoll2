@@ -41,7 +41,12 @@ in a random costume, and **💾** saves her as a PNG.
 Every piece remembers the colour it was painted, each doll remembers her own
 hair and eye colour, and the whole outfit is kept in the browser's
 `localStorage` for next time. The first dot in the paint row (↺) puts an item's
-original colour back.
+original colour back. The arrow in the
+top-left corner takes back up to the last 50 changes.
+
+The doll blinks and sways, and stars fly out of whatever just changed. All of it
+is CSS in `src/index.css`, and it stays still for anyone whose device asks for
+reduced motion.
 
 ## How the art works
 

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Lid } from '../art/body';
 import { Motif } from '../art/motifs';
 import { OUTLINE, shade } from '../art/palette';
 import { bolt, starPoints } from '../art/shapes';
@@ -208,15 +209,16 @@ export const MAKEUP: Item[] = [
           strokeWidth={4}
           strokeLinejoin="round"
         />
-        <ellipse cx={126} cy={108} rx={15} ry={12} fill="#FFFFFF" />
-        <ellipse cx={174} cy={108} rx={15} ry={12} fill="#FFFFFF" />
         {[126, 174].map((x) => (
-          <g key={x}>
+          <g key={x} className="eye">
+            <ellipse cx={x} cy={108} rx={15} ry={12} fill="#FFFFFF" />
             <circle cx={x} cy={109} r={9.5} fill={eye} />
             <circle cx={x} cy={110} r={5.5} fill="#33212C" />
             <circle cx={x - 3} cy={105} r={2.6} fill="#FFFFFF" />
           </g>
         ))}
+        <Lid x={126} />
+        <Lid x={174} />
         <path d={bolt(150, 96, 9)} fill="#FFD166" stroke={OUTLINE} strokeWidth={2.2} />
       </g>
     ),
