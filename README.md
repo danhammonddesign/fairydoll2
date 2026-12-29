@@ -27,7 +27,7 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | 👀 Eyes | 14 eye colours + her own |
 | 👸 Costumes | All 16, each putting on the whole matching set in one tap |
 | 💖 Closet | Up to 30 of her own saved looks |
-| 🏰 Places | 18 backgrounds — castle, beach, city, under the sea, volcano… |
+| 🏰 Places | 18 moving backgrounds — castle, rolling waves, snowfall, a night city, an erupting volcano… |
 | 👑 Hats | 16 + "no hat" — one per costume |
 | 👗 Dresses | 16 + "no dress" |
 | 👚 Shirts | 18 + "no shirt" |
@@ -49,7 +49,8 @@ hairstyle and hair and eye colour, and the outfit and closet are kept in the bro
 original colour back. The arrow in the
 top-left corner takes back up to the last 50 changes.
 
-The doll blinks and sways, and stars fly out of whatever just changed. All of it
+The doll blinks and sways, and stars fly out of whatever just changed. The places
+move too: clouds drift, snow falls, fish swim, city lights go on and off. All of it
 is CSS in `src/index.css`, and it stays still for anyone whose device asks for
 reduced motion.
 
@@ -85,7 +86,8 @@ whatever is in her hand.
 - `src/data/` — one file per wardrobe category
 - `src/data/looks.ts` — the hair and eye colours
 - `src/data/index.ts` — what tapping an option does, and saving between visits
-- `src/data/scenes.ts` — the places behind the doll
+- `src/data/scenes.ts` — the places behind the doll, with notes on where she'd hide things
+- `src/art/scenery.ts` — what the places are made of, and the helpers that make things move
 - `src/App.tsx` — the kid-facing UI
 - `src/sounds.ts` — the chimes, made with Web Audio rather than sound files
 - `src/savePicture.ts` — turns the doll into a PNG

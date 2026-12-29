@@ -316,6 +316,177 @@ body {
   transform-origin: center;
 }
 
+/* The places move too: see art/scenery.ts, which sets the times. */
+@keyframes drift {
+  from {
+    transform: translateX(var(--a));
+  }
+  to {
+    transform: translateX(var(--b));
+  }
+}
+@keyframes fall {
+  from {
+    transform: translateY(var(--a));
+  }
+  to {
+    transform: translateY(var(--b));
+  }
+}
+@keyframes roll {
+  to {
+    transform: translateX(100px);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(calc(var(--h, 14px) * -0.5));
+  }
+  to {
+    transform: translateY(calc(var(--h, 14px) * 0.5));
+  }
+}
+@keyframes rock {
+  from {
+    transform: rotate(calc(var(--r, 4deg) * -1));
+  }
+  to {
+    transform: rotate(var(--r, 4deg));
+  }
+}
+@keyframes twinkle {
+  to {
+    opacity: var(--dim, 0.2);
+  }
+}
+@keyframes light {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  55%,
+  92% {
+    opacity: 0;
+  }
+}
+@keyframes flap {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes flit {
+  to {
+    transform: scaleX(0.3);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes swell {
+  to {
+    transform: scale(var(--k, 1.1));
+  }
+}
+@keyframes hop-along {
+  to {
+    transform: translateY(var(--h));
+  }
+}
+@keyframes peek {
+  0%,
+  30% {
+    transform: translateX(-3px);
+  }
+  35%,
+  65% {
+    transform: translateX(3px);
+  }
+  70%,
+  92% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes shoot {
+  0% {
+    transform: translate(170px, -105px);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  11% {
+    transform: translate(-90px, 56px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-90px, 56px);
+    opacity: 0;
+  }
+}
+@keyframes erupt {
+  0% {
+    transform: translate(var(--ox), var(--oy));
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  42% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  100% {
+    transform: translate(calc(var(--x) * 0.5), 460px);
+  }
+}
+.live .drift {
+  animation: drift linear infinite;
+}
+.live .fall {
+  animation: fall linear infinite;
+}
+.live .roll {
+  animation: roll linear infinite;
+}
+.live .bob {
+  animation: bob ease-in-out infinite alternate;
+}
+.live .rock {
+  animation: rock ease-in-out infinite alternate;
+}
+.live .twinkle {
+  animation: twinkle ease-in-out infinite alternate;
+}
+.live .light {
+  animation: light step-end infinite;
+}
+.live .flap {
+  animation: flap ease-in-out infinite alternate;
+}
+.live .flit {
+  animation: flit ease-in-out infinite alternate;
+}
+.live .turn {
+  animation: turn linear infinite;
+}
+.live .swell {
+  animation: swell ease-in-out infinite alternate;
+}
+.live .hop {
+  animation: hop-along cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate;
+}
+.live .peek {
+  animation: peek ease-in-out infinite;
+}
+.live .shoot {
+  animation: shoot linear infinite;
+}
+.live .erupt {
+  animation: erupt 3.4s linear infinite;
+}
+
 /* Stars flying out of whatever just changed. */
 @keyframes sparkle {
   0% {
@@ -338,6 +509,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .live * {
+    animation: none !important;
+  }
   .pop,
   .sway,
   .alive .eye,
