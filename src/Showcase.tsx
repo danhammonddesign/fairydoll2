@@ -1,4 +1,5 @@
 import { DollSvg } from './components/DollSvg';
+import { SceneSvg } from './components/SceneSvg';
 import { CATEGORIES, DEFAULT_OUTFIT, DRESSES, PANTS, applyItem, randomOutfit } from './data';
 import type { Item, Outfit } from './types';
 
@@ -66,7 +67,7 @@ export default function Showcase() {
       <h2 className="font-bold text-lime-700">Hem check — bottoms over boots</h2>
       <div className="flex flex-wrap gap-1 mb-6">{hemCheck(PANTS, 'pants')}</div>
 
-      {CATEGORIES.map((c) => (
+      {CATEGORIES.filter((c) => c.id !== 'closet').map((c) => (
         <div key={c.id} className="mb-4">
           <h2 className="font-bold text-pink-600">{c.label}</h2>
           <div className="flex flex-wrap gap-1">
@@ -77,7 +78,11 @@ export default function Showcase() {
               const o = applyItem(bare, c.id, item.id);
               return (
                 <div key={item.id} className="w-[110px]">
-                  <DollSvg outfit={o} viewBox={c.thumb} className="h-[110px] w-full bg-pink-50 rounded" />
+                  {c.id === 'scene' ? (
+                    <SceneSvg scene={item.id} framed className="h-[146px] w-full rounded" />
+                  ) : (
+                    <DollSvg outfit={o} viewBox={c.thumb} className="h-[110px] w-full bg-pink-50 rounded" />
+                  )}
                   <div className="text-[10px] text-center">{item.name}</div>
                 </div>
               );

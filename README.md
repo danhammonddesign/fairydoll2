@@ -26,6 +26,8 @@ spot without reading. Mixing costumes is entirely allowed.
 | 💇‍♀️ Hair | 14 hair colours + her own |
 | 👀 Eyes | 14 eye colours + her own |
 | 👸 Costumes | All 16, each putting on the whole matching set in one tap |
+| 💖 Closet | Up to 30 of her own saved looks |
+| 🏰 Places | 12 backgrounds — castle, beach, forest, under the sea… |
 | 👑 Hats | 16 + "no hat" — one per costume |
 | 👗 Dresses | 16 + "no dress" |
 | 👚 Shirts | 17 + "no shirt" |
@@ -36,11 +38,12 @@ spot without reading. Mixing costumes is entirely allowed.
 
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
 away the dress — the way a real dress-up box works. **🎲** dresses the same doll
-in a random costume, and **💾** saves her as a PNG.
+in a random costume, and **💾** saves her, in the place she's standing, as a PNG.
+**🔇** turns on soft chimes; sound starts off.
 
 Every piece remembers the colour it was painted, each doll remembers her own
-hair and eye colour, and the whole outfit is kept in the browser's
-`localStorage` for next time. The first dot in the paint row (↺) puts an item's
+hair and eye colour, and the outfit and closet are kept in the browser's
+`localStorage` for next time, on that device only. The first dot in the paint row (↺) puts an item's
 original colour back. The arrow in the
 top-left corner takes back up to the last 50 changes.
 
@@ -68,7 +71,9 @@ hair → hat → front accessories.
 - `src/data/` — one file per wardrobe category
 - `src/data/looks.ts` — the hair and eye colours
 - `src/data/index.ts` — what tapping an option does, and saving between visits
+- `src/data/scenes.tsx` — the places behind the doll
 - `src/App.tsx` — the kid-facing UI
+- `src/sounds.ts` — the chimes, made with Web Audio rather than sound files
 - `src/savePicture.ts` — turns the doll into a PNG
 - `src/Showcase.tsx` — dev-only contact sheet of every item, at `/?showcase`
 

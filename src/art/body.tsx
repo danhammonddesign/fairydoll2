@@ -10,6 +10,9 @@ import type { Doll } from '../types';
 
 export const STAGE = '0 -36 300 480';
 
+/** The part of the scene that goes in a saved picture: the stage, a bit wider. */
+export const PICTURE = '-30 -36 360 480';
+
 export const HEAD = { cx: 150, cy: 100, rx: 54, ry: 58 };
 export const ARM_L = 'M 120 190 C 104 216 98 250 102 284';
 export const ARM_R = 'M 180 190 C 196 216 202 250 198 284';

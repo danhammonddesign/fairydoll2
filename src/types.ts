@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 export type WearableId = 'hat' | 'shirt' | 'pants' | 'dress' | 'accessory' | 'makeup' | 'shoes';
 
 /** Every tab in the tray. */
-export type CategoryId = WearableId | 'doll' | 'hair' | 'eyes' | 'costume';
+export type CategoryId = WearableId | 'doll' | 'hair' | 'eyes' | 'costume' | 'closet' | 'scene';
 
 /** Everything a drawing function is allowed to know about the doll. */
 export interface DrawCtx {
@@ -40,6 +40,8 @@ export interface Doll {
 
 export interface Outfit extends Record<WearableId, string> {
   doll: string;
+  /** Where she's standing; see data/scenes.tsx. */
+  scene: string;
   /**
    * Colours the player chose, keyed by `paintKey`. Anything missing keeps its
    * own colour, so a repainted hat is still repainted after trying another on,

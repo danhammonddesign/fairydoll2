@@ -1,3 +1,4 @@
+import { PICTURE } from '../art/body';
 import type { CategoryId, Doll, Item, Outfit, WearableId } from '../types';
 import { DOLLS } from './dolls';
 import { HATS } from './hats';
@@ -8,6 +9,7 @@ import { ACCESSORIES } from './accessories';
 import { MAKEUP } from './makeup';
 import { SHOES } from './shoes';
 import { EYE_COLORS, HAIR_COLORS, NATURAL } from './looks';
+import { SCENES } from './scenes';
 import { THEMES } from './themes';
 
 export { DOLLS, HATS, SHIRTS, PANTS, DRESSES, ACCESSORIES, MAKEUP, SHOES, THEMES };
@@ -24,6 +26,7 @@ export interface Category {
 
 /** Dolls and costumes aren't single garments, so they get stand-in item lists. */
 const DOLL_ITEMS: Item[] = DOLLS.map((d) => ({ id: d.id, name: d.name, color: d.hair }));
+const SCENE_ITEMS: Item[] = SCENES.map((s) => ({ id: s.id, name: s.name, color: '' }));
 const COSTUME_ITEMS: Item[] = THEMES.map((t) => ({ id: t.id, name: t.name, theme: t.id, color: t.color }));
 
 export const CATEGORIES: Category[] = [
@@ -31,6 +34,9 @@ export const CATEGORIES: Category[] = [
   { id: 'hair', label: 'Hair', emoji: '💇‍♀️', items: HAIR_COLORS, thumb: '62 -6 176 200' },
   { id: 'eyes', label: 'Eyes', emoji: '👀', items: EYE_COLORS, thumb: '94 62 112 90' },
   { id: 'costume', label: 'Costumes', emoji: '👸', items: COSTUME_ITEMS, thumb: '20 -32 260 480' },
+  // The closet's items are the player's own looks, so the app fills them in.
+  { id: 'closet', label: 'Closet', emoji: '💖', items: [], thumb: PICTURE },
+  { id: 'scene', label: 'Places', emoji: '🏰', items: SCENE_ITEMS, thumb: PICTURE },
   { id: 'hat', label: 'Hats', emoji: '👑', items: HATS, thumb: '56 -34 188 188' },
   { id: 'dress', label: 'Dresses', emoji: '👗', items: DRESSES, thumb: '48 150 204 220' },
   { id: 'shirt', label: 'Shirts', emoji: '👚', items: SHIRTS, thumb: '72 150 156 160' },
@@ -110,6 +116,8 @@ export function applyItem(o: Outfit, cat: CategoryId, id: string): Outfit {
   switch (cat) {
     case 'doll':
       return { ...o, doll: id };
+    case 'scene':
+      return { ...o, scene: id };
     case 'hair':
     case 'eyes':
       return withPaint(o, paintKey(cat, o.doll), id === NATURAL ? null : id);
@@ -126,7 +134,7 @@ export function applyItem(o: Outfit, cat: CategoryId, id: string): Outfit {
 }
 
 /** Which option in a category is ticked. */
-export function selectedId(o: Outfit, cat: CategoryId): string | undefined {
+export function selectedId(o: Outfit, cat: Exclude<CategoryId, 'closet'>): string | undefined {
   if (cat === 'hair' || cat === 'eyes') return o.paints[paintKey(cat, o.doll)] ?? NATURAL;
   if (cat === 'costume') {
     return THEMES.find((t) => COSTUME_PARTS.every((part) => findItem(part, o[part])?.theme === t.id))?.id;
@@ -136,6 +144,7 @@ export function selectedId(o: Outfit, cat: CategoryId): string | undefined {
 
 export const DEFAULT_OUTFIT: Outfit = {
   doll: 'lily',
+  scene: 'plain',
   hat: 'crown-pinkP',
   shirt: 'none',
   pants: 'none',
@@ -162,31 +171,75 @@ export function randomOutfit(current: Outfit): Outfit {
   return wear(current, [...clothes, 'hat', 'accessory', 'makeup', 'shoes'].map((c) => pick(c as WearableId)));
 }
 
+// -------------------------------------------------------------------- closet
+
+/** How many looks the closet holds. */
+export const CLOSET_SIZE = 30;
+
+/** Just this look: colours of things she isn't wearing are left out. */
+export function lookFrom(o: Outfit): Outfit {
+  const paints: Outfit['paints'] = {};
+  const keys = [
+    paintKey('hair', o.doll),
+    paintKey('eyes', o.doll),
+    ...WEARABLES.filter((cat) => o[cat] !== 'none').map((cat) => paintKey(cat, o[cat])),
+  ];
+  for (const key of keys) if (o.paints[key]) paints[key] = o.paints[key];
+  const look: Outfit = { ...DEFAULT_OUTFIT, doll: o.doll, scene: o.scene, paints };
+  for (const cat of WEARABLES) look[cat] = o[cat];
+  return look;
+}
+
+export const sameLook = (a: Outfit, b: Outfit) => JSON.stringify(lookFrom(a)) === JSON.stringify(lookFrom(b));
+
+/** Put a saved look back on, exactly as it was, keeping other painted colours. */
+export function wearLook(current: Outfit, look: Outfit): Outfit {
+  const paints = { ...current.paints };
+  for (const key of ['hair', 'eyes'] as const) delete paints[paintKey(key, look.doll)];
+  for (const cat of WEARABLES) delete paints[paintKey(cat, look[cat])];
+  return { ...look, paints: { ...paints, ...look.paints } };
+}
+
 // -------------------------------------------------------------------- saving
 
 const SAVE_KEY = 'dress-up-dolls:outfit';
+const CLOSET_KEY = 'dress-up-dolls:closet';
 
-export function saveOutfit(o: Outfit) {
+function write(key: string, value: unknown) {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(o));
+    localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // Private browsing or blocked storage: the game still plays, it just forgets.
   }
 }
 
-/** Last time's outfit. Anything unrecognised falls back to the default piece. */
-export function loadOutfit(): Outfit {
+function read(key: string): unknown {
   try {
-    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null');
-    if (!saved || typeof saved !== 'object') return DEFAULT_OUTFIT;
-    const next: Outfit = { ...DEFAULT_OUTFIT, paints: {} };
-    if (DOLLS.some((d) => d.id === saved.doll)) next.doll = saved.doll;
-    for (const cat of WEARABLES) if (findItem(cat, saved[cat])) next[cat] = saved[cat];
-    for (const [key, color] of Object.entries(saved.paints ?? {})) {
-      if (typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color)) next.paints[key] = color;
-    }
-    return next;
+    return JSON.parse(localStorage.getItem(key) ?? 'null');
   } catch {
-    return DEFAULT_OUTFIT;
+    return null;
   }
+}
+
+/** Anything unrecognised in a saved outfit falls back to the default piece. */
+function mend(saved: unknown): Outfit {
+  if (!saved || typeof saved !== 'object') return DEFAULT_OUTFIT;
+  const from = saved as Partial<Outfit>;
+  const next: Outfit = { ...DEFAULT_OUTFIT, paints: {} };
+  if (DOLLS.some((d) => d.id === from.doll)) next.doll = from.doll!;
+  if (SCENES.some((s) => s.id === from.scene)) next.scene = from.scene!;
+  for (const cat of WEARABLES) if (findItem(cat, from[cat] ?? '')) next[cat] = from[cat]!;
+  for (const [key, color] of Object.entries(from.paints ?? {})) {
+    if (typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color)) next.paints[key] = color;
+  }
+  return next;
+}
+
+export const saveOutfit = (o: Outfit) => write(SAVE_KEY, o);
+export const loadOutfit = (): Outfit => mend(read(SAVE_KEY));
+
+export const saveCloset = (looks: Outfit[]) => write(CLOSET_KEY, looks);
+export function loadCloset(): Outfit[] {
+  const looks = read(CLOSET_KEY);
+  return Array.isArray(looks) ? looks.slice(0, CLOSET_SIZE).map(mend) : [];
 }

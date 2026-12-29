@@ -1,23 +1,33 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Closet } from './components/Closet';
 import { DollSvg } from './components/DollSvg';
+import { SceneSvg } from './components/SceneSvg';
 import { Sparkles } from './components/Sparkles';
+import { Tile } from './components/Tile';
 import {
   CATEGORIES,
+  CLOSET_SIZE,
   applyItem,
   dollOf,
   findItem,
   isWearable,
+  loadCloset,
   loadOutfit,
+  lookFrom,
   paintItem,
   paintOf,
   randomOutfit,
+  sameLook,
+  saveCloset,
   saveOutfit,
   selectedId,
   themeOf,
+  wearLook,
 } from './data';
 import { PALETTE } from './art/palette';
-import { STAGE } from './art/body';
+import { PICTURE } from './art/body';
 import { savePicture } from './savePicture';
+import { play, setSound, soundOn } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
 /** Fixed positions so the floating background never re-shuffles on render. */
@@ -75,18 +85,22 @@ export default function App() {
   const [burst, setBurst] = useState<{ id: number; at: CategoryId } | null>(null);
   /** Bumped by Surprise and Undo, so the tray also moves to the new pick. */
   const [rolls, setRolls] = useState(0);
+  const [closet, setCloset] = useState(loadCloset);
+  const [loud, setLoud] = useState(soundOn);
   const stageRef = useRef<SVGSVGElement>(null);
+  const sceneRef = useRef<SVGSVGElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
   const cheerTimer = useRef<number | undefined>(undefined);
 
   const category = CATEGORIES.find((c) => c.id === active)!;
-  const chosenId = selectedId(outfit, active);
+  const chosenId = active === 'closet' ? undefined : selectedId(outfit, active);
 
   /** The worn item in this tab, if it is something that can be repainted. */
   const worn = isWearable(active) && outfit[active] !== 'none' ? findItem(active, outfit[active]) : undefined;
   const paint = isWearable(active) ? paintOf(outfit, active) : undefined;
 
   useEffect(() => saveOutfit(outfit), [outfit]);
+  useEffect(() => saveCloset(closet), [closet]);
 
   // Open each tab at the thing she's wearing instead of back at the start.
   useLayoutEffect(() => {
@@ -100,26 +114,57 @@ export default function App() {
   }, [active, rolls]);
 
   /** Every change goes through here, so that all of them can be undone. */
-  function change(next: Outfit, at: CategoryId, sparkle = true) {
-    if (JSON.stringify(next) === JSON.stringify(outfit)) return;
+  function change(next: Outfit, at: CategoryId, sound: Parameters<typeof play>[0]) {
+    if (JSON.stringify(next) === JSON.stringify(outfit)) {
+      play('tap');
+      return;
+    }
+    play(sound);
     setGame({ outfit: next, past: [...past, outfit].slice(-UNDO_STEPS) });
-    if (sparkle) setBurst((b) => ({ id: (b?.id ?? 0) + 1, at }));
+    if (sound !== 'takeOff') setBurst((b) => ({ id: (b?.id ?? 0) + 1, at }));
+  }
+
+  function choose(item: Item) {
+    const whole = active === 'costume' || active === 'doll' || active === 'scene';
+    change(applyItem(outfit, active, item.id), active, item.id === 'none' ? 'takeOff' : whole ? 'sparkle' : 'wear');
   }
 
   function undo() {
     if (!past.length) return;
+    play('undo');
     setGame({ outfit: past[past.length - 1], past: past.slice(0, -1) });
     setRolls((n) => n + 1);
   }
 
   function repaint(color: string | null) {
-    if (isWearable(active)) change(paintItem(outfit, active, color), active);
+    if (isWearable(active)) change(paintItem(outfit, active, color), active, 'paint');
   }
 
   function surprise() {
-    change(randomOutfit(outfit), 'costume');
+    change(randomOutfit(outfit), 'costume', 'sparkle');
     setRolls((n) => n + 1);
     flash('Ta-da! ✨');
+  }
+
+  function keepLook() {
+    if (closet.some((look) => sameLook(look, outfit))) {
+      play('tap');
+      flash('Already in here! 💖');
+    } else if (closet.length >= CLOSET_SIZE) {
+      play('tap');
+      flash('The closet is full!');
+    } else {
+      play('tada');
+      setCloset([lookFrom(outfit), ...closet]);
+      setRolls((n) => n + 1);
+      flash('In the closet! 💖');
+    }
+  }
+
+  function toggleSound() {
+    setSound(!loud);
+    setLoud(!loud);
+    play('tada');
   }
 
   function flash(msg: string) {
@@ -129,9 +174,12 @@ export default function App() {
   }
 
   async function save() {
-    if (!stageRef.current) return;
-    const result = await savePicture(stageRef.current, STAGE, `${dollOf(outfit).name}-dressup.png`);
-    if (result === 'saved') flash('Saved! 💾');
+    if (!stageRef.current || !sceneRef.current) return;
+    const result = await savePicture([sceneRef.current, stageRef.current], PICTURE, `${dollOf(outfit).name}-dressup.png`);
+    if (result === 'saved') {
+      play('tada');
+      flash('Saved! 💾');
+    }
     if (result === 'failed') flash('Could not save 😢');
   }
 
@@ -148,40 +196,57 @@ export default function App() {
     <div className="h-[100dvh] w-full flex flex-col md:flex-row bg-[#FFEAF4] overflow-hidden">
       {/* ---------------------------------------------------------------- stage */}
       <main className="relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFE3F1] via-[#F6E6FF] to-[#E4F4FF]">
-        <div className="pointer-events-none absolute inset-0">
-          {FLOATERS.map((f, i) => (
-            <span
-              key={i}
-              className="absolute float-soft select-none opacity-70"
-              style={{
-                left: `${f.x}%`,
-                top: `${f.y}%`,
-                fontSize: f.s,
-                animationDelay: `${f.d}s`,
-              }}
-            >
-              {f.e}
-            </span>
-          ))}
-        </div>
+        <SceneSvg
+          ref={sceneRef}
+          scene={outfit.scene}
+          className="pointer-events-none absolute inset-0 h-full w-full p-3 md:p-6 pt-[calc(0.75rem+env(safe-area-inset-top))] md:pt-[calc(1.5rem+env(safe-area-inset-top))]"
+        />
+        {outfit.scene === 'plain' && (
+          <div className="pointer-events-none absolute inset-0">
+            {FLOATERS.map((f, i) => (
+              <span
+                key={i}
+                className="absolute float-soft select-none opacity-70"
+                style={{
+                  left: `${f.x}%`,
+                  top: `${f.y}%`,
+                  fontSize: f.s,
+                  animationDelay: `${f.d}s`,
+                }}
+              >
+                {f.e}
+              </span>
+            ))}
+          </div>
+        )}
 
-        <button
-          onClick={undo}
-          disabled={!past.length}
-          aria-label="Undo"
-          className="tap absolute top-[max(0.75rem,env(safe-area-inset-top))] left-3 z-10 grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200 transition-opacity disabled:opacity-40"
-        >
-          <svg viewBox="0 0 24 24" className="h-6 w-6 text-pink-500" aria-hidden>
-            <path
-              d="M 9 4 L 4 9 L 9 14 M 4 9 H 14 A 5.5 5.5 0 0 1 14 20 H 9"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={3.2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
+        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] left-3 z-10 flex gap-2">
+          <button
+            onClick={undo}
+            disabled={!past.length}
+            aria-label="Undo"
+            className="tap grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200 transition-opacity disabled:opacity-40"
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6 text-pink-500" aria-hidden>
+              <path
+                d="M 9 4 L 4 9 L 9 14 M 4 9 H 14 A 5.5 5.5 0 0 1 14 20 H 9"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={3.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+          <button
+            onClick={toggleSound}
+            aria-label="Sound"
+            aria-pressed={loud}
+            className="tap grid h-12 w-12 place-items-center rounded-full bg-white/90 text-xl shadow-lg ring-2 ring-pink-200"
+          >
+            {loud ? '🔊' : '🔇'}
+          </button>
+        </div>
 
         <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex gap-2">
           <button
@@ -221,7 +286,7 @@ export default function App() {
       {/* ----------------------------------------------------------------- tray */}
       <section className="shrink-0 md:w-[440px] md:h-full bg-white/95 shadow-[0_-8px_24px_rgba(255,150,190,0.25)] md:shadow-[-8px_0_24px_rgba(255,150,190,0.2)] flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {/* categories */}
-        <div className="no-bar flex gap-2 overflow-x-auto md:grid md:grid-cols-6 md:gap-1.5 md:overflow-visible">
+        <div className="no-bar flex gap-2 overflow-x-auto md:grid md:grid-cols-7 md:gap-1.5 md:overflow-visible">
           {CATEGORIES.map((c) => {
             const on = c.id === active;
             return (
@@ -229,11 +294,12 @@ export default function App() {
                 key={c.id}
                 aria-pressed={on}
                 onClick={(e) => {
+                  play('tap');
                   setActive(c.id);
                   // Swiped-past tabs pull themselves back into view when tapped.
                   e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                 }}
-                className={`tap flex w-[74px] shrink-0 flex-col items-center justify-center rounded-2xl px-1 py-1.5 transition-colors md:w-auto ${
+                className={`tap flex w-[74px] shrink-0 flex-col items-center justify-center rounded-2xl px-1 py-1.5 transition-colors md:w-auto md:px-0 ${
                   on ? 'bg-pink-400 text-white shadow-md' : 'bg-pink-50 text-pink-400'
                 }`}
               >
@@ -250,42 +316,39 @@ export default function App() {
           ref={optionsRef}
           className="no-bar flex gap-2 overflow-x-auto py-1 md:grid md:grid-cols-4 md:auto-rows-min md:content-start md:gap-3 md:flex-1 md:overflow-y-auto"
         >
-          {category.items.map((item, i) => {
-            const on = item.id === chosenId;
-            return (
-              <button
+          {active === 'closet' ? (
+            <Closet
+              looks={closet}
+              outfit={outfit}
+              onKeep={keepLook}
+              onWear={(look) => change(wearLook(outfit, look), 'closet', 'sparkle')}
+              onThrowAway={(index) => {
+                play('takeOff');
+                setCloset(closet.filter((_, i) => i !== index));
+              }}
+            />
+          ) : (
+            category.items.map((item, i) => (
+              <Tile
                 key={item.id}
-                onClick={() => change(applyItem(outfit, active, item.id), active, item.id !== 'none')}
-                aria-label={item.name}
-                aria-pressed={on}
-                className={`tap relative shrink-0 ${tall ? 'w-[104px]' : 'w-[84px]'} md:w-full rounded-2xl border-4 bg-gradient-to-b from-[#FFF6FB] to-[#F3ECFF] p-0.5 transition-colors ${
-                  on ? 'border-pink-400 shadow-md' : 'border-pink-100'
-                }`}
+                name={item.name}
+                on={item.id === chosenId}
+                tall={tall}
+                badge={themeOf(item.theme)}
+                onClick={() => choose(item)}
               >
-                <DollSvg
-                  outfit={previews[i]}
-                  viewBox={category.thumb}
-                  className={`w-full ${tall ? 'h-[126px]' : 'h-[74px]'} ${active === 'costume' ? 'md:h-[150px]' : 'md:h-[92px]'}`}
-                />
-                {themeOf(item.theme) && (
-                  <span
-                    className="absolute -top-1.5 -left-1.5 grid h-6 w-6 place-items-center rounded-full bg-white text-xs shadow ring-1 ring-pink-100"
-                    title={themeOf(item.theme)!.name}
-                  >
-                    {themeOf(item.theme)!.emoji}
-                  </span>
+                {active === 'scene' ? (
+                  <SceneSvg scene={item.id} framed className="h-[126px] w-full rounded-t-xl md:h-[124px]" />
+                ) : (
+                  <DollSvg
+                    outfit={previews[i]}
+                    viewBox={category.thumb}
+                    className={`w-full ${tall ? 'h-[126px]' : 'h-[74px]'} ${active === 'costume' ? 'md:h-[150px]' : 'md:h-[92px]'}`}
+                  />
                 )}
-                <span className="block truncate rounded-b-xl bg-white/70 text-[10px] font-bold text-pink-500">
-                  {item.name}
-                </span>
-                {on && (
-                  <span className="absolute -top-2 -right-2 grid h-6 w-6 place-items-center rounded-full bg-pink-400 text-xs text-white shadow">
-                    ✓
-                  </span>
-                )}
-              </button>
-            );
-          })}
+              </Tile>
+            ))
+          )}
         </div>
 
         {/* colours */}

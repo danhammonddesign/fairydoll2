@@ -18,13 +18,16 @@ function load(src: string): Promise<HTMLImageElement> {
   });
 }
 
-async function toPng(svg: SVGSVGElement, viewBox: string): Promise<Blob> {
+/** Stack the drawings, back to front, into one picture framed by `viewBox`. */
+async function toPng(layers: SVGSVGElement[], viewBox: string): Promise<Blob> {
   const [, , w, h] = viewBox.split(' ').map(Number);
   const height = Math.round((WIDTH * h) / w);
-  const clone = svg.cloneNode(true) as SVGSVGElement;
-  clone.setAttribute('width', String(WIDTH));
-  clone.setAttribute('height', String(height));
-  const source = new XMLSerializer().serializeToString(clone);
+  const picture = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  picture.setAttribute('viewBox', viewBox);
+  picture.setAttribute('width', String(WIDTH));
+  picture.setAttribute('height', String(height));
+  for (const layer of layers) picture.append(...layer.cloneNode(true).childNodes);
+  const source = new XMLSerializer().serializeToString(picture);
 
   // Some hosts block blob: in img-src, others block data:. Try both.
   const blobUrl = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
@@ -34,8 +37,6 @@ async function toPng(svg: SVGSVGElement, viewBox: string): Promise<Blob> {
     canvas.width = WIDTH;
     canvas.height = height;
     const c = canvas.getContext('2d')!;
-    c.fillStyle = '#FFEAF4';
-    c.fillRect(0, 0, WIDTH, height);
     c.drawImage(img, 0, 0, WIDTH, height);
     return await new Promise((resolve, reject) =>
       canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('empty picture')))),
@@ -61,9 +62,9 @@ async function offer(data: Blob, filename: string) {
   window.setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 }
 
-export async function savePicture(svg: SVGSVGElement, viewBox: string, filename: string) {
+export async function savePicture(layers: SVGSVGElement[], viewBox: string, filename: string) {
   try {
-    await offer(await toPng(svg, viewBox), filename);
+    await offer(await toPng(layers, viewBox), filename);
     return 'saved';
   } catch (e) {
     // Saying no to the artifact page's prompt isn't an error worth reporting.
