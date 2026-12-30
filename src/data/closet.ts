@@ -57,8 +57,9 @@ export interface Locker {
 export function combine(closet: Saved[], thrown: string[], locker: Locker): Saved[] {
   const gone = new Set([...thrown, ...locker.thrown]);
   const theirs = locker.looks.filter(({ id }) => !gone.has(id));
+  const held = new Set(theirs.map(({ id }) => id));
   const mine = closet.filter(
-    ({ id, look }) => !gone.has(id) && !theirs.some((other) => other.id === id || sameLook(other.look, look)),
+    ({ id, look }) => !gone.has(id) && !held.has(id) && !theirs.some((other) => sameLook(other.look, look)),
   );
   return [...theirs, ...mine].sort((a, b) => b.at - a.at);
 }

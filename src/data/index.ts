@@ -265,7 +265,7 @@ export function randomOutfit(current: Outfit): Outfit {
 // -------------------------------------------------------------------- closet
 
 /** How many looks the closet holds. */
-export const CLOSET_SIZE = 30;
+export const CLOSET_SIZE = 300;
 
 /** Just this look: colours of things she isn't wearing are left out. */
 export function lookFrom(o: Outfit): Outfit {

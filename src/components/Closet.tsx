@@ -5,6 +5,7 @@ import type { Outfit } from '../types';
 import { BUTTON_ICONS } from '../art/icons';
 import { DollSvg } from './DollSvg';
 import { Icon } from './Icon';
+import { Nearby } from './Nearby';
 import { SceneSvg } from './SceneSvg';
 import { Tile } from './Tile';
 
@@ -36,10 +37,10 @@ export function Closet({ looks, outfit, onKeep, onWear, onThrowAway }: Props) {
       {looks.map((look, i) => (
         <div key={`${looks.length - i}-${look.doll}`} className="relative flex shrink-0">
           <Tile name={dollOf(look).name} tall on={sameLook(look, outfit)} onClick={() => onWear(look)}>
-            <span className={`${FRAME} relative block overflow-hidden rounded-t-xl`}>
+            <Nearby className={`${FRAME} relative block overflow-hidden rounded-t-xl`} now={i < 8}>
               <SceneSvg scene={look.scene} framed className="absolute inset-0 h-full w-full" />
               <DollSvg outfit={look} viewBox={PICTURE} className="absolute inset-0 h-full w-full" />
-            </span>
+            </Nearby>
           </Tile>
 
           {asking === look ? (

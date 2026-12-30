@@ -44,7 +44,7 @@ in a random costume, and the **disk** saves her look, place and all, in the clos
 which sets her jumping with her hands in the air and confetti flying.
 The **speaker** turns on soft chimes; sound starts off.
 The **eraser** takes everything off, leaving the doll, her colours, her hair and the place as they are.
-The **closet**, next to the disk, keeps up to 30 looks to put back on or throw away.
+The **closet**, next to the disk, keeps up to 300 looks to put back on or throw away.
 
 Every piece remembers the colour it was painted, each doll remembers her own
 hairstyle, eyes and skin, hair and eye colour, and the outfit and closet are kept in the browser's
