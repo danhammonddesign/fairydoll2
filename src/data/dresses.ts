@@ -1,6 +1,24 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
-import { HEART, STAR, MOON, BOLT, PAW, SHELL, SKULL, skullFlat, FLAKE, FLAME, WAVE, FLOWER, bone } from '../art/motifs';
+import {
+  HEART,
+  STAR,
+  MOON,
+  BOLT,
+  PAW,
+  SHELL,
+  SKULL,
+  skullFlat,
+  FLAKE,
+  FLAME,
+  WAVE,
+  FLOWER,
+  PLANET,
+  SMILE,
+  bone,
+  bow,
+  checks,
+} from '../art/motifs';
 import {
   bellL,
   overL,
@@ -13,7 +31,11 @@ import {
   gown,
   hoodie,
   tier,
+  baggy,
   baggyShorts,
+  band,
+  broadCollar,
+  fur,
 } from '../art/garments';
 import type { Item } from '../types';
 
@@ -23,6 +45,13 @@ import type { Item } from '../types';
 const OWN_PINK = '#F6B4C2';
 const puffCloud = (x: number, y: number, s: number) =>
   at(x, y, s, F('M -48 14 C -58 -10 -28 -20 -20 -10 C -14 -36 18 -34 22 -10 C 42 -22 58 0 46 14 Z', '#FFFDF6'));
+
+/** A spider's web, spreading down from her waist. */
+const WEB = L(
+  'M 300 380 V 540 M 300 380 L 240 540 M 300 380 L 360 540 M 300 380 L 190 510 M 300 380 L 410 510 M 236 452 Q 252 470 270 462 Q 286 476 300 466 Q 314 476 330 462 Q 348 470 364 452 M 216 478 Q 236 500 258 492 Q 280 508 300 496 Q 320 508 342 492 Q 364 500 384 478',
+  '#CDB1DF',
+  3,
+);
 
 export const DRESSES: Item[] = [
   { id: 'none', name: 'No Dress', color: C.pink },
@@ -256,6 +285,139 @@ export const DRESSES: Item[] = [
           L('M 0 -11 V -21 M -1 -11 L -8 -19 M 1 -11 L 8 -19', '#4F6B42', 4),
       ) +
       P('M 250 374 Q 300 402 350 374 L 340 396 Q 300 414 260 396 Z', '#FFF6EE'),
+  },
+  {
+    id: 'pharaoh',
+    name: 'Pharaoh Gown',
+    theme: 'pharaoh',
+    color: '#FFF3DC',
+    hand: 'overShort',
+    legs: () => [C.gold],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'round',
+        sleeve: color,
+        trim: C.gold,
+        inside:
+          L(
+            'M 268 420 C 256 460 236 490 214 540 M 284 420 C 278 460 266 500 256 550 M 332 420 C 344 460 364 490 386 540',
+            dk(color, 0.16),
+            3.5,
+          ) +
+          F('M 160 488 Q 300 520 440 488 V 550 H 160 Z', C.gold) +
+          L('M 160 498 Q 300 530 440 498', '#3F6FB0', 7),
+      }) +
+      drape(
+        P(
+          'M 284 414 H 316 L 330 528 Q 300 538 270 528 Z',
+          '#3F6FB0',
+          L('M 260 444 L 300 456 L 340 444 M 260 468 L 300 480 L 340 468 M 260 492 L 300 504 L 340 492', C.gold, 6),
+        ),
+      ) +
+      broadCollar +
+      at(300, 458, 0.95, P(circ(0, 0, 12), '#4DB6AC', '', 3.4)),
+  },
+  {
+    id: 'astro',
+    name: 'Space Suit',
+    theme: 'astro',
+    color: '#F4F6FA',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      baggy(
+        color,
+        F('M 160 506 Q 230 536 300 510 Q 370 536 440 506 V 524 Q 370 554 300 528 Q 230 554 160 524 Z', '#9DB0CC') +
+          L('M 178 538 Q 240 562 296 544 M 304 544 Q 360 562 422 538', C.coral, 6),
+      ) +
+      bellL(skin, color, C.coral) +
+      loose(color, L('M 268 380 C 262 420 250 450 236 480 M 332 380 C 338 420 350 450 364 480', C.coral, 6), {
+        band: '#9DB0CC',
+      }) +
+      P(
+        'M 268 418 H 332 Q 338 418 338 424 V 452 Q 338 458 332 458 H 268 Q 262 458 262 452 V 424 Q 262 418 268 418 Z',
+        '#5E7FB0',
+      ) +
+      P(circ(276, 432, 5), C.coral, '', 2.6) +
+      P(circ(292, 432, 5), C.gold, '', 2.6) +
+      P(circ(276, 447, 5), '#8CCDB6', '', 2.6) +
+      P(circ(292, 447, 5), C.cream, '', 2.6) +
+      at(318, 438, 0.85, PLANET(C.lav)) +
+      P('M 246 372 Q 300 404 354 372 L 346 396 Q 300 418 254 396 Z', '#9DB0CC'),
+  },
+  {
+    id: 'skater',
+    name: 'Skater Dress',
+    theme: 'skater',
+    color: '#4DB6AC',
+    hand: 'overShort',
+    legs: () => [C.cream, C.coral],
+    draw: ({ color, skin }) =>
+      drape(
+        loose(
+          color,
+          F('M 160 482 Q 300 510 440 482 V 550 H 160 Z', C.cream) +
+            // Follows the curve of the hem.
+            [...Array(22)]
+              .map((_, i) => {
+                const x = 190 + i * 11;
+                const y = 496 - ((x - 300) / 110) ** 2 * 14;
+                return checks(x, y + (i % 2) * 11, 1, 3, 11, INK);
+              })
+              .join(''),
+          { long: true },
+        ),
+      ) +
+      overS(skin, C.cream, color) +
+      at(300, 436, 1.9, SMILE()) +
+      P('M 252 374 Q 300 404 348 374 L 340 392 Q 300 412 260 392 Z', C.cream),
+  },
+  {
+    id: 'snow',
+    name: 'Snow Suit',
+    theme: 'snow',
+    color: '#8E6CB8',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      baggy(
+        color,
+        F('M 160 536 Q 300 566 440 536 V 600 H 160 Z', '#58ABA2') +
+          spread(STAR(7, 0.4, 6), C.cream, [
+            [238, 512],
+            [362, 512],
+          ]),
+      ) +
+      bellL(skin, lt(color, 0.32), '#58ABA2') +
+      loose(
+        color,
+        F('M 180 430 L 260 446 L 300 424 L 340 446 L 420 430 V 456 L 340 472 L 300 450 L 260 472 L 180 456 Z', C.gold) +
+          F(
+            'M 180 418 L 260 434 L 300 412 L 340 434 L 420 418 V 430 L 340 446 L 300 424 L 260 446 L 180 430 Z',
+            '#EE7FA4',
+          ),
+      ) +
+      L('M 300 396 V 484', INK, 4.5) +
+      P('M 295 412 H 305 V 428 H 295 Z', C.cream, '', 3) +
+      band('#4A4042', at(300, 462, 1, P('M -9 -9 h 18 v 18 h -18 Z', C.gold, '', 3.5))) +
+      fur(C.cream),
+  },
+  {
+    id: 'gothgirl',
+    name: 'Lace Dress',
+    theme: 'gothgirl',
+    color: C.black,
+    hand: 'overShort',
+    legs: () => ['#4A4042', '#8E6CB8'],
+    draw: ({ color, skin }) =>
+      drape(
+        P(flare(HEMS.scallop, 372, 512, 0.26), C.cream) +
+          at(0, -14, 1, P(flare(HEMS.scallop, 372, 512, 0.22), '#8E6CB8', sheen)) +
+          at(0, -30, 1, P(flare(HEMS.scallop, 372, 512, 0.14), color, sheen + WEB)),
+      ) +
+      overS(skin, color, '#8E6CB8') +
+      P('M 268 384 H 332 L 336 440 Q 300 452 264 440 Z', '#8E6CB8', F('M 322 380 H 346 V 460 H 326 Z', INK, 0.14)) +
+      L('M 286 398 L 314 410 L 286 422 L 314 434 M 314 398 L 286 410 L 314 422 L 286 434', C.cream, 3.5) +
+      P('M 252 374 q 12 14 24 12 q 12 12 24 5 q 12 7 24 -5 q 12 2 24 -12 l -6 -8 q -42 26 -84 0 Z', C.cream) +
+      at(300, 384, 0.55, bow(color)),
   },
   {
     id: 'gown-pinkP',

@@ -149,6 +149,22 @@ export const scallops = (y0: number, rows: number, c: string) =>
     )
     .join('');
 
+/** A pharaoh's wide collar, in rings of beads. */
+export const broadCollar = P(
+  'M 262 372 Q 300 396 338 372 L 382 404 Q 300 474 218 404 Z',
+  '#F2B53F',
+  L('M 250 377 Q 300 414 350 377', '#3F6FB0', 7) +
+    L('M 240 388 Q 300 432 360 388', '#DC5548', 7) +
+    L('M 228 398 Q 300 452 372 398', '#4DB6AC', 8),
+);
+/** A thick furry collar. */
+export const fur = (c: string) =>
+  P(
+    'M 244 376 q -8 -16 10 -16 q 10 14 24 16 q 22 10 44 0 q 14 -2 24 -16 q 18 0 10 16 q 8 12 -8 16 q -4 12 -18 8 q -10 10 -22 4 q -8 8 -16 0 q -12 6 -22 -4 q -14 4 -18 -8 q -16 -4 -8 -16 Z',
+    c,
+    F('M 240 392 Q 300 408 360 392 V 420 H 240 Z', dk(c, 0.12)),
+  );
+
 // ------------------------------------------------------------------- dresses
 
 export const HEMS = {
@@ -264,6 +280,8 @@ export const snug = (c: string, inside = '', stripe?: string) => {
 interface ShoeOptions {
   sole?: string;
   toe?: string;
+  /** Printed on the toe, inside the lines. */
+  print?: string;
   stripe?: string;
   badge?: string;
   strap?: string;
@@ -279,7 +297,10 @@ const slab = (c: string, { notch, arch, h = 598 }: { notch?: boolean; arch?: boo
     c,
     F('M 100 626 H 300 V 650 H 100 Z', dk(c, 0.14)),
   );
-export const sneaker = (c: string, { sole = '#FFF8EE', toe = '#FFF8EE', stripe, badge = '' }: ShoeOptions = {}) =>
+export const sneaker = (
+  c: string,
+  { sole = '#FFF8EE', toe = '#FFF8EE', print = '', stripe, badge = '' }: ShoeOptions = {},
+) =>
   P(
     'M 222 574 C 198 556 200 522 228 520 C 254 519 264 540 264 566 Z',
     lt(c, 0.14),
@@ -293,7 +314,7 @@ export const sneaker = (c: string, { sole = '#FFF8EE', toe = '#FFF8EE', stripe, 
   P(
     'M 118 606 C 113 572 138 549 172 550 C 206 553 222 578 221 606 Z',
     toe,
-    F('M 110 590 C 150 598 200 598 226 584 V 612 H 110 Z', dk(toe, 0.13)),
+    print + F('M 110 590 C 150 598 200 598 226 584 V 612 H 110 Z', dk(toe, 0.13)),
   ) +
   lace(
     'M 184 556 C 202 545 222 554 229 574',

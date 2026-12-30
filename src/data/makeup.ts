@@ -1,6 +1,6 @@
 import { C, INK, dk } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse } from '../art/ink';
-import { HEART, STAR, MOON, SKULL, FLAKE, FLAME, WAVE, FLOWER, rainbowBadge } from '../art/motifs';
+import { BAT, BOLT, PLANET, HEART, STAR, MOON, SKULL, FLAKE, FLAME, WAVE, FLOWER, rainbowBadge } from '../art/motifs';
 import { PRINCESSES } from './themes';
 import type { Item } from '../types';
 
@@ -174,6 +174,86 @@ export const MAKEUP: Item[] = [
     frame: '182 208 236 206',
     color: C.pink,
     face: (color) => ({ blush: '#F07F8E', over: nose(color, 8) + whisk('#8C6F6A') + teeth }),
+  },
+  {
+    id: 'pharaoh',
+    name: 'Eye of Egypt',
+    theme: 'pharaoh',
+    color: '#3F8FB8',
+    face: (color) => ({
+      under: shade(color, C.gold, 0.7),
+      lip: '#C8583F',
+      over: both(
+        L('M 196 292 C 184 296 172 296 160 290', INK, 6.5) +
+          L(
+            'M 214 322 C 214 334 208 342 198 346 M 232 324 C 232 344 252 352 262 344 C 268 336 258 328 252 336',
+            INK,
+            5,
+          ),
+      ),
+    }),
+  },
+  {
+    id: 'astro',
+    name: 'Cosmic Face',
+    theme: 'astro',
+    color: '#6C62B5',
+    face: (color) => ({
+      under: shade(color, dk(color, 0.4), 0.7),
+      lip: '#C76BA8',
+      over:
+        at(222, 337, 0.85, PLANET('#8FD0E0')) +
+        at(378, 336, 0.85, P(STAR(12, 0.5), C.gold, '', 2.4)) +
+        both(F(circ(250, 334, 2.6) + circ(243, 344, 2), '#FFFDF0')),
+    }),
+  },
+  {
+    id: 'skater',
+    name: 'Tough Cookie',
+    theme: 'skater',
+    frame: '182 208 236 206',
+    color: C.pink,
+    face: (color) => ({
+      freckles: true,
+      blush: '#EE6A78',
+      under: shade(color, undefined, 0.4),
+      over:
+        at(
+          300,
+          303,
+          1,
+          P(
+            'M -26 -8 H 26 Q 34 -8 34 0 Q 34 8 26 8 H -26 Q -34 8 -34 0 Q -34 -8 -26 -8 Z',
+            '#F6C9A0',
+            F('M -9 -12 H 9 V 12 H -9 Z', '#FFF6EA'),
+            3,
+          ) + F([-5, 0, 5].map((x) => circ(x, -2.5, 1.2) + circ(x, 3, 1.2)).join(''), INK),
+          -6,
+        ) + at(380, 337, 0.7, P(BOLT, C.gold, '', 2.8)),
+    }),
+  },
+  {
+    id: 'snow',
+    name: 'Snow Cheeks',
+    theme: 'snow',
+    color: '#58ABA2',
+    face: (color) => ({
+      blush: '#E8526A',
+      under: ellipse(300, 306, 13, 8, '#E8526A', 0.45),
+      over: both(L('M 206 328 L 246 334', color, 6) + L('M 208 339 L 244 344', '#FFFDF6', 6)),
+    }),
+  },
+  {
+    id: 'gothgirl',
+    name: 'Midnight Goth',
+    theme: 'gothgirl',
+    color: '#8E6CB8',
+    face: (color) => ({
+      under: shade(color, '#3B3233', 0.8),
+      lip: '#4A2A3E',
+      blush: '#A77BB5',
+      over: at(226, 337, 0.8, P(HEART, '#3B3233', '', 2)) + at(376, 334, 0.62, P(BAT, '#3B3233', '', 2)),
+    }),
   },
   ...PRINCESSES.map((p): Item => {
     const { own, deep, lip, cheeks } = PAINTED[p.id];

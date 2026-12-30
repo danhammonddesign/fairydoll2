@@ -1,7 +1,25 @@
 import { C, INK, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
-import { STAR, MOON, BOLT, PAW, SHELL, SKULL, FLOWER, kitty, bone, BONE_EDGE, shellLines, emblem } from '../art/motifs';
-import { bellL, bellS, stripesS, loose, side, collar, curve, scallops } from '../art/garments';
+import {
+  ANKH,
+  BAT,
+  FLAKE,
+  PLANET,
+  SMILE,
+  STAR,
+  MOON,
+  BOLT,
+  PAW,
+  SHELL,
+  SKULL,
+  FLOWER,
+  kitty,
+  bone,
+  BONE_EDGE,
+  shellLines,
+  emblem,
+} from '../art/motifs';
+import { bellL, bellS, stripesS, loose, side, collar, curve, scallops, broadCollar, fur } from '../art/garments';
 import { PRINCESSES } from './themes';
 import type { Item } from '../types';
 
@@ -179,6 +197,80 @@ export const SHIRTS: Item[] = [
         P('M -14 -4 C -20 -34 -8 -38 -5 -14 H 5 C 8 -38 20 -34 14 -4 C 20 16 -20 16 -14 -4 Z', C.pink, '', 3) +
           L('M -5 -1 v 2 M 5 -1 v 2', INK, 4.5),
       ),
+  },
+  {
+    id: 'pharaoh',
+    name: 'Pharaoh Top',
+    theme: 'pharaoh',
+    color: '#3F6FB0',
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, color, C.gold) +
+      loose(color, curve(462, 5, C.cream), { band: C.gold }) +
+      broadCollar +
+      at(300, 456, 0.85, ANKH('#F7CE62')),
+  },
+  {
+    id: 'astro',
+    name: 'Space Jacket',
+    theme: 'astro',
+    color: '#EE8A4A',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, C.cream) +
+      loose(color, L('M 190 424 Q 300 444 410 424 M 180 450 Q 300 470 420 450', dk(color, 0.22), 4), {
+        band: C.cream,
+      }) +
+      L('M 300 396 V 486', INK, 5) +
+      at(262, 436, 1.05, PLANET('#7F9FD0')) +
+      at(338, 436, 1, P(STAR(12, 0.52), '#F7CE62', '', 3)) +
+      P('M 248 372 Q 300 404 352 372 L 344 396 Q 300 418 256 396 Z', '#9DB0CC'),
+  },
+  {
+    id: 'skater',
+    name: 'Smiley Tee',
+    theme: 'skater',
+    color: '#EE7FA4',
+    hand: 'short',
+    draw: ({ color, skin }) => stripesS(skin, C.cream, INK) + loose(color) + collar(C.cream) + at(300, 440, 2, SMILE()),
+  },
+  {
+    id: 'snow',
+    name: 'Snow Jacket',
+    theme: 'snow',
+    color: '#EE7FA4',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#8E6CB8') +
+      loose(
+        color,
+        F('M 180 434 L 260 450 L 300 430 L 340 450 L 420 434 V 520 H 180 Z', '#58ABA2') +
+          L('M 180 434 L 260 450 L 300 430 L 340 450 L 420 434', C.cream, 7),
+      ) +
+      L('M 300 396 V 486', INK, 4.5) +
+      at(342, 466, 0.85, FLAKE(C.cream)) +
+      fur(C.cream),
+  },
+  {
+    id: 'gothgirl',
+    name: 'Lace Corset',
+    theme: 'gothgirl',
+    color: C.black,
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, lt(color, 0.12), '#8E6CB8') +
+      loose(
+        color,
+        F('M 268 370 L 256 500 H 344 L 332 370 Z', '#8E6CB8') +
+          L('M 262 404 L 250 490 M 338 404 L 350 490', C.cream, 3),
+      ) +
+      L(
+        'M 284 414 L 316 428 L 284 442 L 316 456 L 284 470 M 316 414 L 284 428 L 316 442 L 284 456 L 316 470',
+        C.cream,
+        3.5,
+      ) +
+      P('M 256 374 q 11 14 22 12 q 11 12 22 5 q 11 7 22 -5 q 11 2 22 -12 l -6 -7 q -38 24 -76 0 Z', C.cream) +
+      at(300, 398, 0.75, P(BAT, color, '', 3)),
   },
   {
     id: 'dogbone',

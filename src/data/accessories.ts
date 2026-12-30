@@ -1,9 +1,12 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
-import { F, L, P, at, both, circ } from '../art/ink';
+import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  BAT,
   HEART,
   STAR,
   MOON,
+  SMILE,
+  checks,
   BOLT,
   SHELL,
   SKULL,
@@ -33,6 +36,250 @@ const wing = (c: string) =>
     c,
     F('M 276 440 C 210 446 126 480 128 510 C 150 536 220 510 276 444 Z', '#F6DCE6'),
   );
+/** Feathers, petals or shards fanned out from between her shoulders. */
+const fan = (spread: [turn: number, size: number][], one: (i: number) => string) =>
+  spread.map(([turn, size], i) => at(292, 424, size, one(i), turn)).join('');
+const PETAL =
+  'M 0 6 C -26 -40 -52 -130 -30 -184 C -20 -204 -6 -200 0 -186 C 6 -200 20 -204 30 -184 C 52 -130 26 -40 0 6 Z';
+const FEATHER = 'M 0 6 C -20 -50 -32 -150 -22 -196 Q 0 -232 22 -196 C 32 -150 20 -50 0 6 Z';
+const SHARD = 'M 0 6 L -28 -124 L 0 -216 L 28 -124 Z';
+/** Big rounded top wing and a smaller one below, like a butterfly's. */
+const TOP_WING = 'M 294 418 C 256 330 160 262 70 262 C 22 264 20 334 54 376 C 88 420 190 444 292 432 Z';
+const LOW_WING = 'M 292 430 C 214 432 120 452 104 500 C 96 542 134 574 178 562 C 230 544 272 492 294 440 Z';
+const butterflyWing = (c: string) =>
+  P(
+    TOP_WING,
+    '#4A4042',
+    F('M 276 408 C 240 340 160 288 88 286 C 54 290 54 330 78 362 C 108 402 190 422 276 416 Z', c) +
+      L('M 290 420 L 70 300 M 290 420 L 70 380 M 290 420 L 170 270', '#4A4042', 6) +
+      F(
+        [
+          [42, 300],
+          [40, 326],
+          [48, 352],
+          [96, 272],
+          [128, 276],
+        ]
+          .map(([x, y]) => circ(x, y, 5))
+          .join(''),
+        C.cream,
+      ),
+  ) +
+  P(
+    LOW_WING,
+    '#4A4042',
+    F('M 272 442 C 210 446 136 464 126 502 C 122 530 144 550 174 542 C 214 528 252 484 272 442 Z', lt(c, 0.25)) +
+      L('M 290 436 L 112 526 M 290 436 L 180 570', '#4A4042', 6) +
+      F(
+        [
+          [112, 520],
+          [128, 548],
+          [156, 558],
+        ]
+          .map(([x, y]) => circ(x, y, 4.5))
+          .join(''),
+        C.cream,
+      ),
+  );
+const dragonflyWing = (c: string) =>
+  [
+    [
+      'M 294 420 C 240 370 120 296 46 292 C 12 294 14 332 48 346 C 120 384 220 430 292 430 Z',
+      'M 288 422 C 200 386 110 340 30 318 M 200 372 L 214 346 M 150 346 L 166 318 M 100 324 L 112 300 M 170 384 L 178 362 M 116 360 L 126 336',
+    ],
+    [
+      'M 292 430 C 220 428 90 428 42 462 C 14 484 36 516 72 508 C 156 494 248 466 294 440 Z',
+      'M 288 434 C 200 446 110 462 34 488 M 200 446 L 206 474 M 150 454 L 158 486 M 100 468 L 106 498 M 176 450 L 168 430 M 122 460 L 112 438',
+    ],
+  ]
+    .map(([d, veins], i) =>
+      P(d, i ? lt(c, 0.3) : c, L(veins, dk(c, 0.3), 3.5) + F(circ(36, i ? 488 : 314, 16), dk(c, 0.35))),
+    )
+    .join('');
+const leafWing = (c: string) =>
+  P(
+    'M 292 430 C 230 426 130 450 84 548 C 164 560 256 522 294 440 Z',
+    lt(c, 0.28),
+    L(
+      'M 292 434 C 220 460 150 500 84 548 M 226 462 L 214 520 M 172 490 L 158 540 M 206 472 L 160 462 M 160 500 L 122 494',
+      dk(c, 0.22),
+      4,
+    ),
+  ) +
+  P(
+    'M 294 420 C 262 322 140 270 22 286 C 56 322 62 392 142 420 C 200 440 262 436 294 428 Z',
+    c,
+    L(
+      'M 292 424 C 210 380 120 326 22 286 M 236 392 L 236 334 M 180 358 L 176 294 M 120 330 L 118 284 M 220 386 L 158 412 M 166 354 L 96 380 M 112 326 L 66 336',
+      dk(c, 0.3),
+      4,
+    ),
+  );
+const petalWing = (c: string) =>
+  fan(
+    [
+      [-122, 0.86],
+      [-34, 0.86],
+      [-92, 1.12],
+      [-62, 1.08],
+    ],
+    (i) =>
+      P(
+        PETAL,
+        i % 2 ? c : lt(c, 0.3),
+        L('M 0 -10 V -130 M -4 -20 C -14 -60 -22 -100 -20 -140 M 4 -20 C 14 -60 22 -100 20 -140', dk(c, 0.22), 3.5),
+      ),
+  );
+const crystalWing = (c: string) =>
+  fan(
+    [
+      [-124, 0.74],
+      [-36, 0.82],
+      [-100, 1.04],
+      [-54, 1.06],
+      [-77, 1.22],
+    ],
+    (i) =>
+      P(
+        SHARD,
+        i % 2 ? lt(c, 0.35) : c,
+        F('M 0 6 L 0 -216 L 40 -124 Z', '#FFFFFF', 0.45) +
+          L('M -28 -124 L 0 -100 L 28 -124 M 0 -100 V 0', dk(c, 0.25), 3),
+      ),
+  );
+const rainbowWing = (bands: string[]) =>
+  fan(
+    [
+      [-120, 0.8],
+      [-98, 0.98],
+      [-76, 1.1],
+      [-54, 1.04],
+      [-32, 0.86],
+    ],
+    (i) =>
+      P(
+        FEATHER,
+        bands[4 - i],
+        F('M -40 -230 H 40 V -178 Q 0 -160 -40 -178 Z', lt(bands[4 - i], 0.45)) +
+          L('M 0 -20 V -150', dk(bands[4 - i], 0.2), 3.5),
+      ),
+  );
+const nightWing = (c: string) =>
+  P(
+    TOP_WING,
+    c,
+    F('M 30 390 C 110 440 200 440 292 420 V 460 H 30 Z', lt(c, 0.18)) +
+      stars([
+        [82, 304, 1.2],
+        [128, 350, 0.8],
+        [176, 318, 1],
+        [214, 372, 0.8],
+        [62, 346, 0.7],
+      ]) +
+      at(134, 300, 1.4, F(MOON, '#F6E7B8'), -10),
+  ) +
+  P(
+    LOW_WING,
+    lt(c, 0.18),
+    stars([
+      [146, 512, 1.1],
+      [196, 486, 0.8],
+      [178, 536, 0.7],
+    ]),
+  );
+const stars = (list: number[][]) =>
+  spread(
+    STAR(11, 0.5),
+    '#F6E7B8',
+    list.map(([x, y, s]) => [x, y, 0, s]),
+  );
+const angelWing = (c: string) =>
+  P(
+    'M 294 424 C 258 330 160 262 60 268 C 30 272 28 298 50 304 C 28 312 32 342 58 344 C 42 358 54 382 80 378 C 70 398 92 418 118 408 C 118 430 144 442 166 430 C 176 448 206 454 224 440 C 250 452 280 448 294 438 Z',
+    c,
+    F('M 60 330 C 120 400 210 430 294 424 V 470 H 60 Z', dk(c, 0.1)) +
+      L(
+        'M 52 304 C 90 306 130 316 160 332 M 60 344 C 100 344 140 354 172 368 M 82 378 C 118 376 156 382 186 394 M 120 408 C 150 402 180 404 206 412',
+        dk(c, 0.28),
+        4,
+      ),
+  );
+const heartWing = (c: string) =>
+  at(238, 460, 7, P(HEART, lt(c, 0.35), at(0, 0, 0.62, F(HEART, lt(c, 0.7))), 0.65), -118) +
+  at(190, 380, 12, P(HEART, c, at(0, -0.5, 0.62, F(HEART, lt(c, 0.45))), 0.38), -66);
+/** The goddess Isis's wings: long feathers with a short row over them. */
+const isisWing = (c: string) =>
+  fan(
+    [
+      [-128, 0.86],
+      [-112, 1],
+      [-96, 1.12],
+      [-80, 1.18],
+      [-64, 1.14],
+      [-48, 1.02],
+    ],
+    (i) => P(FEATHER, i % 2 ? '#4DB6AC' : '#3F6FB0', F('M -40 -230 H 40 V -186 Q 0 -168 -40 -186 Z', c)),
+  ) +
+  fan(
+    [
+      [-120, 0.56],
+      [-100, 0.64],
+      [-80, 0.68],
+      [-60, 0.62],
+    ],
+    (i) => P(FEATHER, i % 2 ? c : C.coral, '', 7),
+  ) +
+  P(circ(286, 424, 26), c);
+const jetpack = (c: string) =>
+  both(
+    P(
+      'M 118 520 C 100 548 104 584 128 604 C 152 584 156 548 138 520 Z',
+      '#F59A45',
+      F('M 128 536 C 118 552 120 570 128 582 C 136 570 138 552 128 536 Z', '#F9D65C'),
+    ) +
+      P('M 96 440 L 44 500 L 58 520 L 104 496 Z', C.coral) +
+      P('M 104 516 H 198 L 206 534 H 96 Z', '#8B97A8') +
+      P(
+        'M 94 400 C 94 340 208 340 208 400 V 520 H 94 Z',
+        c,
+        F('M 170 330 H 216 V 530 H 176 Z', INK, 0.12) + F('M 80 396 H 220 V 414 H 80 Z', C.coral),
+      ) +
+      P(circ(150, 458, 20), '#8FD0E0', F('M 130 462 L 150 434 h 12 L 138 476 Z', '#FFFFFF', 0.6)) +
+      P('M 206 420 H 304 V 446 H 206 Z', '#8B97A8'),
+  );
+/** A board stood on its end. */
+const deck = (c: string, top: number, end: number, w: number, print: string) =>
+  P(
+    `M ${-w} ${top + w} A ${w} ${w} 0 0 1 ${w} ${top + w} V ${end - w} A ${w} ${w} 0 0 1 ${-w} ${end - w} Z`,
+    c,
+    print + F(`M ${w * 0.45} ${top} H ${w + 4} V ${end} H ${w * 0.45} Z`, INK, 0.13),
+  );
+const ringLine = 'M -36 -120 C -80 -92 -66 -78 -2 -104 C 66 -132 88 -156 36 -150';
+const bigPlanet = (c: string) =>
+  P(
+    circ(0, -128, 38),
+    c,
+    F('M 14 -170 H 50 V -80 H -6 C 26 -100 30 -146 14 -170 Z', dk(c, 0.16)) +
+      F(circ(-14, -142, 8) + circ(-2, -114, 5), lt(c, 0.3)),
+  ) +
+  L(ringLine, INK, 15) +
+  L(ringLine, C.gold, 7);
+const crookStick = 'M 0 60 V -70 C 0 -108 44 -108 44 -78 C 44 -62 28 -58 24 -68';
+const parasol = (c: string) =>
+  L('M 0 40 V -120 M 0 40 C 0 56 -18 56 -18 42', INK, 13) +
+  L('M 0 40 V -120 M 0 40 C 0 56 -18 56 -18 42', '#8E6CB8', 5) +
+  P(
+    'M -70 -52 q 4 14 17 12 q 6 12 18 5 q 7 10 17 3 q 9 9 18 0 q 9 9 18 0 q 10 7 17 -3 q 12 7 18 -5 q 13 2 17 -12 Z',
+    C.cream,
+  ) +
+  P(
+    'M -72 -50 C -70 -112 -30 -134 0 -134 C 30 -134 70 -112 72 -50 Q 54 -64 36 -48 Q 18 -62 0 -46 Q -18 -62 -36 -48 Q -54 -64 -72 -50 Z',
+    c,
+    F('M 20 -140 C 40 -110 44 -80 36 -40 H 80 V -140 Z', INK, 0.22) +
+      L('M 0 -134 C -20 -110 -34 -80 -36 -48 M 0 -134 C 20 -110 34 -80 36 -48', '#8E6CB8', 3.5),
+  ) +
+  L('M 0 -134 V -146', INK, 7) +
+  at(0, -92, 0.75, P(BAT, C.lav, '', 3));
 const batWing = (c: string) =>
   `<g transform="translate(292 440) scale(1.28) translate(-292 -430)">${P('M 292 420 C 250 360 180 330 96 340 C 110 362 104 384 84 400 C 108 402 116 420 110 442 C 134 434 152 444 156 466 C 180 446 208 446 220 466 C 244 448 272 440 292 446 Z', c, L('M 286 428 C 230 390 170 366 104 344 M 280 434 C 220 410 170 420 116 438 M 282 438 C 240 430 190 440 160 460', lt(c, 0.35), 3))}</g>`;
 const TAIL = 'M 290 506 C 400 552 470 530 496 452 C 502 408 556 404 560 450 C 562 540 470 616 290 566 Z';
@@ -80,18 +327,7 @@ const held = (ctx: DrawCtx, art: string, turn: number) => {
   );
 };
 const bat = (c: string, x: number, y: number, s: number, r = 0) =>
-  at(
-    x,
-    y,
-    s,
-    P(
-      'M 0 6 C -6 -4 -12 -6 -30 -8 C -24 -2 -26 4 -22 10 C -14 4 -8 8 0 16 C 8 8 14 4 22 10 C 26 4 24 -2 30 -8 C 12 -6 6 -4 0 6 Z M -5 -2 L -3 -10 L 0 -5 L 3 -10 L 5 -2 Z',
-      c,
-      '',
-      2,
-    ) + F(circ(-2.5, 4, 1.4) + circ(2.5, 4, 1.4), C.cream),
-    r,
-  );
+  at(x, y, s, P(BAT, c, '', 2) + F(circ(-2.5, 4, 1.4) + circ(2.5, 4, 1.4), C.cream), r);
 const stick = (c: string) => L('M 0 26 V -66', INK, 14) + L('M 0 26 V -66', c, 5.5);
 /** What is on top of each princess's wand. */
 const WANDS: Record<string, { own: string; stick?: string; head: (c: string) => string }> = {
@@ -119,6 +355,8 @@ const WANDS: Record<string, { own: string; stick?: string; head: (c: string) => 
     head: (c) => at(0, -88, 2.5, P(SHELL, c, shellLines(c), 1.8) + at(0, 13, 1, P(circ(0, 0, 4.5), C.cream, '', 1.6))),
   },
 };
+
+const WING_FRAME = '46 350 508 280';
 
 export const ACCESSORIES: Item[] = [
   { id: 'none', name: 'Nothing', color: C.pink },
@@ -149,6 +387,77 @@ export const ACCESSORIES: Item[] = [
     frame: '53 378 494 236',
     color: '#D5EAF0',
     back: ({ color }) => both(wing(color)),
+  },
+  {
+    id: 'butterfly',
+    name: 'Butterfly Wings',
+    theme: 'fairy',
+    frame: WING_FRAME,
+    color: '#F59A45',
+    back: ({ color }) => both(butterflyWing(color)),
+  },
+  {
+    id: 'dragonfly',
+    name: 'Dragonfly',
+    theme: 'fairy',
+    frame: WING_FRAME,
+    color: '#A6DDE3',
+    back: ({ color }) => both(dragonflyWing(color)),
+  },
+  {
+    id: 'leafwings',
+    name: 'Leaf Wings',
+    theme: 'fairy',
+    frame: WING_FRAME,
+    color: '#8FBF73',
+    back: ({ color }) => both(leafWing(color)),
+  },
+  {
+    id: 'petalwings',
+    name: 'Petal Wings',
+    theme: 'fairy',
+    frame: WING_FRAME,
+    color: C.pink,
+    back: ({ color }) => both(petalWing(color)),
+  },
+  {
+    id: 'rainbowwings',
+    name: 'Rainbow Wings',
+    theme: 'fairy',
+    frame: WING_FRAME,
+    color: RAINBOW[0],
+    back: ({ color }) => both(rainbowWing(bandsFor(color, RAINBOW[0]))),
+  },
+  {
+    id: 'crystalwings',
+    name: 'Crystal Wings',
+    theme: 'fairy',
+    frame: WING_FRAME,
+    color: '#A9D3E6',
+    back: ({ color }) => both(crystalWing(color)),
+  },
+  {
+    id: 'nightwings',
+    name: 'Starry Wings',
+    theme: 'fairy',
+    frame: WING_FRAME,
+    color: '#4B4775',
+    back: ({ color }) => both(nightWing(color)),
+  },
+  {
+    id: 'heartwings',
+    name: 'Heart Wings',
+    theme: 'fairy',
+    frame: WING_FRAME,
+    color: '#EE7FA4',
+    back: ({ color }) => both(heartWing(color)),
+  },
+  {
+    id: 'angelwings',
+    name: 'Angel Wings',
+    frame: WING_FRAME,
+    color: '#FFFBF4',
+    back: ({ color }) => both(angelWing(color)),
   },
   {
     id: 'cat',
@@ -283,6 +592,98 @@ export const ACCESSORIES: Item[] = [
           P('M -29 -16 Q -28 -29 -14 -29 H 14 Q 28 -29 29 -16 Q 24 4 0 4 Q -24 4 -29 -16 Z', lt(color, 0.15)) +
           at(0, 4, 1.1, SKULL()),
       ),
+  },
+  {
+    id: 'pharaoh',
+    name: 'Royal Crook',
+    theme: 'pharaoh',
+    frame: '312 404 150 186',
+    color: C.gold,
+    front: (ctx) =>
+      held(
+        ctx,
+        L(crookStick, INK, 17) +
+          L(crookStick, ctx.color, 9) +
+          L('M -5 -56 H 5 M -5 -36 H 5 M -5 -16 H 5 M -5 34 H 5 M -5 50 H 5', '#3F6FB0', 9) +
+          at(0, 0, 1, L('M 12 -99 L 16 -90 M 36 -99 L 31 -91', '#3F6FB0', 7)),
+        18,
+      ),
+  },
+  {
+    id: 'isiswings',
+    name: 'Isis Wings',
+    theme: 'pharaoh',
+    frame: WING_FRAME,
+    color: C.gold,
+    back: ({ color }) => both(isisWing(color)),
+  },
+  {
+    id: 'astro',
+    name: 'Jetpack',
+    theme: 'astro',
+    frame: '70 420 460 246',
+    color: '#F4F6FA',
+    back: ({ color }) => jetpack(color),
+    draw: () =>
+      both(L('M 262 376 C 252 400 246 424 246 446', INK, 15) + L('M 262 376 C 252 400 246 424 246 446', C.coral, 7)),
+  },
+  {
+    id: 'planet',
+    name: 'Planet Balloon',
+    theme: 'astro',
+    frame: '330 330 200 220',
+    color: '#8E86C4',
+    front: (ctx) => held(ctx, L('M 0 10 C -8 -30 10 -60 0 -96', INK, 3.5) + bigPlanet(ctx.color), 34),
+  },
+  {
+    id: 'skater',
+    name: 'Skateboard',
+    theme: 'skater',
+    frame: '310 408 140 196',
+    color: '#EE7FA4',
+    front: (ctx) =>
+      held(
+        ctx,
+        [-66, 26].map((y) => P(`M 14 ${y - 9} h 16 q 5 0 5 5 v 8 q 0 5 -5 5 h -16 Z`, '#F9D65C')).join('') +
+          deck(
+            ctx.color,
+            -112,
+            72,
+            23,
+            checks(-24, -112, 6, 4, 9, C.cream) + checks(-24, 36, 6, 4, 9, C.cream) + at(0, -22, 1.25, SMILE()),
+          ),
+        24,
+      ),
+  },
+  {
+    id: 'snow',
+    name: 'Snowboard',
+    theme: 'snow',
+    frame: '308 376 146 236',
+    color: '#58ABA2',
+    front: (ctx) =>
+      held(
+        ctx,
+        deck(
+          ctx.color,
+          -148,
+          78,
+          27,
+          F('M -40 -92 L -14 -108 L 14 -86 L 40 -102 V -62 L 14 -46 L -14 -68 L -40 -52 Z', '#EE7FA4') +
+            F('M -40 26 L -14 10 L 14 32 L 40 16 V 100 H -40 Z', '#8E6CB8') +
+            at(-2, -122, 1, FLAKE(C.cream)) +
+            at(-2, 50, 1, F(STAR(11), C.gold)),
+        ) + [-44, 12].map((y) => P(`M -31 ${y - 8} H 31 V ${y + 8} H -31 Z`, '#4A4042')).join(''),
+        22,
+      ),
+  },
+  {
+    id: 'gothgirl',
+    name: 'Bat Parasol',
+    theme: 'gothgirl',
+    frame: '308 412 178 150',
+    color: C.black,
+    front: (ctx) => held(ctx, parasol(ctx.color), 48),
   },
   ...PRINCESSES.map((p): Item => {
     const { own, head } = WANDS[p.id];

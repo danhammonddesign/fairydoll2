@@ -155,7 +155,10 @@ export default function Showcase() {
       <Sheet id="barefoot" looks={PANTS.map((p) => [p.name, { ...BARE, pants: p.id }])} />
       <Sheet
         id="costumes"
-        looks={THEMES.map((t, i) => [t.name, applyItem({ ...BARE, doll: DOLLS[i].id }, 'costume', t.id)])}
+        looks={THEMES.map((t, i) => [
+          t.name,
+          applyItem({ ...BARE, doll: DOLLS[i % DOLLS.length].id }, 'costume', t.id),
+        ])}
       />
 
       <section id="places" className="bg-white p-3">

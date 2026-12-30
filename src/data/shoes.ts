@@ -1,6 +1,21 @@
 import { C, INK, RAINBOW, dk } from '../art/palette';
-import { F, L, P, at } from '../art/ink';
-import { HEART, STAR, MOON, BOLT, PAW, SHELL, SKULL, FLAKE, FLAME, FLOWER } from '../art/motifs';
+import { F, L, P, at, circ } from '../art/ink';
+import {
+  BAT,
+  PLANET,
+  SMILE,
+  checks,
+  HEART,
+  STAR,
+  MOON,
+  BOLT,
+  PAW,
+  SHELL,
+  SKULL,
+  FLAKE,
+  FLAME,
+  FLOWER,
+} from '../art/motifs';
 import { sneaker, platform, stomper, bunnyShoe, sock } from '../art/garments';
 import type { Item } from '../types';
 
@@ -82,6 +97,51 @@ export const SHOES: Item[] = [
     theme: 'bunny',
     color: '#FFF6EE',
     draw: ({ color }) => bunnyShoe(color, C.pink, C.coral),
+  },
+  {
+    id: 'pharaoh',
+    name: 'Gold Sandals',
+    theme: 'pharaoh',
+    color: C.gold,
+    draw: ({ color }) =>
+      platform(color, { sole: '#FFF3DC', strap: '#3F6FB0', badge: P(circ(0, 0, 9), '#4DB6AC', '', 3) }),
+  },
+  {
+    id: 'astro',
+    name: 'Moon Boots',
+    theme: 'astro',
+    color: '#F4F6FA',
+    draw: ({ color }) =>
+      sock('#9DB0CC') + stomper(color, { trim: '#9DB0CC', strap: C.coral, sole: '#8B97A8', badge: PLANET(C.lav) }),
+  },
+  {
+    id: 'skater',
+    name: 'Skate Shoes',
+    theme: 'skater',
+    color: '#4A4042',
+    draw: ({ color }) =>
+      sock(C.cream) +
+      sneaker(color, { print: checks(106, 540, 10, 6, 13, INK), stripe: C.coral, badge: at(0, -2, 0.8, SMILE()) }),
+  },
+  {
+    id: 'snow',
+    name: 'Snow Boots',
+    theme: 'snow',
+    color: '#8E6CB8',
+    draw: ({ color }) =>
+      stomper(color, { sole: '#58ABA2', badge: at(0, 0, 0.9, FLAKE(C.cream)) }) +
+      P(
+        'M 232 548 q -10 -12 2 -18 q 2 -12 16 -8 q 10 -8 20 0 q 14 -4 18 8 q 12 8 2 18 q -14 10 -28 4 q -18 6 -30 -4 Z',
+        C.cream,
+      ),
+  },
+  {
+    id: 'gothgirl',
+    name: 'Strap Boots',
+    theme: 'gothgirl',
+    color: C.black,
+    draw: ({ color }) =>
+      sock('#8E6CB8') + stomper(color, { strap: '#8E6CB8', sole: '#5B4C57', badge: at(-6, -4, 0.85, F(BAT, C.lav)) }),
   },
   {
     id: 'heels-pinkP',

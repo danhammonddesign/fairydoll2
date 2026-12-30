@@ -1,5 +1,9 @@
 import { F, L, P, at, circ, ellipse } from './ink';
 import {
+  ANKH,
+  BAT,
+  PLANET,
+  SMILE,
   BOLT,
   FLAME,
   FLOWER,
@@ -247,6 +251,18 @@ export const THEME_ICONS: Record<string, string> = {
     p('M 16 66 C 16 46 32 38 50 38 C 68 38 84 46 84 66 C 84 86 68 94 50 94 C 32 94 16 86 16 66 Z', '#FFF6EE') +
     F(circ(36, 64, 4.5, 6) + ' ' + circ(64, 64, 4.5, 6), INK) +
     F('M 45 72 H 55 L 50 78 Z', C.coral),
+  pharaoh: at(50, 56, 3.4, ANKH(C.gold)),
+  astro: tiny(PLANET('#8E86C4'), 1.02),
+  skater: tiny(SMILE()),
+  snow:
+    p(
+      'M 14 66 C 12 34 30 22 50 22 C 70 22 88 34 86 66 Z',
+      '#58ABA2',
+      L('M 20 48 L 32 38 L 44 48 L 56 38 L 68 48 L 80 38', C.cream, 7),
+    ) +
+    p('M 10 62 H 90 V 84 H 10 Z', '#EE7FA4') +
+    p(circ(50, 18, 12), C.cream),
+  gothgirl: at(50, 46, 1.55, P(BAT, '#6B4B94', '', 3.4) + F(circ(-3, 4, 1.8) + circ(3, 4, 1.8), C.cream)),
   pinkP: tiny(P(HEART, C.coral, '', 2)),
   iceP: tiny(FLAKE(INK, 6) + FLAKE('#A9D3E6', 2.8)),
   fireP: at(50, 57, 3, P(FLAME, '#E9774B', '', 2)),

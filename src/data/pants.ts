@@ -1,6 +1,22 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
-import { HEART, STAR, MOON, BOLT, PAW, SHELL, SKULL, FLOWER, bone, bowFlat, emblem } from '../art/motifs';
+import {
+  BAT,
+  FLAKE,
+  PLANET,
+  HEART,
+  STAR,
+  MOON,
+  BOLT,
+  PAW,
+  SHELL,
+  SKULL,
+  FLOWER,
+  bone,
+  bowFlat,
+  checks,
+  emblem,
+} from '../art/motifs';
 import { scallops, band, skirtOf, skirt, tier, baggy, baggyShorts, snug } from '../art/garments';
 import { PRINCESSES } from './themes';
 import type { Item } from '../types';
@@ -182,6 +198,98 @@ export const PANTS: Item[] = [
         color,
         CREASE,
       ) + band(C.pink, both(at(284, 466, 1, P(bowFlat, C.coral, '', 3)))),
+  },
+  {
+    id: 'pharaoh',
+    name: 'Royal Kilt',
+    theme: 'pharaoh',
+    color: '#FFF3DC',
+    draw: ({ color }) =>
+      skirt(
+        'round',
+        color,
+        L('M 262 450 L 226 540 M 276 450 L 252 540 M 338 450 L 374 540 M 324 450 L 348 540', dk(color, 0.16), 3.5) +
+          F('M 190 502 Q 300 526 410 502 V 545 H 190 Z', C.gold),
+      ) +
+      drape(
+        P(
+          'M 286 452 H 314 L 326 520 L 300 534 L 274 520 Z',
+          '#3F6FB0',
+          L('M 262 470 L 300 482 L 338 470 M 262 490 L 300 502 L 338 490 M 262 510 L 300 522 L 338 510', C.gold, 5),
+        ),
+        450,
+        1.1,
+        1.42,
+      ) +
+      band(C.gold, at(300, 462, 1, P(circ(0, 0, 10), '#4DB6AC', '', 3.5))),
+  },
+  {
+    id: 'astro',
+    name: 'Space Pants',
+    theme: 'astro',
+    color: '#EE8A4A',
+    draw: ({ color }) =>
+      baggy(
+        color,
+        F('M 160 508 Q 230 538 300 512 Q 370 538 440 508 V 526 Q 370 556 300 530 Q 230 556 160 526 Z', C.cream) +
+          at(238, 498, 1, F(STAR(10), '#F7CE62')) +
+          L('M 362 484 L 380 512', dk(color, 0.35), 4),
+      ) + band('#9DB0CC', at(300, 462, 0.9, PLANET(C.lav))),
+  },
+  {
+    id: 'skater',
+    name: 'Ripped Jeans',
+    theme: 'skater',
+    color: '#6E9CC4',
+    draw: ({ color }) =>
+      baggy(
+        color,
+        F(
+          'M 222 510 Q 246 500 272 512 Q 268 530 244 532 Q 224 526 222 510 Z M 330 494 Q 350 486 372 498 Q 368 512 350 512 Q 334 508 330 494 Z',
+          C.cream,
+        ) +
+          L('M 222 517 H 272 M 226 525 H 268 M 332 500 H 370', lt(color, 0.35), 3) +
+          L('M 252 462 Q 262 482 240 486 M 348 462 Q 338 480 360 486', dk(color, 0.35), 3),
+      ) +
+      L('M 262 466 C 254 500 222 500 226 472', INK, 8) +
+      L('M 262 466 C 254 500 222 500 226 472', '#D9DDE6', 3.5) +
+      P('M 254 446 Q 300 458 346 446 L 350 462 Q 300 475 250 462 Z', C.cream, checks(248, 444, 14, 4, 8, INK)) +
+      at(300, 462, 1, P('M -9 -8 h 18 v 16 h -18 Z', C.gold, '', 3.5)),
+  },
+  {
+    id: 'snow',
+    name: 'Snow Pants',
+    theme: 'snow',
+    color: '#58ABA2',
+    draw: ({ color }) =>
+      baggy(
+        color,
+        F('M 160 530 Q 300 560 440 530 V 600 H 160 Z', '#8E6CB8') +
+          L('M 160 528 Q 300 558 440 528', C.cream, 6) +
+          at(236, 508, 1.05, FLAKE(C.cream)) +
+          L('M 356 478 L 372 506', INK, 4),
+      ) + band('#EE7FA4', at(300, 462, 1, P('M -9 -9 h 18 v 18 h -18 Z', C.cream, '', 3.5))),
+  },
+  {
+    id: 'gothgirl',
+    name: 'Web Skirt',
+    theme: 'gothgirl',
+    color: '#8E6CB8',
+    draw: ({ color }) =>
+      skirtOf(
+        'M 254 450 H 346 C 362 474 386 496 398 518 Q 380 536 360 524 Q 340 540 320 527 Q 300 541 280 527 Q 260 540 240 524 Q 220 536 202 518 C 214 496 238 474 254 450 Z',
+        C.cream,
+      ) +
+      skirt(
+        'scallop',
+        C.black,
+        L(
+          'M 300 440 V 540 M 300 440 L 256 540 M 300 440 L 344 540 M 300 440 L 212 530 M 300 440 L 388 530 M 246 484 Q 262 498 278 490 Q 290 500 300 494 Q 310 500 322 490 Q 338 498 354 484 M 228 504 Q 248 520 270 512 Q 286 524 300 516 Q 314 524 330 512 Q 352 520 372 504',
+          color,
+          3.2,
+        ),
+      ) +
+      band(color, at(300, 463, 0.8, P(BAT, C.black, '', 3.2))),
   },
   {
     id: 'starflares',

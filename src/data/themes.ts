@@ -34,6 +34,11 @@ const CHARACTERS: Theme[] = [
   { id: 'ballerina', name: 'Ballerina' },
   { id: 'hero', name: 'Superhero' },
   { id: 'bunny', name: 'Bunny' },
+  { id: 'pharaoh', name: 'Pharaoh' },
+  { id: 'astro', name: 'Astronaut' },
+  { id: 'skater', name: 'Skater Girl' },
+  { id: 'snow', name: 'Snowboarder' },
+  { id: 'gothgirl', name: 'Gothic Girl' },
 ];
 
 export const PRINCESSES: Princess[] = [

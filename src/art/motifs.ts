@@ -109,6 +109,28 @@ export const arc = (bands = RAINBOW) =>
     .join('');
 export const rainbowBadge = (bands = RAINBOW) =>
   P('M -14 8 A 14 14 0 0 1 14 8 H 1.5 A 1.5 1.5 0 0 0 -1.5 8 Z', bands[3], arc(bands), 1.8);
+const ANKH_PATH = 'M 0 0 C -13 -12 -8 -23 0 -23 C 8 -23 13 -12 0 0 V 17 M -11 3 H 11';
+export const ANKH = (c: string) => L(ANKH_PATH, INK, 9) + L(ANKH_PATH, c, 4.4);
+const RING = 'M -10 3 C -23 11 -18 15 0 8 C 19 1 25 -8 10 -6';
+/** A little planet with a ring. */
+export const PLANET = (c: string, ring = C.gold) =>
+  P(circ(0, 0, 11), c, F('M 4 -14 H 14 V 14 H 0 C 8 6 9 -6 4 -14 Z', dk(c, 0.16)), 2.6) +
+  L(RING, INK, 6.4) +
+  L(RING, ring, 2.8);
+export const SMILE = (c = '#F9D65C') =>
+  P(circ(0, 0, 13), c, '', 2.8) + L('M -4.5 -4 v 2.5 M 4.5 -4 v 2.5', INK, 4) + L('M -7 3 Q 0 11 7 3', INK, 2.8);
+export const BAT =
+  'M 0 6 C -6 -4 -12 -6 -30 -8 C -24 -2 -26 4 -22 10 C -14 4 -8 8 0 16 C 8 8 14 4 22 10 C 26 4 24 -2 30 -8 C 12 -6 6 -4 0 6 Z M -5 -2 L -3 -10 L 0 -5 L 3 -10 L 5 -2 Z';
+/** Checkerboard: every other square, from its top left corner. */
+export const checks = (x: number, y: number, cols: number, rows: number, size: number, c: string) =>
+  F(
+    [...Array(cols * rows)]
+      .map((_, i) => [i % cols, Math.floor(i / cols)])
+      .filter(([a, b]) => (a + b) % 2 === 0)
+      .map(([a, b]) => `M ${x + a * size} ${y + b * size} h ${size} v ${size} h ${-size} Z`)
+      .join(' '),
+    c,
+  );
 export type MotifKind = 'heart' | 'snow' | 'flame' | 'rainbow' | 'moon' | 'wave';
 /** Each princess's emblem, flat, in any colour. */
 export const emblem = (kind: MotifKind, c: string): string => {
