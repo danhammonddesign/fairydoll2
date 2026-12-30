@@ -47,7 +47,8 @@ The **closet**, next to the disk, keeps up to 30 looks to put back on or throw a
 
 Every piece remembers the colour it was painted, each doll remembers her own
 hairstyle, eyes and skin, hair and eye colour, and the outfit and closet are kept in the browser's
-`localStorage` for next time, on that device only. The first dot in the paint row (↺) puts an item's
+`localStorage` for next time, on that device only. On the claude.ai play page the closet is also kept
+in the page's own private storage, so it survives updates and shows up on the player's other devices. The first dot in the paint row (↺) puts an item's
 original colour back. The arrow in the
 top-left corner takes back up to the last 50 changes.
 
@@ -88,6 +89,7 @@ whatever is in her hand.
 - `src/data/` — one file per wardrobe category
 - `src/data/looks.ts` — the hair and eye colours
 - `src/data/index.ts` — what tapping an option does, and saving between visits
+- `src/data/closet.ts`, `src/useCloset.ts` — the saved looks, and where they are kept
 - `src/data/scenes.ts` — the places behind the doll, with notes on where she'd hide things
 - `src/art/scenery.ts` — what the places are made of, and the helpers that make things move
 - `src/App.tsx` — the kid-facing UI

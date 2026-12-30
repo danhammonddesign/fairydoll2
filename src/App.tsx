@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Closet } from './components/Closet';
+import { useCloset } from './useCloset';
 import { Confetti } from './components/Confetti';
 import { DollSvg } from './components/DollSvg';
 import { Dots } from './components/Dots';
@@ -19,7 +20,6 @@ import {
   dollPaintOf,
   findItem,
   isWearable,
-  loadCloset,
   loadOutfit,
   lookFrom,
   paintDoll,
@@ -27,7 +27,6 @@ import {
   paintOf,
   randomOutfit,
   sameLook,
-  saveCloset,
   saveOutfit,
   selectedId,
   takeAllOff,
@@ -87,7 +86,7 @@ export default function App() {
   const [party, setParty] = useState<number | null>(null);
   /** Bumped by Surprise and Undo, so the tray also moves to the new pick. */
   const [rolls, setRolls] = useState(0);
-  const [closet, setCloset] = useState(loadCloset);
+  const closet = useCloset();
   const [loud, setLoud] = useState(soundOn);
   const optionsRef = useRef<HTMLDivElement>(null);
   const partyTimer = useRef<number | undefined>(undefined);
@@ -103,7 +102,6 @@ export default function App() {
   const bare = sameLook(outfit, takeAllOff(outfit));
 
   useEffect(() => saveOutfit(outfit), [outfit]);
-  useEffect(() => saveCloset(closet), [closet]);
 
   // Open each tab at the thing she's wearing instead of back at the start.
   useLayoutEffect(() => {
@@ -158,17 +156,17 @@ export default function App() {
 
   /** Put this look in the closet, for the save button and the closet's own +. */
   function keepLook() {
-    if (closet.some((look) => sameLook(look, outfit))) {
+    if (closet.looks.some((look) => sameLook(look, outfit))) {
       play('tap');
       flash('Already saved!', 'closet');
-    } else if (closet.length >= CLOSET_SIZE) {
+    } else if (closet.looks.length >= CLOSET_SIZE) {
       play('tap');
       // Open it, so she can throw one away.
       setClosetOpen(true);
       flash('The closet is full!', 'closet');
     } else {
       celebrate();
-      setCloset([lookFrom(outfit), ...closet]);
+      closet.keep(lookFrom(outfit));
       setRolls((n) => n + 1);
       flash('In your closet!', 'closet');
     }
@@ -337,13 +335,13 @@ export default function App() {
         >
           {closetOpen ? (
             <Closet
-              looks={closet}
+              looks={closet.looks}
               outfit={outfit}
               onKeep={keepLook}
               onWear={(look) => change(wearLook(outfit, look), 'costume', 'sparkle')}
               onThrowAway={(index) => {
                 play('takeOff');
-                setCloset(closet.filter((_, i) => i !== index));
+                closet.throwAway(index);
               }}
             />
           ) : (

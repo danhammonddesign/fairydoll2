@@ -308,9 +308,8 @@ export function wearLook(current: Outfit, look: Outfit): Outfit {
 // -------------------------------------------------------------------- saving
 
 const SAVE_KEY = 'dress-up-dolls:outfit';
-const CLOSET_KEY = 'dress-up-dolls:closet';
 
-function write(key: string, value: unknown) {
+export function write(key: string, value: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
@@ -318,7 +317,7 @@ function write(key: string, value: unknown) {
   }
 }
 
-function read(key: string): unknown {
+export function read(key: string): unknown {
   try {
     return JSON.parse(localStorage.getItem(key) ?? 'null');
   } catch {
@@ -327,7 +326,7 @@ function read(key: string): unknown {
 }
 
 /** Anything unrecognised in a saved outfit falls back to the default piece. */
-function mend(saved: unknown): Outfit {
+export function mend(saved: unknown): Outfit {
   if (!saved || typeof saved !== 'object') return DEFAULT_OUTFIT;
   const from = saved as Partial<Outfit>;
   const next: Outfit = { ...DEFAULT_OUTFIT, paints: {}, hairdos: {}, eyeStyles: {} };
@@ -348,9 +347,3 @@ function mend(saved: unknown): Outfit {
 
 export const saveOutfit = (o: Outfit) => write(SAVE_KEY, o);
 export const loadOutfit = (): Outfit => mend(read(SAVE_KEY));
-
-export const saveCloset = (looks: Outfit[]) => write(CLOSET_KEY, looks);
-export function loadCloset(): Outfit[] {
-  const looks = read(CLOSET_KEY);
-  return Array.isArray(looks) ? looks.slice(0, CLOSET_SIZE).map(mend) : [];
-}
