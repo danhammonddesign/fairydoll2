@@ -251,8 +251,8 @@ export const THEME_ICONS: Record<string, string> = {
     p('M 16 66 C 16 46 32 38 50 38 C 68 38 84 46 84 66 C 84 86 68 94 50 94 C 32 94 16 86 16 66 Z', '#FFF6EE') +
     F(circ(36, 64, 4.5, 6) + ' ' + circ(64, 64, 4.5, 6), INK) +
     F('M 45 72 H 55 L 50 78 Z', C.coral),
-  pharaoh: at(50, 56, 3.4, ANKH(C.gold)),
-  astro: tiny(PLANET('#8E86C4'), 1.02),
+  pharaoh: at(50, 55, 1.85, ANKH(C.gold)),
+  astro: tiny(PLANET('#8E86C4'), 0.6),
   skater: tiny(SMILE()),
   snow:
     p(
