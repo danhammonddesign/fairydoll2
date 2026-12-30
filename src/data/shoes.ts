@@ -1,6 +1,8 @@
 import { C, INK, RAINBOW, dk } from '../art/palette';
 import { F, L, P, at, circ } from '../art/ink';
 import {
+  BRAIN,
+  STITCH,
   BAT,
   PLANET,
   SMILE,
@@ -142,6 +144,50 @@ export const SHOES: Item[] = [
     color: C.black,
     draw: ({ color }) =>
       sock('#8E6CB8') + stomper(color, { strap: '#8E6CB8', sole: '#5B4C57', badge: at(-6, -4, 0.85, F(BAT, C.lav)) }),
+  },
+  {
+    id: 'zombie',
+    name: 'Zombie Kicks',
+    theme: 'zombie',
+    color: '#77658C',
+    draw: ({ color }) =>
+      sock(C.cream) +
+      sneaker(color, {
+        toe: '#A8CF98',
+        print: at(162, 576, 1.3, STITCH(), -12),
+        badge: at(0, -2, 0.72, BRAIN(C.pink)),
+      }),
+  },
+  {
+    id: 'skeleton',
+    name: 'Bony Boots',
+    theme: 'skeleton',
+    color: C.black,
+    draw: ({ color }) =>
+      sock(C.cream) +
+      stomper(color, { sole: C.cream }) +
+      L(
+        'M 134 590 L 142 568 M 154 590 L 159 558 M 175 590 L 177 554 M 196 590 L 194 560 M 150 550 Q 176 536 202 552',
+        '#FFF8EE',
+        7.5,
+      ),
+  },
+  {
+    id: 'vampire',
+    name: 'Vampire Shoes',
+    theme: 'vampire',
+    color: '#A82C42',
+    draw: ({ color }) =>
+      sock('#4A3A4C') +
+      platform(color, { sole: '#4A3A4C', strap: '#4A3A4C', badge: at(0, -2, 0.62, P(BAT, '#3B3233', '', 3)) }),
+  },
+  {
+    id: 'dracula',
+    name: 'Fancy Boots',
+    theme: 'dracula',
+    color: C.black,
+    draw: ({ color }) =>
+      sock(C.cream) + stomper(color, { strap: '#C8343F', sole: '#8E3340', badge: F(STAR(11, 0.6, 8), C.gold) }),
   },
   {
     id: 'heels-pinkP',

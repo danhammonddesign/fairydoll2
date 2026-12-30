@@ -112,10 +112,12 @@ export const dollPaintOf = (o: Outfit, part: DollPart): string | undefined => o.
 
 const PLAIN_EYES: EyeStyleId = 'gradient';
 
-/** Give this doll a kind of eyes. The plain ones are simply left out. */
+const ownEyes = (id: string): EyeStyleId => DOLLS.find((d) => d.id === id)?.eyeStyle ?? PLAIN_EYES;
+
+/** Give this doll a kind of eyes. Her own are simply left out. */
 function withEyes(o: Outfit, style: EyeStyleId): Outfit {
   const eyeStyles = { ...o.eyeStyles };
-  if (style === PLAIN_EYES) delete eyeStyles[o.doll];
+  if (style === ownEyes(o.doll)) delete eyeStyles[o.doll];
   else eyeStyles[o.doll] = style;
   return { ...o, eyeStyles };
 }
@@ -139,7 +141,7 @@ export function dollOf(o: Outfit): DollLook {
     naturalHair: doll.hair,
     naturalSkin: doll.skin,
     naturalEye: doll.eye,
-    eyeStyle: o.eyeStyles[doll.id] ?? PLAIN_EYES,
+    eyeStyle: o.eyeStyles[doll.id] ?? ownEyes(doll.id),
     skin: o.paints[paintKey('skin', doll.id)] ?? doll.skin,
     hairStyle: o.hairdos[doll.id] ?? doll.hairStyle,
     hair: o.paints[paintKey('hair', doll.id)] ?? doll.hair,

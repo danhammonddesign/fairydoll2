@@ -67,7 +67,12 @@ function layers(outfit: Outfit, happy = false): string[] {
   const head = [
     HEAD(
       ears(skin) +
-        face(skin, eyes(doll.eye, doll.eyeStyle), !!style.open, { freckles: doll.freckles, ...makeup, happy }),
+        face(skin, eyes(doll.eye, doll.eyeStyle), !!style.open, {
+          freckles: doll.freckles,
+          ...doll.look,
+          ...makeup,
+          happy,
+        }),
     ),
     HEAD(
       tuck(style.front(hair, skin, own), hat?.fit) +

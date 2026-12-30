@@ -1,5 +1,8 @@
 import { F, L, P, at, circ, ellipse } from './ink';
 import {
+  BONE_EDGE,
+  BRAIN,
+  bone,
   ANKH,
   BAT,
   PLANET,
@@ -263,6 +266,15 @@ export const THEME_ICONS: Record<string, string> = {
     p('M 10 62 H 90 V 84 H 10 Z', '#EE7FA4') +
     p(circ(50, 18, 12), C.cream),
   gothgirl: at(50, 46, 1.55, P(BAT, '#6B4B94', '', 3.4) + F(circ(-3, 4, 1.8) + circ(3, 4, 1.8), C.cream)),
+  zombie: at(50, 51, 2.35, BRAIN('#F09BAE')),
+  skeleton: at(50, 50, 1.22, BONE_EDGE + bone(C.cream), 45) + at(50, 50, 1.22, BONE_EDGE + bone(C.cream), -45),
+  vampire:
+    p('M 8 42 C 22 26 38 22 50 32 C 62 22 78 26 92 42 C 82 72 66 82 50 82 C 34 82 18 72 8 42 Z', '#C8343F') +
+    p('M 22 46 Q 50 38 78 46 Q 66 64 50 64 Q 34 64 22 46 Z', '#4A2030') +
+    p('M 31 45 L 45 43 L 39 62 Z M 69 45 L 55 43 L 61 62 Z', '#FFFFFF'),
+  dracula:
+    p('M 24 14 H 76 L 70 72 H 30 Z', C.black, F('M 26 52 H 80 V 66 H 26 Z', '#C8343F')) +
+    p('M 8 72 Q 50 62 92 72 V 84 Q 50 94 8 84 Z', C.black),
   pinkP: tiny(P(HEART, C.coral, '', 2)),
   iceP: tiny(FLAKE(INK, 6) + FLAKE('#A9D3E6', 2.8)),
   fireP: at(50, 57, 3, P(FLAME, '#E9774B', '', 2)),

@@ -1,6 +1,8 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
 import {
+  PATCH,
+  STITCH,
   BAT,
   FLAKE,
   PLANET,
@@ -290,6 +292,75 @@ export const PANTS: Item[] = [
         ),
       ) +
       band(color, at(300, 463, 0.8, P(BAT, C.black, '', 3.2))),
+  },
+  {
+    id: 'zombie',
+    name: 'Ragged Pants',
+    theme: 'zombie',
+    color: '#77658C',
+    draw: ({ color }) =>
+      P(
+        'M 252 450 H 348 C 362 490 398 524 418 552 L 398 548 L 384 570 L 364 550 L 346 574 L 330 552 L 311 564 L 300 506 L 289 564 L 270 552 L 254 574 L 236 550 L 216 570 L 202 548 L 182 552 C 202 524 238 490 252 450 Z',
+        color,
+        at(238, 514, 1, PATCH('#A8CF98'), -14) +
+          F('M 338 500 Q 354 490 374 502 Q 368 516 348 514 Z', C.cream) +
+          L('M 340 503 H 374 M 344 510 H 370', dk(color, 0.2), 2.5) +
+          at(362, 534, 0.9, STITCH(), 20) +
+          F('M 338 440 C 350 480 370 520 378 590 H 430 V 440 Z M 276 502 H 300 V 590 H 266 Z', INK, 0.12),
+      ) +
+      band('#A97B52') +
+      at(300, 461, 0.62, STITCH(C.cream, 4), 8),
+  },
+  {
+    id: 'skeleton',
+    name: 'Leg Bones',
+    theme: 'skeleton',
+    frame: '205 436 190 110',
+    color: C.black,
+    legs: (color) => [color],
+    draw: ({ color }) =>
+      snug(
+        color,
+        both(at(262, 508, 0.62, bone('#FFF8EE'), 94)) +
+          F(
+            'M 268 466 C 280 460 292 468 300 474 C 308 468 320 460 332 466 C 336 480 322 490 312 486 L 300 494 L 288 486 C 278 490 264 480 268 466 Z',
+            '#FFF8EE',
+          ) +
+          F(circ(284, 475, 4) + circ(316, 475, 4), color),
+      ) + band(C.cream),
+  },
+  {
+    id: 'vampire',
+    name: 'Bat Skirt',
+    theme: 'vampire',
+    color: '#4A3A4C',
+    draw: ({ color }) =>
+      skirtOf(
+        'M 254 450 H 346 C 362 474 388 496 400 516 Q 384 540 362 522 Q 344 544 322 524 L 300 546 L 278 524 Q 256 544 238 522 Q 216 540 200 516 C 212 496 238 474 254 450 Z',
+        '#A82C42',
+      ) +
+      skirt(
+        'spike',
+        color,
+        spread(BAT, '#D8596E', [
+          [252, 496, -10, 0.62],
+          [300, 484, 0, 0.7],
+          [348, 496, 10, 0.62],
+        ]),
+      ) +
+      band('#A82C42', at(300, 462, 0.85, P(HEART, '#F0617A', '', 3.2))),
+  },
+  {
+    id: 'dracula',
+    name: 'Suit Pants',
+    theme: 'dracula',
+    color: C.black,
+    draw: ({ color }) =>
+      baggy(
+        color,
+        L('M 240 462 C 218 506 204 536 196 580 M 360 462 C 382 506 396 536 404 580', '#C8343F', 8) +
+          L('M 262 470 C 250 506 240 536 238 580 M 338 470 C 350 506 360 536 362 580', lt(color, 0.25), 3),
+      ) + band('#C8343F', at(300, 462, 1, P('M -9 -8 h 18 v 16 h -18 Z', C.gold, '', 3.5))),
   },
   {
     id: 'starflares',

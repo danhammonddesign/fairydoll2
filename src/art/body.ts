@@ -1,5 +1,6 @@
 import { C, INK, dk, lt } from './palette';
 import { LID } from './eyes';
+import { STITCH } from './motifs';
 import { F, L, P, at, both, ellipse, fit } from './ink';
 import { HEART } from './motifs';
 
@@ -103,13 +104,35 @@ const MOUTH = {
   smile: 'M 288 331 Q 300 342 312 331',
   pout: 'M 291 337 Q 300 327 309 337',
   cat: 'M 286 330 Q 293 339 300 330 Q 307 339 314 330',
+  crooked: 'M 280 337 Q 288 328 296 335 Q 305 342 320 330 M 303 338 V 346 H 311 V 336',
+  stitched:
+    'M 266 328 Q 300 346 334 328 M 276 326 V 341 M 288 330 V 346 M 300 331 V 348 M 312 330 V 346 M 324 326 V 341',
 };
+
+/** Big dark eye sockets and a hole for a nose. */
+export const skullPaint = (c = '#3B3233') =>
+  both(
+    F(
+      'M 182 280 C 180 246 204 232 240 234 C 276 236 292 262 288 292 C 284 324 262 336 236 334 C 204 332 184 312 182 280 Z',
+      c,
+    ),
+  ) + F('M 300 297 C 291 305 288 317 295 318 L 300 313 L 305 318 C 312 317 309 305 300 297 Z', '#3B3233');
+/** Tired eyes, and a cheek that has been sewn back on. */
+export const zombiePaint = (c: string) =>
+  both(ellipse(236, 294, 56, 44, c, 0.45)) + F('M 356 360 C 350 338 372 322 400 318 L 450 300 V 370 Z', c, 0.55);
+export const SCARS = at(374, 338, 1.2, STITCH(INK, 3.4), -30) + at(222, 337, 1, STITCH(INK, 3.2), 22);
 
 /** Everything makeup can change about a face. */
 export interface FaceLook {
   mouth?: keyof typeof MOUTH;
   blush?: string;
   freckles?: boolean;
+  /** Two little pointy teeth. */
+  fangs?: boolean;
+  /** Painted straight onto her skin, under everything else. */
+  paint?: string;
+  /** Stitches, over her blush. */
+  scars?: string;
   lip?: string;
   /** Cheering: eyes squeezed shut and a big grin. */
   happy?: boolean;
@@ -126,13 +149,19 @@ const cheeks = (skin: string, blush = BLUSH) => {
   const cool = Math.max(g, b) > r;
   return `<g opacity="${cool ? 0.8 : 0.55}">${both(ellipse(229, 336, 25, 10, cool && blush === BLUSH ? '#F58BB0' : blush))}</g>`;
 };
-const features = (skin: string, eyes: string, { mouth = 'smile', lip, happy, under = '', over = '' }: FaceLook) =>
+const FANG = 'M 287 334 L 297 337 L 291 347 Z';
+const features = (
+  skin: string,
+  eyes: string,
+  { mouth = 'smile', fangs, lip, happy, under = '', over = '' }: FaceLook,
+) =>
   L('M 295 311 Q 300 306 305 311', crease(skin, 0.42), 3.5) +
   (happy
     ? GRIN
     : lip
       ? F('M 288 332 Q 294 325 300 329 Q 306 325 312 332 Q 300 346 288 332 Z', lip)
       : L(MOUTH[mouth], nearlyBlack(skin) ? '#F2A9A0' : '#7A2F2C', 4)) +
+  (fangs ? at(0, happy ? -5 : 0, 1, both(P(FANG, '#FFFFFF', '', 2.6))) : '') +
   under +
   eyes +
   over;
@@ -143,7 +172,9 @@ export const face = (skin: string, eyes: string, open: boolean, look: FaceLook =
     open ? FOREHEAD : FACE,
     skin,
     (open ? '' : F('M 160 200 H 440 V 254 H 160 Z', dk(skin, 0.16))) +
+      (look.paint ?? '') +
       cheeks(skin, look.blush) +
+      (look.scars ?? '') +
       (look.freckles
         ? both(ellipse(284, 303, 2.2, 2.2, crease(skin, 0.42)) + ellipse(290, 297, 2.2, 2.2, crease(skin, 0.42)))
         : ''),
@@ -151,4 +182,8 @@ export const face = (skin: string, eyes: string, open: boolean, look: FaceLook =
 
 /** Makeup up close, on skin that fills the frame, with her eyes shut to show it off. */
 export const closeUp = (skin: string, look: FaceLook = {}) =>
-  F('M 0 0 H 600 V 600 H 0 Z', skin) + cheeks(skin, look.blush) + features(skin, both(LID), look);
+  F('M 0 0 H 600 V 600 H 0 Z', skin) +
+  (look.paint ?? '') +
+  cheeks(skin, look.blush) +
+  (look.scars ?? '') +
+  features(skin, both(LID), look);

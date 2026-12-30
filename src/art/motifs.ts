@@ -131,6 +131,35 @@ export const checks = (x: number, y: number, cols: number, rows: number, size: n
       .join(' '),
     c,
   );
+/** A cartoon brain. */
+export const BRAIN = (c: string) =>
+  P(
+    'M 0 -11 C 4 -16 12 -14 13 -9 C 19 -7 19 2 15 4 C 15 10 7 13 0 9 C -7 13 -15 10 -15 4 C -19 2 -19 -7 -13 -9 C -12 -14 -4 -16 0 -11 Z',
+    c,
+    F('M -20 5 Q 0 12 20 3 V 16 H -20 Z', dk(c, 0.14)),
+    2.6,
+  ) +
+  L('M 0 -10 V 8 M -12 -3 q 4 -5 8 0 M -10 5 q 3 -4 6 -1 M 12 -3 q -4 -5 -8 0 M 10 5 q -3 -4 -6 -1', dk(c, 0.45), 2);
+/** A seam sewn up in a hurry. */
+export const STITCH = (c = INK, w = 3) => L('M -14 0 H 14 M -9 -5 V 5 M 0 -5 V 5 M 9 -5 V 5', c, w);
+/** A square patch, sewn on crooked. */
+export const PATCH = (c: string) =>
+  P('M -12 -10 L 10 -12 L 12 10 L -10 12 Z', c, '', 2.6) +
+  L('M -7 -15 V -8 M 4 -16 V -9 M -6 8 V 16 M 6 7 V 15 M -16 -3 H -9 M -15 5 H -8 M 8 -5 H 15 M 9 4 H 16', INK, 2);
+/** Ribs, a backbone and a little heart. */
+export const RIBS = (c: string, heart: string = C.coral) =>
+  L('M 0 -26 V 30', c, 7) +
+  L(
+    [-18, -4, 10]
+      .map(
+        (y, i) =>
+          `M 0 ${y} C -12 ${y - 9} ${-32 + i * 3} ${y - 4} ${-29 + i * 3} ${y + 9} M 0 ${y} C 12 ${y - 9} ${32 - i * 3} ${y - 4} ${29 - i * 3} ${y + 9}`,
+      )
+      .join(' '),
+    c,
+    6,
+  ) +
+  at(9, -6, 0.72, P(HEART, heart, '', 3));
 export type MotifKind = 'heart' | 'snow' | 'flame' | 'rainbow' | 'moon' | 'wave';
 /** Each princess's emblem, flat, in any colour. */
 export const emblem = (kind: MotifKind, c: string): string => {

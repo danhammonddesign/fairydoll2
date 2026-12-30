@@ -1,6 +1,10 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
 import {
+  BAT,
+  PATCH,
+  RIBS,
+  STITCH,
   HEART,
   STAR,
   MOON,
@@ -418,6 +422,85 @@ export const DRESSES: Item[] = [
       L('M 286 398 L 314 410 L 286 422 L 314 434 M 314 398 L 286 410 L 314 422 L 286 434', C.cream, 3.5) +
       P('M 252 374 q 12 14 24 12 q 12 12 24 5 q 12 7 24 -5 q 12 2 24 -12 l -6 -8 q -42 26 -84 0 Z', C.cream) +
       at(300, 384, 0.55, bow(color)),
+  },
+  {
+    id: 'zombie',
+    name: 'Tattered Dress',
+    theme: 'zombie',
+    color: '#8797BE',
+    hand: 'overShort',
+    legs: () => [C.cream, '#A8CF98'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'flame',
+        sash: '#77658C',
+        sleeve: lt(color, 0.22),
+        trim: '#A8CF98',
+        inside:
+          at(250, 474, 1.15, PATCH(C.pink), -14) +
+          at(352, 490, 1.05, PATCH('#A8CF98'), 12) +
+          at(302, 468, 1.05, STITCH(), 80) +
+          F('M 288 500 Q 300 492 316 500 Q 306 510 290 508 Z', dk(color, 0.45)),
+      }) + at(300, 393, 0.8, STITCH(), -12),
+  },
+  {
+    id: 'skeleton',
+    name: 'Bones Dress',
+    theme: 'skeleton',
+    color: C.black,
+    hand: 'overLong',
+    legs: () => [C.black, C.cream],
+    draw: ({ color, skin }) =>
+      hoodie(skin, color, C.cream, at(300, 438, 1.05, RIBS('#FFF8EE')) + at(300, 484, 0.6, bone('#FFF8EE'))),
+  },
+  {
+    id: 'vampire',
+    name: 'Vampire Gown',
+    theme: 'vampire',
+    color: '#A82C42',
+    hand: 'overLong',
+    legs: () => ['#4A3A4C'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'witch',
+        long: true,
+        sash: '#3B3233',
+        sleeve: '#4A3A4C',
+        trim: color,
+        inside:
+          F('M 276 410 H 324 L 346 540 H 254 Z', '#4A3A4C') +
+          spread(BAT, '#4A3A4C', [
+            [224, 484, -10, 0.7],
+            [378, 484, 10, 0.7],
+          ]) +
+          spread(HEART, color, [
+            [300, 448, 0, 0.8],
+            [300, 474, 0, 0.95],
+            [300, 502, 0, 1.1],
+          ]),
+      }) +
+      P('M 246 370 L 300 398 L 354 370 L 362 392 L 326 402 L 300 424 L 274 402 L 238 392 Z', '#3B3233') +
+      at(300, 406, 0.9, P(HEART, '#F0617A', '', 3)),
+  },
+  {
+    id: 'dracula',
+    name: 'Dracula Suit',
+    theme: 'dracula',
+    color: C.black,
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      baggy(color, L('M 224 486 C 206 520 200 540 196 580 M 376 486 C 394 520 400 540 404 580', '#C8343F', 6)) +
+      bellL(skin, color, C.cream) +
+      loose(
+        color,
+        F('M 270 370 H 330 L 348 500 H 252 Z', '#C8343F') +
+          F('M 280 370 H 320 L 300 438 Z', C.cream) +
+          L('M 270 377 L 300 438 L 330 377 M 262 418 L 246 500 M 338 418 L 354 500', INK, 3.5),
+      ) +
+      F(circ(300, 452, 3.6) + circ(300, 470, 3.6), C.gold) +
+      at(300, 390, 0.62, bow(C.black)) +
+      both(P('M 256 372 L 270 370 L 292 396 L 268 416 Z', color)) +
+      at(300, 424, 0.62, P(STAR(13, 0.7, 8), C.gold, '', 4) + F(circ(0, 0, 5), '#C8343F')),
   },
   {
     id: 'gown-pinkP',

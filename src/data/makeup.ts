@@ -1,6 +1,7 @@
 import { C, INK, dk } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse } from '../art/ink';
 import { BAT, BOLT, PLANET, HEART, STAR, MOON, SKULL, FLAKE, FLAME, WAVE, FLOWER, rainbowBadge } from '../art/motifs';
+import { SCARS, skullPaint, zombiePaint } from '../art/body';
 import { PRINCESSES } from './themes';
 import type { Item } from '../types';
 
@@ -253,6 +254,51 @@ export const MAKEUP: Item[] = [
       lip: '#4A2A3E',
       blush: '#A77BB5',
       over: at(226, 337, 0.8, P(HEART, '#3B3233', '', 2)) + at(376, 334, 0.62, P(BAT, '#3B3233', '', 2)),
+    }),
+  },
+  {
+    id: 'zombie',
+    name: 'Zombie Face',
+    theme: 'zombie',
+    color: '#7FAE6E',
+    face: (color) => ({
+      paint: zombiePaint(color),
+      scars: SCARS,
+      under: shade(color, '#77658C', 0.6),
+      mouth: 'crooked',
+      blush: color,
+    }),
+  },
+  {
+    id: 'skeleton',
+    name: 'Skull Face',
+    theme: 'skeleton',
+    color: C.black,
+    face: (color) => ({ paint: F('M 0 0 H 600 V 600 H 0 Z', '#FFF8EE', 0.92) + skullPaint(color), mouth: 'stitched' }),
+  },
+  {
+    id: 'vampire',
+    name: 'Vampire Kiss',
+    theme: 'vampire',
+    color: '#C8343F',
+    face: (color) => ({
+      under: shade(color, '#3B3233', 0.7),
+      lip: '#B3202F',
+      fangs: true,
+      over: at(372, 337, 0.6, P(BAT, '#3B3233', '', 2), 8) + at(226, 337, 0.75, P(HEART, color, '', 2.4)),
+    }),
+  },
+  {
+    id: 'dracula',
+    name: 'Dracula Face',
+    theme: 'dracula',
+    color: '#8E7AA8',
+    face: (color) => ({
+      paint: F('M 0 0 H 600 V 600 H 0 Z', '#EDE8F2', 0.55),
+      under: shade(color, dk(color, 0.5), 0.6),
+      fangs: true,
+      blush: '#B79AC4',
+      over: both(P('M 178 248 C 200 236 240 240 268 262 C 238 254 206 252 184 262 Z', '#3B3233', '', 3)),
     }),
   },
   ...PRINCESSES.map((p): Item => {

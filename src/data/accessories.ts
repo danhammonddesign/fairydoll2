@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  BRAIN,
   BAT,
   HEART,
   STAR,
@@ -264,6 +265,55 @@ const bigPlanet = (c: string) =>
   ) +
   L(ringLine, INK, 15) +
   L(ringLine, C.gold, 7);
+/** A wing with nothing on it but the bones. */
+const bonyWing = (c: string) => {
+  const bones =
+    'M 290 426 C 240 400 200 360 166 336 M 166 336 C 130 312 92 300 58 300 M 166 336 C 120 346 74 376 50 416 M 166 336 C 140 372 112 424 104 480 M 166 336 C 172 390 176 440 176 498';
+  const knobs =
+    circ(290, 426, 15) +
+    circ(166, 336, 17) +
+    [
+      [58, 300],
+      [50, 416],
+      [104, 480],
+      [176, 498],
+    ]
+      .map(([x, y]) => circ(x, y, 11))
+      .join('');
+  return L(bones, INK, 23) + P(knobs, c, '', 9) + L(bones, c, 14) + F(knobs, c);
+};
+/** Dracula's cape: scalloped like a bat's wing, with a collar that stands up. */
+const countCape = (c: string) =>
+  P(
+    'M 254 374 C 170 404 96 470 48 546 Q 92 530 118 570 Q 152 540 190 576 Q 228 548 262 578 Q 300 554 338 578 Q 372 548 410 576 Q 448 540 482 570 Q 508 530 552 546 C 504 470 430 404 346 374 Z',
+    c,
+    F('M 172 600 C 214 510 246 440 258 372 H 342 C 354 440 386 510 428 600 Z', '#C8343F') +
+      both(L('M 232 412 C 180 450 142 508 122 566', lt(c, 0.25), 3.5)),
+  ) +
+  both(
+    P(
+      'M 286 420 C 200 416 116 372 92 262 C 128 300 200 336 286 352 Z',
+      c,
+      F('M 286 410 C 212 402 138 364 110 292 C 146 320 210 346 286 362 Z', '#C8343F'),
+    ),
+  );
+const coffin = (c: string) =>
+  L('M -11 12 C -11 -9 11 -9 11 12', INK, 11) +
+  L('M -11 12 C -11 -9 11 -9 11 12', '#A82C42', 4) +
+  P('M -13 8 H 13 L 25 28 L 15 80 H -15 L -25 28 Z', c, F('M 9 0 H 30 V 90 H 5 Z', INK, 0.16), 4) +
+  L('M -9 15 H 9 L 17 29 L 10 73 H -10 L -17 29 Z', lt(c, 0.3), 2.4) +
+  at(0, 40, 0.95, P(HEART, '#F0617A', '', 3));
+const goblet = (c: string) =>
+  L('M 8 -66 L 22 -92 L 36 -96', INK, 9) +
+  L('M 8 -66 L 22 -92 L 36 -96', C.cream, 4) +
+  P('M -4 -30 H 4 V 14 H 18 Q 20 22 18 24 H -18 Q -20 22 -18 14 H -4 Z', c, '', 4) +
+  P(
+    'M -23 -72 H 23 C 26 -40 12 -24 0 -24 C -12 -24 -26 -40 -23 -72 Z',
+    c,
+    F('M -30 -60 H 30 V -78 H -30 Z', '#C8343F') + F('M 12 -60 H 30 V -20 H 4 C 12 -34 14 -46 12 -60 Z', INK, 0.14),
+    4,
+  ) +
+  at(0, -46, 0.62, F(HEART, '#C8343F'));
 const crookStick = 'M 0 60 V -70 C 0 -108 44 -108 44 -78 C 44 -62 28 -58 24 -68';
 const parasol = (c: string) =>
   L('M 0 40 V -120 M 0 40 C 0 56 -18 56 -18 42', INK, 13) +
@@ -684,6 +734,47 @@ export const ACCESSORIES: Item[] = [
     frame: '308 412 178 150',
     color: C.black,
     front: (ctx) => held(ctx, parasol(ctx.color), 48),
+  },
+  {
+    id: 'zombie',
+    name: 'Brain Pop',
+    theme: 'zombie',
+    frame: '322 424 132 134',
+    color: C.pink,
+    front: (ctx) => held(ctx, stick(C.cream) + at(0, -86, 2.05, BRAIN(ctx.color)), 28),
+  },
+  {
+    id: 'skeleton',
+    name: 'Bone Wings',
+    theme: 'skeleton',
+    frame: '46 330 508 240',
+    color: '#FFF8EE',
+    back: ({ color }) => both(bonyWing(color)),
+  },
+  {
+    id: 'vampire',
+    name: 'Coffin Bag',
+    theme: 'vampire',
+    frame: '312 496 110 108',
+    color: '#77658C',
+    front: (ctx) => held(ctx, coffin(ctx.color), -6),
+  },
+  {
+    id: 'goblet',
+    name: 'Berry Juice',
+    theme: 'vampire',
+    frame: '318 430 116 124',
+    color: C.gold,
+    front: (ctx) => held(ctx, goblet(ctx.color), 12),
+  },
+  {
+    id: 'dracula',
+    name: 'Dracula Cape',
+    theme: 'dracula',
+    frame: '66 346 468 300',
+    color: C.black,
+    back: ({ color }) => countCape(color),
+    draw: () => ribbon('#C8343F') + at(300, 402, 1, P(circ(0, 0, 11), C.gold, F(circ(0, 0, 4.5), '#C8343F'), 3.5)),
   },
   ...PRINCESSES.map((p): Item => {
     const { own, head } = WANDS[p.id];

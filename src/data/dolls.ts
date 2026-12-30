@@ -1,3 +1,4 @@
+import { SCARS, skullPaint, zombiePaint } from '../art/body';
 import type { Doll } from '../types';
 
 export const DOLLS: Doll[] = [
@@ -25,4 +26,44 @@ export const DOLLS: Doll[] = [
     freckles: true,
   },
   { id: 'iris', name: 'Iris', skin: '#F9C6A6', hair: '#CDB1DF', hairStyle: 'rainbow', eye: '#4FA9A0' },
+  {
+    id: 'zombie',
+    name: 'Zombie',
+    skin: '#A8CF98',
+    hair: '#77658C',
+    hairStyle: 'messy',
+    eye: '#E8B93F',
+    eyeStyle: 'dizzy',
+    look: { paint: zombiePaint('#6F9468'), scars: SCARS, mouth: 'crooked' },
+  },
+  {
+    id: 'skeleton',
+    name: 'Skeleton',
+    skin: '#FDF6EA',
+    hair: '#4A4042',
+    hairStyle: 'twinTails',
+    eye: '#8FD3E8',
+    eyeStyle: 'galaxy',
+    look: { paint: skullPaint(), mouth: 'stitched' },
+  },
+  {
+    id: 'vampire',
+    name: 'Vampire',
+    skin: '#F3E2EA',
+    hair: '#8A2F4A',
+    hairStyle: 'vampy',
+    eye: '#D3403A',
+    eyeStyle: 'goth',
+    look: { fangs: true },
+  },
+  {
+    id: 'dracula',
+    name: 'Dracula',
+    skin: '#D8D3E6',
+    hair: '#3B3340',
+    hairStyle: 'slick',
+    eye: '#E8962E',
+    eyeStyle: 'cat',
+    look: { fangs: true },
+  },
 ];

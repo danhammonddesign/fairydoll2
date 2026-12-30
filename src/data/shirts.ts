@@ -1,6 +1,12 @@
 import { C, INK, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  BRAIN,
+  HEART,
+  PATCH,
+  RIBS,
+  STITCH,
+  bow,
   ANKH,
   BAT,
   FLAKE,
@@ -271,6 +277,68 @@ export const SHIRTS: Item[] = [
       ) +
       P('M 256 374 q 11 14 22 12 q 11 12 22 5 q 11 7 22 -5 q 11 2 22 -12 l -6 -7 q -38 24 -76 0 Z', C.cream) +
       at(300, 398, 0.75, P(BAT, color, '', 3)),
+  },
+  {
+    id: 'zombie',
+    name: 'Torn Tee',
+    theme: 'zombie',
+    color: '#A8CF98',
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, lt(color, 0.35), '#77658C') +
+      P(
+        'M 268 377 H 332 C 341 410 366 446 384 476 L 364 472 L 350 494 L 330 476 L 312 500 L 294 478 L 274 496 L 258 474 L 240 492 L 234 472 L 216 476 C 234 446 259 410 268 377 Z',
+        color,
+        side + at(252, 464, 0.72, PATCH(C.pink), -12) + at(346, 456, 0.8, STITCH(), 62),
+      ) +
+      collar('#77658C') +
+      at(300, 434, 1.5, BRAIN(C.pink)),
+  },
+  {
+    id: 'skeleton',
+    name: 'Ribs Tee',
+    theme: 'skeleton',
+    color: C.black,
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, C.cream) + loose(color) + collar(C.cream) + at(300, 440, 1.02, RIBS('#FFF8EE')),
+  },
+  {
+    id: 'vampire',
+    name: 'Vampire Top',
+    theme: 'vampire',
+    color: '#A82C42',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, '#4A3A4C', color) +
+      loose(color, '', { band: '#4A3A4C' }) +
+      P(
+        'M 282 386 H 318 L 326 404 Q 332 414 322 416 L 330 434 Q 334 444 322 444 Q 312 456 300 448 Q 288 456 278 444 Q 266 444 270 434 L 278 416 Q 268 414 274 404 Z',
+        C.cream,
+        L('M 274 416 Q 300 428 326 416 M 270 436 Q 300 446 330 436', dk(C.cream, 0.3), 3),
+      ) +
+      P('M 252 372 L 300 392 L 348 372 L 352 392 L 300 410 L 248 392 Z', '#4A3A4C') +
+      at(300, 396, 0.9, P(HEART, '#F0617A', '', 3)),
+  },
+  {
+    id: 'dracula',
+    name: 'Fancy Vest',
+    theme: 'dracula',
+    color: '#C8343F',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, C.cream, C.black) +
+      loose(
+        color,
+        F('M 278 370 H 322 L 300 432 Z', C.cream) +
+          L('M 270 377 L 300 432 L 330 377', INK, 4) +
+          L('M 300 432 V 500', INK, 4),
+      ) +
+      F(circ(310, 446, 3.6) + circ(310, 464, 3.6), C.gold) +
+      L('M 310 456 Q 332 474 352 456', INK, 6) +
+      L('M 310 456 Q 332 474 352 456', C.gold, 2.6) +
+      collar(C.cream) +
+      at(300, 394, 0.62, bow(C.black)),
   },
   {
     id: 'dogbone',

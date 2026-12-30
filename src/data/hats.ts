@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse } from '../art/ink';
 import {
+  STITCH,
   HEART,
   STAR,
   MOON,
@@ -470,6 +471,101 @@ export const HATS: Item[] = [
         9,
       ),
     pins: earrings('#8E8590'),
+  },
+  {
+    id: 'zombie',
+    name: 'Brain Hat',
+    theme: 'zombie',
+    frame: '112 66 376 186',
+    color: '#F09BAE',
+    fit: 'hood',
+    draw: ({ color }) =>
+      P(
+        'M 146 224 C 124 208 128 176 144 168 C 136 142 158 120 180 122 C 188 96 218 86 238 98 C 256 76 286 78 300 92 C 314 78 344 76 362 98 C 382 86 412 96 420 122 C 442 120 464 142 456 168 C 472 176 476 208 454 224 Q 300 180 146 224 Z',
+        color,
+        F('M 384 80 C 440 116 450 170 440 240 H 490 V 70 Z', dk(color, 0.16)),
+      ) +
+      L(
+        'M 300 94 C 292 124 308 146 300 182 M 238 100 C 252 112 250 128 236 134 C 218 142 220 160 238 164 C 254 168 262 156 276 162 M 182 124 C 196 128 200 142 190 152 C 178 162 188 180 204 180 M 266 104 C 280 116 276 134 262 140 M 362 100 C 348 112 350 128 364 134 C 382 142 380 160 362 164 C 346 168 338 156 324 162 M 418 124 C 404 128 400 142 410 152 C 422 162 412 180 396 180 M 334 104 C 320 116 324 134 338 140',
+        dk(color, 0.42),
+        4.5,
+      ) +
+      P(SNUG_BRIM, C.cream, L('M 126 214 Q 300 172 474 214', dk(C.cream, 0.16), 4)) +
+      [
+        [186, 210, -10],
+        [262, 198, -4],
+        [414, 210, 10],
+      ]
+        .map(([x, y, a]) => at(x, y, 1.15, STITCH(), a))
+        .join(''),
+  },
+  {
+    id: 'skeleton',
+    name: 'Skull Hood',
+    theme: 'skeleton',
+    frame: '82 70 436 292',
+    color: '#FFF8EE',
+    fit: 'hood',
+    draw: ({ color }) =>
+      hood(
+        color,
+        both(
+          P(
+            'M 224 138 C 222 116 236 106 254 108 C 272 110 280 124 276 142 C 272 158 256 162 242 158 C 230 156 226 150 224 138 Z',
+            INK,
+          ),
+        ) +
+          at(250, 134, 0.95, F(HEART, C.pink)) +
+          at(350, 134, 0.95, F(HEART, C.pink)) +
+          F('M 300 146 L 292 160 H 308 Z', INK) +
+          [236, 262, 288, 314, 340]
+            .map((x, i) => P(`M ${x} ${[181, 175, 173, 175, 181][i]} h 24 v 15 q -12 8 -24 0 Z`, '#FFFFFF', '', 3.5))
+            .join('') +
+          at(410, 112, 0.95, bow(C.pink), 28),
+      ),
+  },
+  {
+    id: 'vampire',
+    name: 'Bat Bow',
+    theme: 'vampire',
+    frame: '180 64 240 122',
+    color: '#4A3A4C',
+    fit: 'crown',
+    draw: ({ color }) =>
+      at(
+        300,
+        118,
+        3.5,
+        P(
+          BAT,
+          color,
+          F('M -32 6 Q 0 -4 32 6 V 20 H -32 Z', INK, 0.2) + L('M -7 1 L -21 8 M 7 1 L 21 8', lt(color, 0.3), 1.1),
+          1.35,
+        ),
+      ) + at(300, 132, 1.5, P(HEART, '#C8343F', F(circ(-4, -5, 2.4), '#FFFFFF', 0.8), 3)),
+    pins: earrings('#C8343F'),
+  },
+  {
+    id: 'dracula',
+    name: 'Top Hat',
+    theme: 'dracula',
+    frame: '86 46 428 172',
+    color: C.black,
+    fit: 'brim',
+    draw: ({ color }) =>
+      P(
+        'M 96 178 C 92 146 508 146 504 178 C 490 214 110 214 96 178 Z',
+        color,
+        F('M 80 186 Q 300 222 520 186 V 220 H 80 Z', INK, 0.35),
+      ) +
+      P(
+        'M 190 168 C 188 136 182 102 174 74 Q 300 52 426 74 C 418 102 412 136 410 168 Q 300 188 190 168 Z',
+        color,
+        F('M 180 130 Q 300 152 420 130 V 190 H 180 Z', '#C8343F') +
+          F('M 370 20 H 440 V 200 H 376 C 390 140 388 80 370 20 Z', INK, 0.28) +
+          L('M 210 88 C 214 100 216 110 218 122', lt(color, 0.3), 7),
+      ) +
+      at(300, 158, 1.35, P(BAT, '#F2B53F', '', 2.8)),
   },
   {
     id: 'crown-pinkP',
