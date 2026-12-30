@@ -56,12 +56,16 @@ function mix(color: string, amount: number): string {
 export const dk = (color: string, amount = 0.2) => mix(color, -amount);
 export const lt = (color: string, amount = 0.3) => mix(color, amount);
 
-/** Lines drawn on something: darker than it, or lighter if it is already dark. */
-export function lineOn(color: string, amount = 0.45): string {
+export function isDark(color: string): boolean {
   const n = parseInt(color.slice(1), 16);
-  const dark = (n >> 16) + ((n >> 8) & 255) + (n & 255) < 270;
-  return dark ? lt(color, 0.28) : dk(color, amount);
+  return (n >> 16) + ((n >> 8) & 255) + (n & 255) < 270;
 }
+
+/** Lines drawn on something: darker than it, or lighter if it is already dark. */
+export const lineOn = (color: string, amount = 0.45) => (isDark(color) ? lt(color, 0.28) : dk(color, amount));
+
+/** The other colour of a two-tone thing: black, or pink if it is dark already. */
+export const against = (color: string) => (isDark(color) ? '#F27FB2' : C.black);
 
 /** Rainbow stripes, until the player picks a colour: then shades of that one. */
 export const bandsFor = (color: string, own: string) =>

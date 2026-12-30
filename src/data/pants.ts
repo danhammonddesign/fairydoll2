@@ -1,6 +1,8 @@
-import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
+import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
 import {
+  POMPOM,
+  diamonds,
   CALAVERA,
   TEMPLE_CAT,
   FULL_MOON,
@@ -431,6 +433,16 @@ export const PANTS: Item[] = [
     color: C.black,
     legs: (color) => [C.cream, color],
     draw: ({ color }) => snug(C.cream, '', color) + band('#E8487F', at(300, 463, 0.8, CALAVERA())),
+  },
+  {
+    id: 'clown',
+    name: 'Clown Pants',
+    theme: 'clown',
+    color: '#F27FB2',
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
+      baggy(color, diamonds(against(color), 30, 42, 160, 452), { shoes, cuff: against(color) }) +
+      band(C.black, at(300, 462, 0.8, POMPOM(C.cream))),
   },
   {
     id: 'starflares',

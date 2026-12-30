@@ -1,4 +1,4 @@
-import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
+import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
   CALAVERA,
@@ -391,6 +391,15 @@ const held = (ctx: DrawCtx, art: string, turn: number) => {
 };
 const bat = (c: string, x: number, y: number, s: number, r = 0) =>
   at(x, y, s, P(BAT, c, '', 2) + F(circ(-2.5, 4, 1.4) + circ(2.5, 4, 1.4), C.cream), r);
+/** A balloon with a jester's diamond on it. */
+const balloon = (c: string, mark: string) =>
+  P('M -5 36 L 5 36 L 0 27 Z', c, '', 3.4) +
+  P(
+    'M 0 30 C -18 24 -29 6 -28 -9 C -27 -26 -14 -34 0 -34 C 14 -34 27 -26 28 -9 C 29 6 18 24 0 30 Z',
+    c,
+    F('M 0 -20 L 11 -3 L 0 14 L -11 -3 Z', mark) + L('M -18 -10 C -18 -18 -14 -23 -9 -25', lt(c, 0.6), 4.5),
+    3.6,
+  );
 const stick = (c: string) => L('M 0 26 V -66', INK, 14) + L('M 0 26 V -66', c, 5.5);
 /** What is on top of each princess's wand. */
 const WANDS: Record<string, { own: string; stick?: string; head: (c: string) => string }> = {
@@ -836,6 +845,21 @@ export const ACCESSORIES: Item[] = [
           at(7, -40, 1, P(bowFlat, '#3FB5AC', '', 3), 30) +
           at(0, -72, 2.1, CALAVERA(ctx.color)),
         46,
+      ),
+  },
+  {
+    id: 'clown',
+    name: 'Clown Balloons',
+    theme: 'clown',
+    frame: '330 330 190 230',
+    color: '#F27FB2',
+    front: (ctx) =>
+      held(
+        ctx,
+        L('M 0 12 C -10 -30 -16 -50 -14 -74 M 0 12 C 8 -30 24 -60 30 -96', INK, 3.5) +
+          at(32, -124, 1, balloon(against(ctx.color), ctx.color), 10) +
+          at(-14, -102, 1, balloon(ctx.color, against(ctx.color)), -8),
+        50,
       ),
   },
   ...PRINCESSES.map((p): Item => {

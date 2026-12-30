@@ -199,6 +199,28 @@ export const RIBS = (c: string, heart: string = C.coral) =>
     6,
   ) +
   at(9, -6, 0.72, P(HEART, heart, '', 3));
+/** A jester's diamonds, tip to tip, filling a box. The gaps between them are diamonds too. */
+export const diamonds = (c: string, w = 28, h = 40, x0 = 160, y0 = 360, x1 = 440, y1 = 620) => {
+  let d = '';
+  for (let y = y0; y <= y1; y += h)
+    for (let x = 300 - Math.ceil((300 - x0) / w) * w; x <= x1; x += w)
+      d += `M ${x} ${y - h / 2} L ${x + w / 2} ${y} L ${x} ${y + h / 2} L ${x - w / 2} ${y} Z `;
+  return F(d.trim(), c);
+};
+/** A fluffy ball. */
+export const POMPOM = (c: string) =>
+  P(
+    [...Array(9)]
+      .map((_, i) => {
+        const p = (k: number, r: number) =>
+          `${+(r * Math.sin((k / 9) * 2 * Math.PI)).toFixed(1)} ${+(-r * Math.cos((k / 9) * 2 * Math.PI)).toFixed(1)}`;
+        return `${i ? '' : `M ${p(0, 10)} `}Q ${p(i + 0.5, 15)} ${p(i + 1, 10)}`;
+      })
+      .join(' ') + ' Z',
+    c,
+    F('M -14 4 Q 0 14 14 0 V 16 H -14 Z', dk(c, 0.16)),
+    2.8,
+  );
 /** Checked cloth, over all of a dress or shirt. */
 export const plaid = (c: string) =>
   [0, 1, 2, 3, 4, 5, 6, 7].map((i) => F(`M ${176 + i * 34} 360 h 13 V 620 h -13 Z`, c, 0.55)).join('') +

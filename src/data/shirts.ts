@@ -1,6 +1,8 @@
-import { C, INK, bandsFor, dk, lt } from '../art/palette';
+import { C, INK, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  POMPOM,
+  diamonds,
   CALAVERA,
   plaid,
   FULL_MOON,
@@ -29,6 +31,7 @@ import {
   emblem,
 } from '../art/motifs';
 import {
+  ruff,
   bellL,
   bellS,
   stripesS,
@@ -408,6 +411,19 @@ export const SHIRTS: Item[] = [
         'M 252 373 Q 300 398 348 373 L 366 398 Q 356 412 342 405 Q 332 419 317 411 Q 300 424 283 411 Q 268 419 258 405 Q 244 412 234 398 Z',
       ) +
       at(300, 438, 1.5, CALAVERA()),
+  },
+  {
+    id: 'clown',
+    name: 'Jester Top',
+    theme: 'clown',
+    color: '#F27FB2',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, against(color), color) +
+      loose(color, diamonds(against(color), 26, 36)) +
+      ruff(C.cream, color) +
+      at(300, 444, 0.9, POMPOM(C.cream)) +
+      at(300, 472, 0.9, POMPOM(C.cream)),
   },
   {
     id: 'dogbone',

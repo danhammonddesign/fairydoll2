@@ -36,7 +36,7 @@ import {
   type DollLook,
   type DollPart,
 } from './data';
-import { PALETTE, RAINBOW } from './art/palette';
+import { PALETTE, RAINBOW, against } from './art/palette';
 import { GRAIN } from './art/grain';
 import { BUTTON_ICONS, TAB_ICONS } from './art/icons';
 import { play, setSound, soundOn } from './sounds';
@@ -69,6 +69,8 @@ const DOLL_COLORS = {
 function ownColor(part: DollPart, doll: DollLook): string {
   if (part === 'skin') return doll.naturalSkin;
   if (part === 'eyes') return doll.naturalEye;
+  if (doll.hairStyle === 'splitBraids')
+    return `linear-gradient(90deg, ${doll.naturalHair} 50%, ${against(doll.naturalHair)} 50%)`;
   return doll.hairStyle === 'rainbow' ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : doll.naturalHair;
 }
 

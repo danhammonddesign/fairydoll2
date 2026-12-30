@@ -1,6 +1,8 @@
-import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
+import { C, INK, RAINBOW, against, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
 import {
+  POMPOM,
+  diamonds,
   CALAVERA,
   TEMPLE_CAT,
   FULL_MOON,
@@ -28,6 +30,8 @@ import {
   checks,
 } from '../art/motifs';
 import {
+  ruff,
+  folds,
   bellL,
   overL,
   overS,
@@ -608,6 +612,23 @@ export const DRESSES: Item[] = [
       ) +
       at(300, 440, 1.5, CALAVERA()) +
       '</g>',
+  },
+  {
+    id: 'clown',
+    name: 'Jester Dress',
+    theme: 'clown',
+    color: '#F27FB2',
+    hand: 'overShort',
+    legs: () => [C.cream, C.black],
+    draw: ({ color, skin }) =>
+      drape(
+        P(flare(HEMS.scallop, 372, 512, 0.26), against(color), folds(against(color))) +
+          P(flare(HEMS.scallop, 372, 494, 0.2), color, diamonds(against(color)) + sheen),
+      ) +
+      overS(skin, against(color), color) +
+      ruff(C.cream, color) +
+      at(300, 446, 0.95, POMPOM(color)) +
+      at(300, 478, 0.95, POMPOM(C.cream)),
   },
   {
     id: 'gown-pinkP',

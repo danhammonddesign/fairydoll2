@@ -1,6 +1,8 @@
-import { C, INK, RAINBOW, dk, lt } from '../art/palette';
+import { C, INK, RAINBOW, dk, lt, against } from '../art/palette';
 import { F, L, P, at, circ } from '../art/ink';
 import {
+  POMPOM,
+  diamonds,
   ROSE,
   BRAIN,
   STITCH,
@@ -209,6 +211,19 @@ export const SHOES: Item[] = [
     theme: 'sugar',
     color: C.black,
     draw: ({ color }) => platform(color, { sole: '#E8487F', strap: '#3FB5AC', badge: at(0, 0, 0.62, ROSE('#E8487F')) }),
+  },
+  {
+    id: 'clown',
+    name: 'Clown Kicks',
+    theme: 'clown',
+    color: '#F27FB2',
+    draw: ({ color }) =>
+      sneaker(against(color), {
+        toe: color,
+        print: diamonds(against(color), 44, 52, 168, 578, 168, 578),
+        sole: C.cream,
+        stripe: color,
+      }) + at(150, 552, 1.35, POMPOM(C.cream)),
   },
   {
     id: 'heels-pinkP',

@@ -1,6 +1,20 @@
 import { C, INK, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse } from '../art/ink';
-import { BAT, BOLT, PLANET, HEART, STAR, MOON, SKULL, FLAKE, FLAME, WAVE, FLOWER, rainbowBadge } from '../art/motifs';
+import {
+  BAT,
+  BOLT,
+  PLANET,
+  diamonds,
+  HEART,
+  STAR,
+  MOON,
+  SKULL,
+  FLAKE,
+  FLAME,
+  WAVE,
+  FLOWER,
+  rainbowBadge,
+} from '../art/motifs';
 import { NILE } from '../art/garments';
 import { SCARS, skullPaint, zombiePaint } from '../art/body';
 import { PRINCESSES } from './themes';
@@ -375,6 +389,27 @@ export const MAKEUP: Item[] = [
         ) +
         at(300, 246, 0.7, F(HEART, '#E8487F')),
       over: at(300, 309, 0.85, `<g transform="rotate(180)">${F(HEART, INK)}</g>`),
+    }),
+  },
+  {
+    id: 'clown',
+    name: 'Clown Face',
+    theme: 'clown',
+    frame: '172 212 256 196',
+    color: '#F27FB2',
+    face: (color) => ({
+      lip: '#2E2624',
+      blush: color,
+      paint: F('M 0 0 H 600 V 600 H 0 Z', '#FFF8EE', 0.92),
+      // A big diamond around one eye, and a jester's checks all over the other side.
+      scars:
+        F('M 242 200 L 293 288 L 247 356 L 184 288 Z', '#3B3233') +
+        diamonds('#3B3233', 28, 40, 357, 210, 470, 400) +
+        at(-14, 20, 1, diamonds(color, 28, 40, 357, 170, 470, 400)),
+      over:
+        P(circ(300, 308, 10), color, F('M 292 312 Q 302 318 310 304 V 322 H 290 Z', dk(color, 0.2)), 3.5) +
+        ellipse(297, 304, 2.6, 2.6, '#FFFFFF') +
+        both(L('M 290 332 Q 278 334 269 322 M 264 327 L 274 319', INK, 4)),
     }),
   },
   ...PRINCESSES.map((p): Item => {

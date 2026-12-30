@@ -193,6 +193,20 @@ export const panel = (c: string, edge: string, x = 300) =>
     L(`M ${x - 17} 412 L ${x - 27} 524 M ${x + 17} 412 L ${x + 27} 524`, edge, 11) +
       F(`M ${x - 40} 511 Q ${x} 522 ${x + 40} 511 V 540 H ${x - 40} Z`, edge),
   );
+/** A clown's big frilly collar. */
+export const ruff = (c: string, edge: string) =>
+  P(
+    RUFF,
+    c,
+    L(RUFF, edge, 15) +
+      L(
+        'M 262 388 L 248 404 M 282 394 L 274 414 M 300 396 V 418 M 318 394 L 326 414 M 338 388 L 352 404',
+        dk(c, 0.35),
+        3,
+      ),
+  );
+const RUFF =
+  'M 250 374 Q 300 396 350 374 q 18 2 20 16 q 2 16 -16 18 q -4 14 -20 12 q -8 12 -22 6 q -12 10 -24 0 q -14 6 -22 -6 q -16 2 -20 -12 q -18 -2 -16 -18 q 2 -14 20 -16 Z';
 /** A thick furry collar. */
 export const fur = (c: string) =>
   P(
@@ -220,7 +234,7 @@ export const sheen = F(flare('M 336 372 C 350 430 372 470 372 540 H 430 V 372 Z'
 /** Hems with gaps in them, that need the inside of the cloth showing behind. */
 const JAGGED = ['spike', 'flame', 'witch'];
 /** Soft folds running up from the hem. */
-const folds = (c: string) =>
+export const folds = (c: string) =>
   both(L('M 222 520 C 226 500 234 486 244 474 M 268 530 C 268 512 272 500 276 492', dk(c, 0.24), 3));
 interface GownOptions {
   hem?: keyof typeof HEMS;

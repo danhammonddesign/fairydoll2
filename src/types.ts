@@ -53,6 +53,8 @@ export interface Item {
   fit?: HatFit;
   /** Makeup: the eyes that go with it, unless the player picks others. */
   eyes?: { style: EyeStyleId; color: string };
+  /** Hats: the hair that goes with it, in the same way. */
+  hair?: { style: HairStyleId; color: string };
   /** Makeup: what it does to her face. */
   face?: (color: string) => FaceLook;
 }

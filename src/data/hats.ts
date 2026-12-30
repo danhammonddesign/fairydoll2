@@ -1,7 +1,9 @@
-import { C, INK, RAINBOW, dk, lt } from '../art/palette';
+import { C, INK, RAINBOW, against, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse, spread } from '../art/ink';
 import { NILE } from '../art/garments';
 import {
+  POMPOM,
+  diamonds,
   ANKH,
   COBRA,
   STITCH,
@@ -30,6 +32,8 @@ import type { Item } from '../types';
 const SNUG = 'M 144 222 C 130 124 204 74 300 74 C 396 74 470 124 456 222 Q 300 180 144 222 Z';
 const SNUG_BRIM = 'M 144 198 Q 300 156 456 198 C 468 202 472 232 460 239 Q 300 196 140 239 C 128 232 132 202 144 198 Z';
 
+/** Diamonds small enough for a little hat. */
+const diamondsAt = (c: string) => at(-300, 0, 1, diamonds(c, 24, 32, 230, -100, 370, 30));
 const wolfEar = (c: string) =>
   P(
     'M 122 216 C 102 150 104 84 128 34 C 148 48 164 58 176 74 L 178 62 C 202 78 222 96 236 116 C 180 130 142 168 122 216 Z',
@@ -720,6 +724,36 @@ export const HATS: Item[] = [
       both(at(254, 134, 1.45, FLOWER('#3FB5AC', C.gold), -8)) +
       at(300, 120, 2.3, ROSE(color)) +
       both(F(circ(196, 176, 3.5) + circ(234, 142, 3.5) + circ(275, 122, 3.5), C.cream)),
+  },
+  {
+    id: 'clown',
+    name: 'Jester Cone',
+    theme: 'clown',
+    frame: '168 26 206 162',
+    color: '#F27FB2',
+    fit: 'crown',
+    hair: { style: 'splitBraids', color: '#F27FB2' },
+    draw: ({ color }) =>
+      at(
+        304,
+        132,
+        0.92,
+        P(
+          'M -50 2 C -34 -30 -14 -66 2 -94 C 18 -66 36 -30 50 2 Q 0 20 -50 2 Z',
+          color,
+          diamondsAt(against(color)) + F('M 14 -100 H 60 V 30 H 24 C 28 -20 24 -60 14 -100 Z', INK, 0.13),
+        ) +
+          P(
+            'M -62 0 q 2 -14 16 -12 q 8 -10 20 -2 q 12 -9 26 0 q 14 -9 26 0 q 12 -8 20 2 q 14 -2 16 12 q 2 14 -12 15 q -6 11 -20 5 q -13 10 -30 2 q -17 8 -30 -2 q -14 6 -20 -5 q -14 -1 -12 -15 Z',
+            C.cream,
+            L('M -40 -6 L -44 12 M -18 -6 L -20 16 M 4 -6 V 18 M 26 -6 L 28 16 M 46 -6 L 50 10', dk(C.cream, 0.3), 3),
+          ) +
+          at(2, -92, 1.3, POMPOM(against(color))),
+        4,
+      ) +
+      // Pompoms down one side of her fringe.
+      at(222, 146, 1, POMPOM(against(color))) +
+      at(196, 170, 0.85, POMPOM(C.cream)),
   },
   {
     id: 'crown-pinkP',

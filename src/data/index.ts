@@ -89,14 +89,20 @@ export type DollPart = 'skin' | 'hair' | 'eyes';
 /** Where a chosen colour is kept: per item, or per doll for skin, hair and eyes. */
 export const paintKey = (cat: WearableId | DollPart, id: string) => `${cat}:${id}`;
 
-/** The eyes that come with the makeup she has on, if any. */
+/** The eyes that come with the makeup she has on, and the hair that comes with her hat, if any. */
 const madeUpEyes = (o: Outfit) => findItem('makeup', o.makeup)?.eyes;
+const wigOf = (o: Outfit) => findItem('hat', o.hat)?.hair;
 
 /**
  * Who a chosen look belongs to. Eyes picked over makeup that brings its own are
- * kept apart, so that her usual ones are still there when it comes off.
+ * kept apart, so that her usual ones are still there when it comes off. The same
+ * goes for hair that comes with a hat.
  */
-const owner = (o: Outfit, part: DollPart) => (part === 'eyes' && madeUpEyes(o) ? `${o.doll}+${o.makeup}` : o.doll);
+function owner(o: Outfit, part: DollPart): string {
+  if (part === 'eyes' && madeUpEyes(o)) return `${o.doll}+${o.makeup}`;
+  if (part === 'hair' && wigOf(o)) return `${o.doll}+${o.hat}`;
+  return o.doll;
+}
 
 /** The colour the player painted this item, if any. */
 export const paintOf = (o: Outfit, cat: WearableId): string | undefined => o.paints[paintKey(cat, o[cat])];
@@ -135,8 +141,9 @@ function withEyes(o: Outfit, style: EyeStyleId): Outfit {
 /** Give this doll a hairstyle. Her own is simply left out. */
 function withHairdo(o: Outfit, style: HairStyleId): Outfit {
   const hairdos = { ...o.hairdos };
-  if (DOLLS.find((d) => d.id === o.doll)?.hairStyle === style) delete hairdos[o.doll];
-  else hairdos[o.doll] = style;
+  const key = owner(o, 'hair');
+  if (style === (wigOf(o)?.style ?? DOLLS.find((d) => d.id === o.doll)?.hairStyle)) delete hairdos[key];
+  else hairdos[key] = style;
   return { ...o, hairdos };
 }
 
@@ -147,16 +154,18 @@ export type DollLook = Doll & { naturalSkin: string; naturalHair: string; natura
 export function dollOf(o: Outfit): DollLook {
   const doll = DOLLS.find((d) => d.id === o.doll) ?? DOLLS[0];
   const madeUp = madeUpEyes(o);
+  const wig = wigOf(o);
+  const naturalHair = wig?.color ?? doll.hair;
   const naturalEye = madeUp?.color ?? doll.eye;
   return {
     ...doll,
-    naturalHair: doll.hair,
+    naturalHair,
     naturalSkin: doll.skin,
     naturalEye,
     eyeStyle: o.eyeStyles[owner(o, 'eyes')] ?? madeUp?.style ?? ownEyes(doll.id),
     skin: o.paints[paintKey('skin', doll.id)] ?? doll.skin,
-    hairStyle: o.hairdos[doll.id] ?? doll.hairStyle,
-    hair: o.paints[paintKey('hair', doll.id)] ?? doll.hair,
+    hairStyle: o.hairdos[owner(o, 'hair')] ?? wig?.style ?? doll.hairStyle,
+    hair: o.paints[paintKey('hair', owner(o, 'hair'))] ?? naturalHair,
     eye: o.paints[paintKey('eyes', owner(o, 'eyes'))] ?? naturalEye,
   };
 }
@@ -263,13 +272,14 @@ export function lookFrom(o: Outfit): Outfit {
   const paints: Outfit['paints'] = {};
   const keys = [
     paintKey('skin', o.doll),
-    paintKey('hair', o.doll),
+    paintKey('hair', owner(o, 'hair')),
     paintKey('eyes', owner(o, 'eyes')),
     ...WEARABLES.filter((cat) => o[cat] !== 'none').map((cat) => paintKey(cat, o[cat])),
   ];
   for (const key of keys) if (o.paints[key]) paints[key] = o.paints[key];
   const look: Outfit = { ...DEFAULT_OUTFIT, doll: o.doll, scene: o.scene, paints, hairdos: {}, eyeStyles: {} };
-  if (o.hairdos[o.doll]) look.hairdos[o.doll] = o.hairdos[o.doll];
+  const hair = owner(o, 'hair');
+  if (o.hairdos[hair]) look.hairdos[hair] = o.hairdos[hair];
   const eyes = owner(o, 'eyes');
   if (o.eyeStyles[eyes]) look.eyeStyles[eyes] = o.eyeStyles[eyes];
   for (const cat of WEARABLES) look[cat] = o[cat];
@@ -284,7 +294,7 @@ export function wearLook(current: Outfit, look: Outfit): Outfit {
   for (const part of ['skin', 'hair', 'eyes'] as const) delete paints[paintKey(part, owner(look, part))];
   for (const cat of WEARABLES) delete paints[paintKey(cat, look[cat])];
   const hairdos = { ...current.hairdos };
-  delete hairdos[look.doll];
+  delete hairdos[owner(look, 'hair')];
   const eyeStyles = { ...current.eyeStyles };
   delete eyeStyles[owner(look, 'eyes')];
   return {

@@ -5,6 +5,7 @@ import {
   bone,
   COBRA,
   CALAVERA,
+  POMPOM,
   BAT,
   PLANET,
   SMILE,
@@ -289,6 +290,14 @@ export const THEME_ICONS: Record<string, string> = {
     F('M 50 50 C 34 56 28 72 50 88 C 72 72 66 56 50 50 Z', C.cream) +
     F('M 26 42 L 44 50 L 40 58 L 28 54 Z M 74 42 L 56 50 L 60 58 L 72 54 Z', '#F6C945') +
     F('M 41 64 H 59 L 50 74 Z', INK),
+  clown:
+    at(20, 40, 1.35, POMPOM(C.black)) +
+    at(80, 40, 1.35, POMPOM('#F27FB2')) +
+    p(circ(50, 54, 31, 34), '#FFF8EE') +
+    F('M 35 28 L 44 46 L 35 66 L 26 46 Z', INK) +
+    F('M 65 28 L 74 46 L 65 66 L 56 46 Z', '#F27FB2') +
+    P(circ(50, 58, 7), '#F27FB2', '', 4) +
+    L('M 33 70 Q 50 86 67 70', INK, 5.5),
   sugar: at(50, 53, 3.1, CALAVERA()),
   pinkP: tiny(P(HEART, C.coral, '', 2)),
   iceP: tiny(FLAKE(INK, 6) + FLAKE('#A9D3E6', 2.8)),

@@ -1,4 +1,4 @@
-import { C, INK, bandsFor, dk, lineOn } from './palette';
+import { C, INK, against, bandsFor, dk, lineOn } from './palette';
 import { F, L, P, at, both, circ, flip } from './ink';
 import { bow } from './motifs';
 
@@ -36,16 +36,18 @@ const covers = (hat?: HatFit) => hat === 'brim' || hat === 'hood';
 // ------------------------------------------------------------------- fringes
 
 const CAP = 'M 156 243 C 142 150 212 112 300 112 C 388 112 458 150 444 243 Z';
-/** Straight across, with two little gaps. */
-const fringe = (h: string, skin: string, inside = '', lines = [196, 268, 300, 332, 404]) => {
+/** Straight across, with two little gaps. The right half can be another colour. */
+const fringe = (h: string, skin: string, inside = '', lines = [196, 268, 300, 332, 404], right = h) => {
   const slits = [236, 364];
+  const shade = (d: string) => (right === h ? F(d, dk(h, 0.15)) : F(d, INK, 0.16));
   return (
     P(
       CAP,
       h,
       inside +
-        F('M 150 246 C 170 236 200 230 300 230 C 400 230 430 236 450 246 Z', dk(h, 0.15)) +
-        F('M 366 116 C 440 134 462 190 446 250 L 424 250 C 436 190 416 146 366 116 Z', dk(h, 0.15)) +
+        (right === h ? '' : F('M 300 100 H 460 V 260 H 300 Z', right)) +
+        shade('M 150 246 C 170 236 200 230 300 230 C 400 230 430 236 450 246 Z') +
+        shade('M 366 116 C 440 134 462 190 446 250 L 424 250 C 436 190 416 146 366 116 Z') +
         slits
           .map((x) => F(`M ${x - 7} 250 L ${x + (x < 300 ? 4 : -4)} 184 L ${x + 7} 250 Z`, skin || dk(h, 0.32)))
           .join(''),
@@ -55,7 +57,7 @@ const fringe = (h: string, skin: string, inside = '', lines = [196, 268, 300, 33
       .map((x) =>
         L(
           `M ${x} 241 C ${x} 220 ${x + (300 - x) * 0.05} 206 ${x + (300 - x) * 0.1} ${192 + Math.abs(x - 300) * 0.12}`,
-          lineOn(h, 0.5),
+          lineOn(x < 300 ? h : right, 0.5),
           3.5,
         ),
       )
@@ -387,6 +389,16 @@ export const HAIR_STYLES = {
           .join(''),
         [196, 268, 332, 404],
       ),
+  },
+  splitBraids: {
+    name: 'Split Braids',
+    frame: '87 101 426 396',
+    // One side is her colour and the other is black, and they swap down each braid.
+    back: (h) => {
+      const o = against(h);
+      return braid([o, h, o, h], h) + flip(braid([h, o, h, o], o)) + underHair(C.black);
+    },
+    front: (h, skin) => fringe(h, skin, '', [196, 268, 332, 404], against(h)) + L('M 300 112 V 240', INK, 3.5),
   },
   messy: {
     name: 'Messy',

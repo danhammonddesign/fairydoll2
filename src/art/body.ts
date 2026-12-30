@@ -144,7 +144,7 @@ export interface FaceLook {
   fangs?: boolean;
   /** Painted straight onto her skin, under everything else. */
   paint?: string;
-  /** Stitches, over her blush. */
+  /** Stitches or face paint, over her blush. */
   scars?: string;
   lip?: string;
   /** Cheering: eyes squeezed shut and a big grin. */
