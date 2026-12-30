@@ -30,8 +30,8 @@ import {
   checks,
 } from '../art/motifs';
 import {
+  jesterSkirt,
   ruff,
-  folds,
   bellL,
   overL,
   overS,
@@ -619,16 +619,20 @@ export const DRESSES: Item[] = [
     theme: 'clown',
     color: '#F27FB2',
     hand: 'overShort',
+    hem: 'leggings',
     legs: () => [C.cream, C.black],
     draw: ({ color, skin }) =>
-      drape(
-        P(flare(HEMS.scallop, 372, 512, 0.26), against(color), folds(against(color))) +
-          P(flare(HEMS.scallop, 372, 494, 0.2), color, diamonds(against(color)) + sheen),
-      ) +
+      // A short skirt, to show off her stripy leggings.
+      snug(C.cream, '', C.black) +
+      at(0, -2, 1, jesterSkirt(color)) +
       overS(skin, against(color), color) +
-      ruff(C.cream, color) +
-      at(300, 446, 0.95, POMPOM(color)) +
-      at(300, 478, 0.95, POMPOM(C.cream)),
+      P(
+        'M 268 374 H 332 C 338 396 344 416 348 436 Q 300 448 252 436 C 256 416 262 396 268 374 Z',
+        color,
+        diamonds(against(color), 24, 32, 160, 366),
+      ) +
+      at(0, -16, 1, band(against(color), at(300, 460, 0.8, POMPOM(C.cream)))) +
+      ruff(C.cream, color),
   },
   {
     id: 'gown-pinkP',

@@ -24,7 +24,7 @@ import {
   checks,
   emblem,
 } from '../art/motifs';
-import { scallops, band, skirtOf, skirt, tier, baggy, baggyShorts, snug, NILE } from '../art/garments';
+import { jesterSkirt, scallops, band, skirtOf, skirt, tier, baggy, baggyShorts, snug, NILE } from '../art/garments';
 import { PRINCESSES } from './themes';
 import type { Item } from '../types';
 
@@ -443,6 +443,17 @@ export const PANTS: Item[] = [
     draw: ({ color, shoes }) =>
       baggy(color, diamonds(against(color), 30, 42, 160, 452), { shoes, cuff: against(color) }) +
       band(C.black, at(300, 462, 0.8, POMPOM(C.cream))),
+  },
+  {
+    id: 'jesterskirt',
+    name: 'Jester Skirt',
+    theme: 'clown',
+    color: '#F27FB2',
+    legs: () => [C.cream, C.black],
+    draw: ({ color }) =>
+      snug(C.cream, '', C.black) +
+      at(0, 10, 1, jesterSkirt(color)) +
+      band(against(color), at(300, 462, 0.8, POMPOM(C.cream))),
   },
   {
     id: 'starflares',

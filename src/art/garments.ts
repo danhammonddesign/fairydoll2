@@ -1,5 +1,6 @@
-import { C, INK, dk, lineOn, lt } from './palette';
+import { C, INK, against, dk, lineOn, lt } from './palette';
 import { F, L, P, at, both, circ, drape, ellipse, flare, idFor, settled, limb } from './ink';
+import { diamonds } from './motifs';
 
 // The baggy shapes that every costume is cut from: bell sleeves, loose bodies
 // that flare at the hem, skirts and pants that drape over the shoes, snug
@@ -192,6 +193,22 @@ export const panel = (c: string, edge: string, x = 300) =>
     c,
     L(`M ${x - 17} 412 L ${x - 27} 524 M ${x + 17} 412 L ${x + 27} 524`, edge, 11) +
       F(`M ${x - 40} 511 Q ${x} 522 ${x + 40} 511 V 540 H ${x - 40} Z`, edge),
+  );
+/** A short, wide skirt of diamonds with a frill peeping out underneath. */
+export const jesterSkirt = (c: string) =>
+  P(
+    'M 250 440 H 350 C 372 456 406 474 420 490 Q 401 508 382 495 Q 362 512 341 498 Q 320 514 300 499 Q 280 514 259 498 Q 238 512 218 495 Q 199 508 180 490 C 194 474 228 456 250 440 Z',
+    '#FFF8EE',
+    L(
+      'M 206 484 L 200 500 M 240 486 L 237 504 M 279 488 L 278 506 M 321 488 L 322 506 M 360 486 L 363 504 M 394 484 L 400 500',
+      '#C9B8A8',
+      3,
+    ),
+  ) +
+  P(
+    'M 250 440 H 350 C 370 454 400 466 414 480 Q 300 504 186 480 C 200 466 230 454 250 440 Z',
+    c,
+    diamonds(against(c), 28, 38, 160, 446) + F('M 344 436 C 366 456 382 474 384 500 H 430 V 436 Z', INK, 0.12),
   );
 /** A clown's big frilly collar. */
 export const ruff = (c: string, edge: string) =>

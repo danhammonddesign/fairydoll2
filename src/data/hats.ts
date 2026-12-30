@@ -1,5 +1,5 @@
 import { C, INK, RAINBOW, against, dk, lt } from '../art/palette';
-import { F, L, P, at, both, circ, ellipse, spread } from '../art/ink';
+import { F, L, P, at, both, circ, dots, ellipse, flip, spread } from '../art/ink';
 import { NILE } from '../art/garments';
 import {
   POMPOM,
@@ -32,8 +32,28 @@ import type { Item } from '../types';
 const SNUG = 'M 144 222 C 130 124 204 74 300 74 C 396 74 470 124 456 222 Q 300 180 144 222 Z';
 const SNUG_BRIM = 'M 144 198 Q 300 156 456 198 C 468 202 472 232 460 239 Q 300 196 140 239 C 128 232 132 202 144 198 Z';
 
-/** Diamonds small enough for a little hat. */
-const diamondsAt = (c: string) => at(-300, 0, 1, diamonds(c, 24, 32, 230, -100, 370, 30));
+/** One of the two floppy side horns of a jester hat, on her left. */
+const jesterHorn = (c: string, print: string, tip: string) =>
+  P(
+    'M 268 184 C 266 122 214 76 162 86 C 114 96 94 134 88 176 L 104 180 C 114 152 140 142 162 150 C 182 158 190 172 192 188 Z',
+    c,
+    print +
+      F(
+        'M 104 180 C 114 152 140 142 162 150 C 182 158 190 172 192 188 L 206 188 C 196 146 150 118 92 158 Z',
+        INK,
+        0.14,
+      ),
+  ) + at(95, 186, 1.35, tip);
+const sides = (art: string) => art + `<g transform="scale(-1 1)">${art}</g>`;
+/** A tiny clown to pin on. */
+const CLOWN_PIN = (c: string) =>
+  at(0, 20, 0.5, bow(C.black)) +
+  sides(P('M -14 -10 C -20 -24 -32 -24 -34 -10 C -28 -14 -22 -8 -18 0 Z', c, '', 3)) +
+  P(circ(0, 0, 21, 19), C.cream, '', 3.6) +
+  L('M 4 -8 L 13 3 M 13 -8 L 4 3', INK, 3.2) +
+  F(circ(-8, -3, 3.4), INK) +
+  F(circ(0, 4, 4), c) +
+  L('M -8 9 Q 0 15 8 9', INK, 2.6);
 const wolfEar = (c: string) =>
   P(
     'M 122 216 C 102 150 104 84 128 34 C 148 48 164 58 176 74 L 178 62 C 202 78 222 96 236 116 C 180 130 142 168 122 216 Z',
@@ -727,33 +747,52 @@ export const HATS: Item[] = [
   },
   {
     id: 'clown',
-    name: 'Jester Cone',
+    name: 'Jester Hat',
     theme: 'clown',
-    frame: '168 26 206 162',
+    frame: '70 14 460 212',
     color: '#F27FB2',
-    fit: 'crown',
+    fit: 'brim',
     hair: { style: 'splitBraids', color: '#F27FB2' },
-    draw: ({ color }) =>
-      at(
-        304,
-        132,
-        0.92,
+    draw: ({ color }) => {
+      const dark = against(color);
+      const spots = [
+        [122, 128, 9],
+        [152, 104, 9],
+        [166, 134, 9],
+        [194, 106, 9],
+        [212, 140, 9],
+        [236, 116, 9],
+        [232, 168, 9],
+        [104, 162, 8],
+      ];
+      const stars = [
+        [126, 128],
+        [154, 108],
+        [170, 136],
+        [196, 106],
+        [212, 142],
+        [238, 124],
+        [108, 158],
+      ];
+      return (
+        jesterHorn(color, dots(spots, dark), POMPOM(C.cream)) +
+        flip(jesterHorn(dark, spread(STAR(9), color, stars), POMPOM(color))) +
         P(
-          'M -50 2 C -34 -30 -14 -66 2 -94 C 18 -66 36 -30 50 2 Q 0 20 -50 2 Z',
-          color,
-          diamondsAt(against(color)) + F('M 14 -100 H 60 V 30 H 24 C 28 -20 24 -60 14 -100 Z', INK, 0.13),
+          'M 212 186 C 220 142 250 112 256 78 C 248 72 238 74 228 82 C 238 50 274 32 304 42 C 350 58 384 124 388 186 Z',
+          C.cream,
+          at(300, 110, 1, at(-300, -110, 1, diamonds(C.black, 30, 40, 180, 0, 420, 220)), 10) +
+            F('M 322 30 H 400 V 190 H 350 C 356 130 348 70 322 30 Z', INK, 0.14),
         ) +
-          P(
-            'M -62 0 q 2 -14 16 -12 q 8 -10 20 -2 q 12 -9 26 0 q 14 -9 26 0 q 12 -8 20 2 q 14 -2 16 12 q 2 14 -12 15 q -6 11 -20 5 q -13 10 -30 2 q -17 8 -30 -2 q -14 6 -20 -5 q -14 -1 -12 -15 Z',
-            C.cream,
-            L('M -40 -6 L -44 12 M -18 -6 L -20 16 M 4 -6 V 18 M 26 -6 L 28 16 M 46 -6 L 50 10', dk(C.cream, 0.3), 3),
-          ) +
-          at(2, -92, 1.3, POMPOM(against(color))),
-        4,
-      ) +
-      // Pompoms down one side of her fringe.
-      at(222, 146, 1, POMPOM(against(color))) +
-      at(196, 170, 0.85, POMPOM(C.cream)),
+        at(224, 84, 1.05, FLOWER(color, C.cream)) +
+        at(170, 146, 0.66, bow(dark), -12) +
+        P(
+          'M 122 168 Q 300 136 478 168 Q 486 188 482 208 Q 300 176 118 208 Q 114 188 122 168 Z',
+          dark,
+          F('M 110 198 Q 300 164 490 198 V 220 H 110 Z', INK, 0.3) + L('M 138 178 Q 220 162 296 161', lt(dark, 0.3), 5),
+        ) +
+        at(420, 184, 1.1, CLOWN_PIN(color), 8)
+      );
+    },
   },
   {
     id: 'crown-pinkP',

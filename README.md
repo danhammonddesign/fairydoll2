@@ -32,7 +32,7 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | 👑 Hats | 29 + "no hat" — one per costume |
 | 👗 Dresses | 29 + "no dress" |
 | 👚 Shirts | 31 + "no shirt" |
-| 👖 Pants | 33 + "no pants" — skirts, tutus, leggings, shorts, flares and baggies |
+| 👖 Pants | 34 + "no pants" — skirts, tutus, leggings, shorts, flares and baggies |
 | 👟 Shoes | 29 + bare feet |
 | 🧚 Extras | 43 + "nothing" — a dozen pairs of wings, tails, capes, wands, bags |
 | 💄 Makeup | 30 + natural — whiskers, masks, gems, themed lids and lips |

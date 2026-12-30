@@ -211,6 +211,20 @@ const braid = (h: string[], tie: string) =>
       P('M 116 458 C 90 476 100 512 126 514 C 156 512 158 476 140 458 Z', h[3] || h[0]) +
       P('M 112 436 H 144 V 458 H 112 Z', tie),
   );
+/** A plait from high up on her head, that swings out and hangs clear of her ears. */
+const highBraid = (h: string[], tie: string, hat?: HatFit) =>
+  at(
+    hat === 'brim' ? 0 : 10,
+    // Under a brim it comes out just below it.
+    hat === 'brim' ? 22 : -34,
+    1,
+    seg(h[0], 140, 180, 33, 31) +
+      seg(h[1], 106, 214, 32, 30) +
+      seg(h[2], 90, 262, 30, 29) +
+      seg(h[3], 90, 308, 28, 26) +
+      P('M 78 354 C 54 372 62 406 90 408 C 118 406 126 372 102 354 Z', h[2]) +
+      P('M 74 332 H 106 V 354 H 74 Z', tie),
+  );
 /** One long bunch, on her left. */
 const tail = (h: string) =>
   P(
@@ -392,11 +406,12 @@ export const HAIR_STYLES = {
   },
   splitBraids: {
     name: 'Split Braids',
-    frame: '87 101 426 396',
+    frame: '58 88 484 296',
     // One side is her colour and the other is black, and they swap down each braid.
-    back: (h) => {
+    back: (h, hat) => {
       const o = against(h);
-      return braid([o, h, o, h], h) + flip(braid([h, o, h, o], o)) + underHair(C.black);
+      const plait = (c: string[], tie: string) => (hat === 'hood' ? braid(c, tie) : highBraid(c, tie, hat));
+      return plait([h, o, h, o], o) + flip(plait([o, h, o, h], h)) + underHair(C.black);
     },
     front: (h, skin) => fringe(h, skin, '', [196, 268, 332, 404], against(h)) + L('M 300 112 V 240', INK, 3.5),
   },
