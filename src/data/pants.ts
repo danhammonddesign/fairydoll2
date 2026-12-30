@@ -117,7 +117,7 @@ export const PANTS: Item[] = [
     name: 'Puppy Shorts',
     theme: 'dog',
     color: '#A9714B',
-    short: true,
+    hem: 'short',
     draw: ({ color }) =>
       baggyShorts(
         color,
@@ -197,7 +197,7 @@ export const PANTS: Item[] = [
     name: 'Fluffy Shorts',
     theme: 'bunny',
     color: '#FFF6EE',
-    short: true,
+    hem: 'short',
     draw: ({ color }) =>
       P(
         'M 252 450 H 348 C 364 474 392 498 402 518 q 4 16 -12 18 q -12 10 -24 3 q -14 10 -28 1 q -16 6 -28 -6 L 300 502 L 290 534 q -12 12 -28 6 q -14 9 -28 -1 q -12 7 -24 -3 q -16 -2 -12 -18 C 208 498 236 474 252 450 Z',
@@ -268,20 +268,20 @@ export const PANTS: Item[] = [
     name: 'Space Pants',
     theme: 'astro',
     color: '#EE8A4A',
-    draw: ({ color }) =>
-      baggy(
-        color,
-        F('M 160 508 Q 230 538 300 512 Q 370 538 440 508 V 526 Q 370 556 300 530 Q 230 556 160 526 Z', C.cream) +
-          at(238, 498, 1, F(STAR(10), '#F7CE62')) +
-          L('M 362 484 L 380 512', dk(color, 0.35), 4),
-      ) + band('#9DB0CC', at(300, 462, 0.9, PLANET(C.lav))),
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
+      baggy(color, at(244, 512, 1, F(STAR(10), '#F7CE62')) + L('M 352 474 L 366 492', dk(color, 0.35), 4), {
+        shoes,
+        cuff: C.cream,
+      }) + band('#9DB0CC', at(300, 462, 0.9, PLANET(C.lav))),
   },
   {
     id: 'skater',
     name: 'Ripped Jeans',
     theme: 'skater',
     color: '#6E9CC4',
-    draw: ({ color }) =>
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
       baggy(
         color,
         F(
@@ -290,6 +290,7 @@ export const PANTS: Item[] = [
         ) +
           L('M 222 517 H 272 M 226 525 H 268 M 332 500 H 370', lt(color, 0.35), 3) +
           L('M 252 462 Q 262 482 240 486 M 348 462 Q 338 480 360 486', dk(color, 0.35), 3),
+        { shoes },
       ) +
       L('M 262 466 C 254 500 222 500 226 472', INK, 8) +
       L('M 262 466 C 254 500 222 500 226 472', '#D9DDE6', 3.5) +
@@ -301,14 +302,10 @@ export const PANTS: Item[] = [
     name: 'Snow Pants',
     theme: 'snow',
     color: '#58ABA2',
-    draw: ({ color }) =>
-      baggy(
-        color,
-        F('M 160 530 Q 300 560 440 530 V 600 H 160 Z', '#8E6CB8') +
-          L('M 160 528 Q 300 558 440 528', C.cream, 6) +
-          at(236, 508, 1.05, FLAKE(C.cream)) +
-          L('M 356 478 L 372 506', INK, 4),
-      ) + band('#EE7FA4', at(300, 462, 1, P('M -9 -9 h 18 v 18 h -18 Z', C.cream, '', 3.5))),
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
+      baggy(color, at(240, 511, 1, FLAKE(C.cream)) + L('M 350 472 L 364 492', INK, 4), { shoes, cuff: '#8E6CB8' }) +
+      band('#EE7FA4', at(300, 462, 1, P('M -9 -9 h 18 v 18 h -18 Z', C.cream, '', 3.5))),
   },
   {
     id: 'gothgirl',
@@ -336,14 +333,15 @@ export const PANTS: Item[] = [
     name: 'Ragged Pants',
     theme: 'zombie',
     color: '#77658C',
-    draw: ({ color }) =>
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
       baggy(
         color,
-        at(238, 514, 1, PATCH('#A8CF98'), -14) +
+        at(228, 508, 0.9, PATCH('#A8CF98'), -14) +
           F('M 338 500 Q 354 490 374 502 Q 368 516 348 514 Z', C.cream) +
           L('M 340 503 H 374 M 344 510 H 370', dk(color, 0.2), 2.5) +
-          at(362, 534, 0.9, STITCH(), 20),
-        'M 252 450 H 348 C 362 490 398 524 418 552 L 398 548 L 384 570 L 364 550 L 346 574 L 330 552 L 311 564 L 300 506 L 289 564 L 270 552 L 254 574 L 236 550 L 216 570 L 202 548 L 182 552 C 202 524 238 490 252 450 Z',
+          at(372, 522, 0.8, STITCH(), 20),
+        { shoes, ragged: true },
       ) +
       band('#A97B52') +
       at(300, 461, 0.62, STITCH(C.cream, 4), 8),
@@ -392,11 +390,13 @@ export const PANTS: Item[] = [
     name: 'Suit Pants',
     theme: 'dracula',
     color: C.black,
-    draw: ({ color }) =>
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
       baggy(
         color,
         L('M 240 462 C 218 506 204 536 196 580 M 360 462 C 382 506 396 536 404 580', '#C8343F', 8) +
           L('M 262 470 C 250 506 240 536 238 580 M 338 470 C 350 506 360 536 362 580', lt(color, 0.25), 3),
+        { shoes },
       ) + band('#C8343F', at(300, 462, 1, P('M -9 -8 h 18 v 16 h -18 Z', C.gold, '', 3.5))),
   },
   {
@@ -404,8 +404,9 @@ export const PANTS: Item[] = [
     name: 'Shredded Jeans',
     theme: 'werewolf',
     color: '#56719A',
-    draw: ({ color }) =>
-      baggy('#A79CA4') +
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
+      baggy('#A79CA4', '', { shoes }) +
       baggy(
         color,
         // Fur showing through the knees.
@@ -417,7 +418,7 @@ export const PANTS: Item[] = [
             3,
           ),
         ),
-        'M 252 450 H 348 C 360 484 390 514 408 538 L 390 536 L 380 554 L 362 538 L 346 558 L 330 540 L 310 552 L 300 504 L 290 552 L 270 540 L 254 558 L 238 538 L 220 554 L 210 536 L 192 538 C 210 514 240 484 252 450 Z',
+        { shoes, ragged: true },
       ) +
       band('#5B4C57', at(300, 462, 0.85, FULL_MOON())),
   },
@@ -426,19 +427,19 @@ export const PANTS: Item[] = [
     name: 'Star Flares',
     theme: 'unicorn',
     color: '#6E9CC4',
-    draw: ({ color }) =>
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
       baggy(
         color,
-        F('M 170 546 Q 240 572 300 552 Q 360 572 430 546 V 600 H 170 Z', C.cream) +
-          spread(STAR(12, 0.52), C.gold, [
-            [240, 520, -10],
-            [362, 508, 12],
-          ]) +
+        spread(STAR(12, 0.52), C.gold, [
+          [240, 508, -10],
+          [352, 520, 12],
+        ]) +
           spread(STAR(12, 0.52), C.pink, [
-            [262, 484, 8, 0.7],
-            [336, 538, -8, 0.8],
-            [212, 546, 0, 0.7],
+            [276, 546, 8, 0.7],
+            [324, 552, -8, 0.7],
           ]),
+        { shoes, cuff: C.cream },
       ) + band(dk(color, 0.25), at(300, 462, 1, P(HEART, C.coral, '', 3))),
   },
   {
@@ -446,16 +447,17 @@ export const PANTS: Item[] = [
     name: 'Skull Baggies',
     theme: 'gothic',
     color: '#8A9A68',
-    draw: ({ color }) =>
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
       baggy(
         color,
         [
           [236, 500, 1],
-          [270, 540, 0.8],
-          [356, 520, 1],
+          [272, 534, 0.8],
+          [330, 528, 0.9],
           [322, 484, 0.7],
-          [386, 548, 0.8],
-          [210, 544, 0.7],
+          [384, 526, 0.8],
+          [214, 526, 0.7],
         ]
           .map(([x, y, k]) =>
             at(
@@ -469,8 +471,9 @@ export const PANTS: Item[] = [
             ),
           )
           .join(''),
+        { shoes },
       ) +
-      at(346, 506, 1.15, SKULL()) +
+      at(352, 516, 1.1, SKULL()) +
       band('#463A44', at(300, 462, 1, P('M -9 -9 h 18 v 18 h -18 Z', C.gold, '', 3.5))),
   },
   {

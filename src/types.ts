@@ -15,6 +15,8 @@ export interface DrawCtx {
   color: string;
   /** Empty when nobody is wearing it, as on the menu buttons. */
   skin: string;
+  /** Whether she has shoes on, for pants to bunch up on. */
+  shoes?: boolean;
   /** Where her sleeve leaves her hand. */
   hand?: HandSpot;
 }
@@ -39,8 +41,8 @@ export interface Item {
   back?: Draw;
   /** Drawn in front of everything (wands, bags). */
   front?: Draw;
-  /** Clothes: too short to reach her shoes. */
-  short?: boolean;
+  /** Clothes: whether they stop above her shoes, or bunch up on them. Otherwise they hang over them. */
+  hem?: 'short' | 'slouch';
   /** Clothes: what is on her legs under them. */
   legs?: (color: string) => Legwear;
   /** Clothes with sleeves: where her hands end up. */

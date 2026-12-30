@@ -31,10 +31,13 @@ export const SHADOW = ellipse(300, 642, 154, 11, INK, 0.17);
  * The shadow her hem casts on the tops of her shoes, or her bare feet. It is
  * kept inside whatever outlines the left foot is drawn with.
  */
-export function hemShade(foot: string): string {
+export function hemShade(foot: string, slouch: boolean): string {
+  const shade = slouch
+    ? 'M 162 536 C 204 554 230 556 244 577 C 256 595 276 607 300 606 V 480 H 162 Z'
+    : 'M 104 500 Q 202 596 300 596 V 480 H 104 Z';
   const outline = [...foot.matchAll(/<clipPath id="\w+"><path d="([^"]*)"/g)].map((m) => m[1]).join(' ');
   const id = 's' + idFor(outline);
-  return `<clipPath id="${id}"><path d="${outline}"/></clipPath><g clip-path="url(#${id})">${F('M 104 500 Q 202 608 300 608 V 480 H 104 Z', INK, 0.26)}</g>`;
+  return `<clipPath id="${id}"><path d="${outline}"/></clipPath><g clip-path="url(#${id})">${F(shade, INK, 0.26)}</g>`;
 }
 
 // --------------------------------------------------------------------- body

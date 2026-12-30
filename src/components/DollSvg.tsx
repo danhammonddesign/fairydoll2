@@ -50,10 +50,10 @@ function layers(outfit: Outfit, happy = false): string[] {
   const stockings = wearingDress && !barefoot && dress?.legs?.(colorOf('dress'));
   const hand = happy ? 'up' : ((wearingDress ? dress : shirt)?.hand ?? 'bare');
 
-  const hem = wearingDress ? dress : outfit.pants !== 'none' && !leggings ? pants : undefined;
+  const bottom = wearingDress ? dress : outfit.pants !== 'none' && !leggings ? pants : undefined;
 
   const art = (cat: WearableId, part: 'draw' | 'back' | 'front' = 'draw') =>
-    worn(cat)?.[part]?.({ color: colorOf(cat), skin, hand }) ?? '';
+    worn(cat)?.[part]?.({ color: colorOf(cat), skin, hand, shoes: !barefoot }) ?? '';
 
   const foot = barefoot ? bareleg(skin, leggings || undefined) : art('shoes');
   const hat = worn('hat');
@@ -94,7 +94,8 @@ function layers(outfit: Outfit, happy = false): string[] {
     BACK(art('accessory', 'back')),
     // Shoes go on before the clothes, so that hems drape over them.
     FEET(
-      (barefoot ? '' : legs(leggings || stockings || [skin])) + both(foot + (hem && !hem.short ? hemShade(foot) : '')),
+      (barefoot ? '' : legs(leggings || stockings || [skin])) +
+        both(foot + (bottom && bottom.hem !== 'short' ? hemShade(foot, bottom.hem === 'slouch') : '')),
     ),
     // Her big head hides her shoulders, but not hands thrown in the air.
     ...(happy

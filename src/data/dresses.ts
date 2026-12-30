@@ -255,7 +255,7 @@ export const DRESSES: Item[] = [
     name: 'Hero Outfit',
     theme: 'hero',
     color: C.red,
-    short: true,
+    hem: 'short',
     hand: 'short',
     draw: ({ color, skin }) =>
       baggyShorts(C.blue) +
@@ -373,13 +373,10 @@ export const DRESSES: Item[] = [
     name: 'Space Suit',
     theme: 'astro',
     color: '#F4F6FA',
+    hem: 'slouch',
     hand: 'long',
-    draw: ({ color, skin }) =>
-      baggy(
-        color,
-        F('M 160 506 Q 230 536 300 510 Q 370 536 440 506 V 524 Q 370 554 300 528 Q 230 554 160 524 Z', '#9DB0CC') +
-          L('M 178 538 Q 240 562 296 544 M 304 544 Q 360 562 422 538', C.coral, 6),
-      ) +
+    draw: ({ color, skin, shoes }) =>
+      baggy(color, '', { shoes, cuff: '#9DB0CC' }) +
       bellL(skin, color, C.coral) +
       loose(color, L('M 268 380 C 262 420 250 450 236 480 M 332 380 C 338 420 350 450 364 480', C.coral, 6), {
         band: '#9DB0CC',
@@ -427,15 +424,16 @@ export const DRESSES: Item[] = [
     name: 'Snow Suit',
     theme: 'snow',
     color: '#8E6CB8',
+    hem: 'slouch',
     hand: 'long',
-    draw: ({ color, skin }) =>
+    draw: ({ color, skin, shoes }) =>
       baggy(
         color,
-        F('M 160 536 Q 300 566 440 536 V 600 H 160 Z', '#58ABA2') +
-          spread(STAR(7, 0.4, 6), C.cream, [
-            [238, 512],
-            [362, 512],
-          ]),
+        spread(STAR(7, 0.4, 6), C.cream, [
+          [226, 503],
+          [374, 503],
+        ]),
+        { shoes, cuff: '#58ABA2' },
       ) +
       bellL(skin, lt(color, 0.32), '#58ABA2') +
       loose(
@@ -534,9 +532,12 @@ export const DRESSES: Item[] = [
     name: 'Dracula Suit',
     theme: 'dracula',
     color: C.black,
+    hem: 'slouch',
     hand: 'long',
-    draw: ({ color, skin }) =>
-      baggy(color, L('M 224 486 C 206 520 200 540 196 580 M 376 486 C 394 520 400 540 404 580', '#C8343F', 6)) +
+    draw: ({ color, skin, shoes }) =>
+      baggy(color, L('M 224 486 C 206 520 200 540 196 580 M 376 486 C 394 520 400 540 404 580', '#C8343F', 6), {
+        shoes,
+      }) +
       bellL(skin, color, C.cream) +
       loose(
         color,

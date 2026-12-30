@@ -1,5 +1,5 @@
-import { C, INK, dk, lt } from './palette';
-import { F, L, P, at, both, circ, drape, ellipse, flare, hang, idFor, settled, limb } from './ink';
+import { C, INK, dk, lineOn, lt } from './palette';
+import { F, L, P, at, both, circ, drape, ellipse, flare, idFor, settled, limb } from './ink';
 
 // The baggy shapes that every costume is cut from: bell sleeves, loose bodies
 // that flare at the hem, skirts and pants that drape over the shoes, snug
@@ -12,7 +12,7 @@ export const HANDS = {
   long: [397, 505],
   overShort: [406, 482],
   overLong: [410, 504],
-  up: [558, 262],
+  up: [452, 331],
 };
 export type HandSpot = keyof typeof HANDS;
 
@@ -29,29 +29,29 @@ type Sleeve = [cut: 'long' | 'short' | 'bare', skin: string, color?: string, cuf
 export const arms = (sleeve: Sleeve, left: string) =>
   `<g data-arms="${sleeve.map((s) => s ?? '').join()}">${both(left)}<!--/arms--></g>`;
 
-/** Her left arm thrown up beside her head, elbow bent. */
+/** Her left arm thrown up, as long as when it hangs down: just past her cheek. */
 function raised([cut, skin, c = '', cuff = '', stripe]: Sleeve): string {
-  const arm = limb('M 262 400 C 170 424 84 372 44 270', skin);
-  if (cut === 'bare') return arm + (c && at(78, 340, 1, bangle(c, cuff), -24));
+  const arm = limb('M 260 402 C 226 398 184 370 152 332', skin);
+  if (cut === 'bare') return arm + (c && at(176, 357, 1, bangle(c, cuff), -47));
   if (cut === 'short') {
     return (
       arm +
       P(
-        'M 271 377 C 236 390 196 384 158 352 C 138 362 112 398 108 424 C 152 448 212 448 256 430 Z',
+        'M 274 377 C 252 376 232 360 216 334 C 198 342 181 370 178 396 C 202 422 232 434 258 432 Z',
         c,
-        (stripe ? [238, 200].map((x) => F(`M ${x} 360 h 16 l -14 100 h -16 Z`, stripe)).join('') : '') +
-          F('M 158 340 L 182 372 Q 150 400 142 446 L 90 430 Z', cuff),
+        (stripe ? F('M 252 360 L 266 440 H 250 L 236 360 Z', stripe) : '') +
+          F('M 224 326 L 233 352 Q 206 366 197 412 L 160 404 Z', cuff),
       )
     );
   }
   return (
-    hand(42, 262, skin) +
+    hand(147, 331, skin) +
     P(
-      'M 271 377 C 196 394 128 356 92 262 C 70 256 22 278 10 300 C 48 408 156 452 256 430 Z',
+      'M 274 377 C 244 376 212 352 184 316 C 164 322 144 352 142 380 C 172 414 218 434 258 432 Z',
       c,
-      F('M 96 250 L 108 296 Q 62 304 30 340 L 0 300 Z', cuff),
+      F('M 192 306 L 201 334 Q 172 350 162 398 L 124 390 Z', cuff),
     ) +
-    L('M 120 372 C 142 396 166 408 192 414', dk(c, 0.42), 3)
+    L('M 200 372 C 212 384 224 391 238 395', dk(c, 0.42), 3)
   );
 }
 /** The same drawing with her hands in the air. */
@@ -283,20 +283,52 @@ export const tier = (y: number, w: number, c: string) =>
     ),
   );
 const crease = F('M 338 440 C 350 480 370 520 378 590 H 430 V 440 Z M 276 502 H 300 V 590 H 266 Z', INK, 0.12);
-/** Loose pants that flare out over the shoes. */
-export const baggy = (c: string, inside = '', d = BAGGY) =>
-  hang(
-    P(
-      d,
-      c,
-      inside +
-        crease +
-        // Where it bunches up on her shoe.
-        both(L('M 214 540 Q 232 552 250 548 M 246 526 Q 262 536 280 530 M 206 556 Q 222 566 236 564', dk(c, 0.3), 3)),
-    ),
+// Pants pile up on top of her shoes. The hem is low at her heel, in the middle,
+// and climbs over the laces so that the whole front of the shoe shows.
+const BUNCHED = {
+  whole:
+    'M 252 450 H 348 C 362 466 390 474 402 486 C 417 490 420 505 409 511 C 424 516 426 532 413 538 C 386 534 364 543 350 560 C 340 574 323 583 305 581 L 300 508 L 295 581 C 277 583 260 574 250 560 C 236 543 214 534 187 538 C 174 532 176 516 191 511 C 180 505 183 490 198 486 C 210 474 238 466 252 450 Z',
+  ragged:
+    'M 252 450 H 348 C 362 466 390 474 402 486 C 417 490 420 505 409 511 L 424 540 L 404 532 L 394 552 L 378 538 L 368 562 L 354 550 L 344 578 L 331 566 L 320 590 L 305 574 L 300 508 L 295 574 L 280 590 L 269 566 L 256 578 L 246 550 L 232 562 L 222 538 L 206 552 L 196 532 L 176 540 L 191 511 C 180 505 183 490 198 486 C 210 474 238 466 252 450 Z',
+  hem: 'M 174 531 C 214 527 240 536 256 554 C 267 568 282 576 302 574',
+  shade:
+    'M 186 511 C 218 502 246 508 268 530 C 244 518 216 514 188 520 Z M 194 487 C 220 482 246 486 262 498 C 240 494 218 493 192 497 Z M 300 532 C 284 534 270 526 262 516 C 268 536 284 544 300 543 Z M 300 557 C 286 558 274 550 266 541 C 270 559 286 568 300 567 Z',
+  folds:
+    'M 191 511 C 218 502 246 508 268 530 M 198 486 C 220 482 242 485 256 494 M 298 532 C 284 534 270 526 262 516 M 297 557 C 286 558 274 550 266 541',
+};
+/** With no shoes to land on, they hang straight to her ankles. */
+const STRAIGHT = {
+  whole:
+    'M 252 450 L 348 450 C 360 478 390 498 398 524 C 408 532 410 561 404 575 Q 356 593 309 581 L 300 508 L 291 581 Q 244 593 196 575 C 190 561 192 532 202 524 C 210 498 240 478 252 450 Z',
+  ragged:
+    'M 252 450 L 348 450 C 360 478 390 498 398 524 C 406 532 409 542 410 567 L 394 561 L 384 583 L 366 567 L 352 589 L 336 571 L 322 589 L 308 573 L 300 508 L 292 573 L 278 589 L 264 571 L 248 589 L 234 567 L 216 583 L 206 561 L 190 567 C 191 542 194 532 202 524 C 210 498 240 478 252 450 Z',
+  hem: 'M 180 566 Q 244 589 304 572',
+  shade: 'M 196 526 C 218 538 242 540 264 530 C 244 563 216 563 194 538 Z',
+  folds: 'M 202 524 C 218 536 240 538 262 530 M 297 534 C 286 538 276 535 270 529',
+};
+interface BaggyOptions {
+  /** Colour of the hem. */
+  cuff?: string;
+  /** Worn to rags. */
+  ragged?: boolean;
+  /** Whether she has shoes on. */
+  shoes?: boolean;
+}
+/** Loose pants that bunch up on her shoes. */
+export const baggy = (c: string, inside = '', { cuff, ragged, shoes }: BaggyOptions = {}) => {
+  const cut = shoes ? BUNCHED : STRAIGHT;
+  return P(
+    ragged ? cut.ragged : cut.whole,
+    c,
+    inside +
+      both(
+        (cuff ? L(cut.hem, dk(cuff, 0.45), 21) + L(cut.hem, cuff, 14.5) : '') +
+          F(cut.shade, INK, 0.15) +
+          L(cut.folds, lineOn(c, 0.62), 3.8),
+      ) +
+      crease,
   );
-const BAGGY =
-  'M 252 450 H 348 C 362 490 402 530 420 558 Q 366 584 309 564 L 300 506 L 291 564 Q 234 584 180 558 C 198 530 238 490 252 450 Z';
+};
 export const baggyShorts = (c: string, inside = '') =>
   P(
     'M 252 450 H 348 C 360 476 384 500 398 519 Q 354 541 308 526 L 300 498 L 292 526 Q 246 541 202 519 C 216 500 240 476 252 450 Z',

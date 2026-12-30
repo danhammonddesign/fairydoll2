@@ -54,7 +54,7 @@ export const CATEGORIES: Category[] = [
   { id: 'hat', label: 'Hats', items: HATS, frame: '80 -20 440 390' },
   { id: 'dress', label: 'Dresses', items: DRESSES, frame: '128 363 344 236' },
   { id: 'shirt', label: 'Shirts', items: SHIRTS, frame: '153 366 294 145' },
-  { id: 'pants', label: 'Pants', items: PANTS, frame: '146 437 308 160' },
+  { id: 'pants', label: 'Pants', items: PANTS, frame: '146 437 308 174' },
   { id: 'shoes', label: 'Shoes', items: SHOES, frame: '101 455 280 193' },
   { id: 'accessory', label: 'Extras', items: ACCESSORIES, frame: '40 310 520 345' },
   { id: 'makeup', label: 'Makeup', items: MAKEUP, frame: '160 222 156 138' },

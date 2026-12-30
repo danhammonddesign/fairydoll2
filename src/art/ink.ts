@@ -76,7 +76,7 @@ export const fit = (k: number, x: number, y: number, X: number, Y: number) => (a
  */
 function settle(x: number, y: number): number {
   const down = Math.min(1.15, Math.max(0, (y - 445) / 110));
-  const to = y + down ** 1.2 * (25 - 31 * Math.min(1.3, ((x - 300) / 136) ** 2));
+  const to = y + down ** 1.2 * (13 - 23 * Math.min(1.3, ((x - 300) / 136) ** 2));
   // Below every hem: patterns run on down there, so that they always reach the edge.
   if (y > 582) return 60;
   // Points don't hang down over her soles.
