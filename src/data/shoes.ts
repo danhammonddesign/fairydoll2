@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, dk, lt, against } from '../art/palette';
 import { F, L, P, at, circ } from '../art/ink';
 import {
+  IVY,
   POMPOM,
   ROSE,
   BRAIN,
@@ -222,6 +223,40 @@ export const SHOES: Item[] = [
         badge: F('M 0 -17 L 13 0 L 0 17 L -13 0 Z', against(color)),
         strap: C.cream,
       }) + at(152, 536, 1.45, POMPOM(C.cream)),
+  },
+  {
+    id: 'dragon',
+    name: 'Dragon Claws',
+    theme: 'dragon',
+    color: '#DB4A40',
+    draw: ({ color }) =>
+      platform(color, { sole: '#F2B53F', strap: '#3FA58E' }) +
+      L('M 134 588 q 12 -16 24 0 q 12 -16 24 0 M 146 570 q 12 -16 24 0 q 12 -16 24 0', '#F2B53F', 4) +
+      [122, 160, 200]
+        .map((x) => P(`M ${x} 598 q 13 -9 26 0 q 0 22 -13 31 q -13 -9 -13 -31 Z`, C.cream, '', 3.6))
+        .join(''),
+  },
+  {
+    id: 'ivy',
+    name: 'Mossy Boots',
+    theme: 'ivy',
+    color: '#8A6A50',
+    draw: ({ color }) =>
+      platform(color, { sole: '#5B9A48', strap: '#6FAE4E' }) +
+      at(150, 556, 1.35, IVY('#8CC063'), 50) +
+      at(188, 548, 1.35, IVY('#6FAE4E'), -8) +
+      at(166, 578, 1.2, IVY('#C9695A'), 16) +
+      P(circ(206, 576, 6.5), '#8E5FC0', '', 3),
+  },
+  {
+    id: 'bride',
+    name: 'Stitched Boots',
+    theme: 'bride',
+    color: '#F6F1E7',
+    draw: ({ color }) =>
+      platform(color, { sole: '#5B4C57', strap: '#A83A52' }) +
+      at(160, 570, 1.15, STITCH(INK, 3), -18) +
+      at(262, 562, 1.05, ROSE('#5B4C57')),
   },
   {
     id: 'heels-pinkP',

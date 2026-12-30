@@ -81,7 +81,7 @@ function layers(outfit: Outfit, happy = false): string[] {
         }),
     ),
     HEAD(
-      tuck(style.front(hair, skin, own), hat?.fit) +
+      tuck(style.front(hair, skin, own, hat?.fit), hat?.fit) +
         // A hood is pulled on over the strands by her ears.
         (style.locks && hat?.fit !== 'hood' ? locks(hair) : '') +
         (hat?.draw ? '' : (style.top?.(hair) ?? '')) +
@@ -92,7 +92,7 @@ function layers(outfit: Outfit, happy = false): string[] {
 
   return [
     SHADOW,
-    HEAD(tuck(style.back(hair, hat?.fit, own), hat?.fit)),
+    HEAD(art('hat', 'back') + tuck(style.back(hair, hat?.fit, own), hat?.fit)),
     BACK(art('accessory', 'back')),
     // Shoes go on before the clothes, so that hems drape over them.
     FEET(

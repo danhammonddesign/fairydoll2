@@ -37,7 +37,7 @@ export interface Item {
   color: string;
   /** Drawn on the part of her it is worn on. */
   draw?: Draw;
-  /** Drawn behind her (wings, tails, capes). */
+  /** Drawn behind her (wings, tails, capes, veils). */
   back?: Draw;
   /** Drawn in front of everything (wands, bags). */
   front?: Draw;

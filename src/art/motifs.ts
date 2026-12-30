@@ -207,6 +207,38 @@ export const diamonds = (c: string, w = 28, h = 40, x0 = 160, y0 = 360, x1 = 440
       d += `M ${x} ${y - h / 2} L ${x + w / 2} ${y} L ${x} ${y + h / 2} L ${x - w / 2} ${y} Z `;
   return F(d.trim(), c);
 };
+/** A curly lucky cloud. */
+export const CLOUD = (c: string) =>
+  P(
+    'M -15 8 C -25 8 -24 -5 -14 -4 C -14 -16 4 -17 6 -6 C 17 -10 23 8 11 8 Z',
+    c,
+    L('M -9 2 C -4 6 2 0 -3 -4', dk(c, 0.45), 2.4),
+    2.8,
+  );
+/** An ivy leaf, hanging point down. */
+export const IVY = (c: string, w = 3) =>
+  // Its veins stay well inside the edge, so there is nothing to clip: a dress is made of dozens of these.
+  P('M 0 20 L -6 9 L -15 11 L -12 1 L -18 -7 L -8 -8 L 0 -15 L 8 -8 L 18 -7 L 12 1 L 15 11 L 6 9 Z', c, '', w) +
+  L('M 0 -11 V 13 M 0 0 L -9 -3 M 0 0 L 9 -3', dk(c, 0.3), 2);
+const LEAFLET = 'M 0 0 C -11 6 -11 18 0 27 C 11 18 11 6 0 0 Z';
+/** Leaves of three: poison ivy. */
+export const TRIO = (c: string) => {
+  const leaf = (turn: number) => at(0, 0, 1, P(LEAFLET, c, L('M 0 4 V 20', dk(c, 0.3), 2), 2.8), turn);
+  return L('M 0 0 V -14', INK, 5) + leaf(82) + leaf(-82) + leaf(0);
+};
+/** A snappy little flytrap, about 60 wide. */
+export const FLYTRAP = (c: string) =>
+  pair(L('M -20 -12 L -31 -22 M -27 -2 L -39 -7 M -12 -19 L -18 -32', INK, 4.5)) +
+  P(circ(0, 0, 28, 23), c, F('M -30 6 Q 0 24 30 2 V 30 H -30 Z', dk(c, 0.2)), 3.8) +
+  P(
+    'M -21 0 Q 0 9 21 0 Q 17 19 0 19 Q -17 19 -21 0 Z',
+    '#D94F70',
+    F('M -16 1 L -11 9 L -6 4 L 0 11 L 6 4 L 11 9 L 16 1 V -4 H -16 Z', '#FFF8EE'),
+    3.2,
+  ) +
+  pair(P(circ(-9, -10, 6.5), '#FFF8EE', F(circ(-8, -9, 3), INK), 2.6));
+/** Mirrored about 0, where `both` is about the middle of the doll. */
+const pair = (art: string) => art + `<g transform="scale(-1 1)">${art}</g>`;
 /** A fluffy ball. */
 export const POMPOM = (c: string) =>
   P(

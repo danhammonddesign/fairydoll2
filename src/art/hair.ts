@@ -16,7 +16,7 @@ export interface HairStyle {
   /** Everything behind her head. `own` is the doll's natural colour. */
   back: (h: string, hat: HatFit | undefined, own: string) => string;
   /** The fringe. Without a skin colour there is no face under it. */
-  front: (h: string, skin: string, own: string) => string;
+  front: (h: string, skin: string, own: string, hat?: HatFit) => string;
   /** Bows and tufts, for when nothing else is on her head. */
   top?: (h: string) => string;
   /** Hair swept off her forehead. */
@@ -125,6 +125,36 @@ const peak = (h: string, skin: string) =>
     lineOn(h, 0.5),
     3.5,
   );
+/** Piled up tall, with a flash of white zigzagging up each side. Flat enough for a hat if she wears one. */
+const beehive = (h: string, _skin: string, _own: string, hat?: HatFit) => {
+  const tall = hat !== 'brim' && hat !== 'hood';
+  return (
+    P(
+      tall
+        ? 'M 154 256 C 144 206 166 168 178 130 C 192 76 246 42 300 42 C 354 42 408 76 422 130 C 434 168 456 206 446 256 C 430 208 380 186 300 186 C 220 186 170 208 154 256 Z'
+        : 'M 154 256 C 138 150 212 112 300 112 C 388 112 462 150 446 256 C 430 208 380 186 300 186 C 220 186 170 208 154 256 Z',
+      h,
+      (tall ? F('M 350 30 C 410 70 440 170 446 250 H 470 V 20 H 350 Z', INK, 0.2) : '') +
+        both(
+          P(
+            tall
+              ? 'M 166 232 L 190 196 L 178 176 L 204 142 L 192 120 L 222 92 L 216 72 L 250 42 L 246 78 L 254 98 L 226 126 L 236 144 L 210 176 L 222 196 L 190 216 Z'
+              : 'M 166 232 L 190 196 L 180 180 L 206 150 L 200 134 L 236 110 L 224 142 L 236 154 L 210 180 L 222 196 L 190 216 Z',
+            '#FFF8EE',
+            '',
+            3.4,
+          ),
+        ),
+    ) +
+    L(
+      tall
+        ? 'M 280 176 C 268 150 290 132 276 108 C 266 92 282 78 279 64 M 322 176 C 334 150 312 132 324 108 C 334 92 318 78 321 64 M 300 172 C 294 150 306 134 300 112'
+        : 'M 280 176 C 272 156 284 144 280 126 M 322 176 C 330 156 318 144 322 126',
+      lineOn(h, 0.5),
+      3.5,
+    )
+  );
+};
 const ragged = (h: string) =>
   P(
     'M 152 272 C 136 150 212 112 300 112 C 388 112 464 150 448 260 L 430 236 L 414 266 L 392 232 L 372 248 L 350 228 L 324 264 L 306 232 L 280 250 L 258 228 L 236 270 L 214 234 L 190 262 L 174 238 Z',
@@ -414,6 +444,13 @@ export const HAIR_STYLES = {
       return plait([h, o, h, o], o) + flip(plait([o, h, o, h], h)) + underHair(C.black);
     },
     front: (h, skin) => fringe(h, skin, '', [196, 268, 332, 404], against(h)) + L('M 300 112 V 240', INK, 3.5),
+  },
+  beehive: {
+    name: 'Beehive',
+    frame: '130 28 340 330',
+    back: (h) => underHair(h),
+    front: beehive,
+    open: true,
   },
   messy: {
     name: 'Messy',

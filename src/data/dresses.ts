@@ -1,6 +1,9 @@
 import { C, INK, RAINBOW, against, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
 import {
+  CLOUD,
+  IVY,
+  ROSE,
   POMPOM,
   diamonds,
   CALAVERA,
@@ -30,6 +33,8 @@ import {
   checks,
 } from '../art/motifs';
 import {
+  collar,
+  shingles,
   jesterSkirt,
   ruff,
   bellL,
@@ -633,6 +638,91 @@ export const DRESSES: Item[] = [
       ) +
       at(0, -16, 1, band(against(color), at(300, 460, 0.8, POMPOM(C.cream)))) +
       ruff(C.cream, color),
+  },
+  {
+    id: 'dragon',
+    name: 'Dragon Dress',
+    theme: 'dragon',
+    color: '#DB4A40',
+    hand: 'overLong',
+    legs: () => ['#F2B53F'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'scallop',
+        long: true,
+        sash: '#3FA58E',
+        sleeve: color,
+        trim: '#F2B53F',
+        seams: true,
+        inside:
+          scallops(428, 6, dk(color, 0.3)) +
+          // A dragon's gold tummy.
+          P(
+            'M 276 370 H 324 C 330 420 342 480 350 545 H 250 C 258 480 270 420 276 370 Z',
+            '#F2B53F',
+            L(
+              'M 240 436 Q 300 448 360 436 M 240 458 Q 300 470 360 458 M 240 480 Q 300 492 360 480 M 240 502 Q 300 514 360 502',
+              dk('#F2B53F', 0.3),
+              3.5,
+            ),
+          ),
+      }) +
+      collar('#3FA58E') +
+      at(300, 424, 1.15, CLOUD(C.cream)),
+  },
+  {
+    id: 'ivy',
+    name: 'Ivy Dress',
+    theme: 'ivy',
+    color: '#6FAE4E',
+    hand: 'overShort',
+    legs: () => ['#7A5B45'],
+    draw: ({ color, skin }) =>
+      drape(P(flare(HEMS.round, 372, 512, 0.1), '#3F6B34')) +
+      shingles(
+        [
+          [544, 136, 8, 1.4],
+          [517, 120, 7, 1.4],
+          [488, 98, 6, 1.4],
+          [458, 74, 5, 1.35],
+        ],
+        color,
+      ) +
+      overS(skin, '#5B9A48', color) +
+      shingles(
+        [
+          [424, 40, 4, 1.15],
+          [396, 46, 5, 1.1],
+        ],
+        color,
+      ) +
+      at(300, 448, 1.1, FLOWER('#B48AD0', C.gold)) +
+      both(P(circ(272, 452, 5.5), '#8E5FC0', '', 2.8)),
+  },
+  {
+    id: 'bride',
+    name: 'Monster Gown',
+    theme: 'bride',
+    color: '#F6F1E7',
+    hand: 'overLong',
+    legs: () => ['#CFE3BE'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'witch',
+        long: true,
+        sash: '#A83A52',
+        sleeve: color,
+        trim: dk(color, 0.2),
+        inside: L(
+          'M 240 390 L 360 380 M 236 400 L 364 398 M 220 446 L 390 462 M 200 474 L 350 490 M 260 508 L 410 488',
+          dk(color, 0.3),
+          3,
+        ),
+      }) +
+      at(248, 474, 0.95, STITCH(INK, 3), -24) +
+      at(352, 500, 1, STITCH(INK, 3), 18) +
+      at(300, 430, 1.25, ROSE('#5B4C57')) +
+      both(at(277, 432, 0.7, IVY('#7E9A78', 3.4), 70)),
   },
   {
     id: 'gown-pinkP',

@@ -1,6 +1,6 @@
 import { C, INK, against, dk, lineOn, lt } from './palette';
 import { F, L, P, at, both, circ, drape, ellipse, flare, idFor, settled, limb } from './ink';
-import { diamonds } from './motifs';
+import { IVY, diamonds } from './motifs';
 
 // The baggy shapes that every costume is cut from: bell sleeves, loose bodies
 // that flare at the hem, skirts and pants that drape over the shoes, snug
@@ -210,6 +210,22 @@ export const jesterSkirt = (c: string) =>
     c,
     diamonds(against(c), 28, 38, 160, 446) + F('M 344 436 C 366 456 382 474 384 500 H 430 V 436 Z', INK, 0.12),
   );
+const GREENS = ['#6FAE4E', '#8CC063', '#5B9A48', '#7DB556', '#C9695A'];
+/** Rows of ivy leaves, overlapping like shingles: how far down, how wide each way, and how many. */
+export const shingles = (rows: [y: number, reach: number, count: number, size: number][], c: string) =>
+  rows
+    .map(([y, reach, count, size], r) =>
+      [...Array(count)]
+        .map((_, i) => {
+          const x = -reach + (2 * reach * i) / (count - 1);
+          // Now and then one has turned red, as poison ivy does.
+          const shade = (i * 3 + r * 2) % 7;
+          const leaf = shade < 5 && shade > 0 ? GREENS[shade] : c;
+          return at(300 + x, y - 14 * (x / 130) ** 2, size, IVY(leaf, 3.2), -x * 0.16);
+        })
+        .join(''),
+    )
+    .join('');
 /** A clown's big frilly collar. */
 export const ruff = (c: string, edge: string) =>
   P(

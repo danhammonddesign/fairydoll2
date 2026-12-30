@@ -1,6 +1,8 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  IVY,
+  FLYTRAP,
   CALAVERA,
   bowFlat,
   FULL_MOON,
@@ -369,6 +371,22 @@ const wolfTail = (c: string) =>
     F('M 480 380 H 590 V 452 L 566 470 L 556 452 L 540 474 L 526 450 L 508 466 L 494 440 L 480 452 Z', lt(c, 0.6)) +
       F('M 290 548 C 380 580 480 570 580 500 V 600 H 290 Z', dk(c, 0.16)) +
       L('M 400 546 L 414 556 M 450 532 L 466 540 M 500 504 L 516 508', dk(c, 0.35), 4),
+  );
+const dragonTail = (color: string) =>
+  P(
+    'M 363 580 L 396 608 L 410 582 Z M 422 581 L 456 602 L 462 573 Z M 471 570 L 505 584 L 502 555 Z M 510 550 L 544 555 L 532 529 Z M 537 523 L 571 518 L 551 498 Z M 554 490 L 584 476 L 560 462 Z',
+    '#3FA58E',
+  ) +
+  at(528, 404, 3.1, P(FLAME, '#F2B53F', '', 1.9)) +
+  P(
+    TAIL,
+    color,
+    L('M 300 520 C 400 566 500 530 512 440', '#F2B53F', 20) +
+      L(
+        'M 340 516 L 334 548 M 376 524 L 374 556 M 412 526 L 416 556 M 446 514 L 458 542 M 474 492 L 494 512 M 490 462 L 518 474',
+        dk('#F2B53F', 0.35),
+        3.5,
+      ),
   );
 const collarBone = ribbon(C.coral) + at(300, 412, 0.85, BONE_EDGE + bone('#FFFDF6'));
 const collarBow = (c: string) => ribbon(c) + at(300, 398, 0.42, bow(C.pink));
@@ -860,6 +878,52 @@ export const ACCESSORIES: Item[] = [
           at(32, -124, 1, balloon(against(ctx.color), ctx.color), 10) +
           at(-14, -102, 1, balloon(ctx.color, against(ctx.color)), -8),
         50,
+      ),
+  },
+  {
+    id: 'dragon',
+    name: 'Dragon Tail',
+    theme: 'dragon',
+    frame: '274 330 322 290',
+    color: '#DB4A40',
+    alone: ({ color }) => dragonTail(color),
+    back: ({ color }) => dragonTail(color),
+  },
+  {
+    id: 'ivy',
+    name: 'Snappy Plant',
+    theme: 'ivy',
+    frame: '338 436 104 118',
+    color: '#6FAE4E',
+    front: (ctx) =>
+      held(
+        ctx,
+        L('M 0 26 C -8 0 8 -20 0 -48', INK, 10) +
+          L('M 0 26 C -8 0 8 -20 0 -48', '#4E7F3B', 4.6) +
+          at(-12, -14, 0.62, IVY('#8CC063', 4), 60) +
+          at(13, -24, 0.62, IVY('#C9695A', 4), -60) +
+          at(0, -62, 0.86, FLYTRAP(ctx.color)),
+        34,
+      ),
+  },
+  {
+    id: 'bride',
+    name: 'Dark Roses',
+    theme: 'bride',
+    frame: '336 450 88 104',
+    color: '#A83A52',
+    front: (ctx) =>
+      held(
+        ctx,
+        P('M -7 -14 H 7 L 5 24 H -5 Z', '#4E7F3B', '', 3.4) +
+          at(-22, -22, 0.7, IVY('#7E9A78', 4), 70) +
+          at(22, -22, 0.7, IVY('#7E9A78', 4), -70) +
+          at(0, -54, 0.7, IVY('#7E9A78', 4), 180) +
+          at(-15, -28, 1.05, ROSE('#5B4C57')) +
+          at(15, -28, 1.05, ROSE('#5B4C57')) +
+          at(0, -42, 1.25, ROSE(ctx.color)) +
+          at(0, -8, 0.36, bow(C.cream)),
+        26,
       ),
   },
   ...PRINCESSES.map((p): Item => {

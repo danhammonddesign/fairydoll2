@@ -1,6 +1,8 @@
 import { C, INK, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  CLOUD,
+  ROSE,
   POMPOM,
   diamonds,
   CALAVERA,
@@ -31,6 +33,7 @@ import {
   emblem,
 } from '../art/motifs';
 import {
+  shingles,
   ruff,
   bellL,
   bellS,
@@ -424,6 +427,68 @@ export const SHIRTS: Item[] = [
       ruff(C.cream, color) +
       at(300, 444, 0.9, POMPOM(C.cream)) +
       at(300, 472, 0.9, POMPOM(C.cream)),
+  },
+  {
+    id: 'dragon',
+    name: 'Cloud Jacket',
+    theme: 'dragon',
+    color: '#DB4A40',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#F2B53F') +
+      loose(color, '', { band: '#F2B53F' }) +
+      L('M 300 392 V 484', INK, 3.5) +
+      [412, 434, 456]
+        .map(
+          (y) =>
+            L(`M 284 ${y} H 316`, INK, 9) +
+            L(`M 284 ${y} H 316`, '#3FA58E', 4.2) +
+            P(circ(300, y, 4.5), '#F2B53F', '', 2.6),
+        )
+        .join('') +
+      at(262, 452, 0.85, CLOUD(C.cream)) +
+      at(341, 440, 0.8, CLOUD(C.cream)) +
+      collar('#F2B53F'),
+  },
+  {
+    id: 'ivy',
+    name: 'Leafy Top',
+    theme: 'ivy',
+    color: '#6FAE4E',
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, '#5B9A48', color) +
+      loose('#3F6B34') +
+      shingles(
+        [
+          [474, 72, 6, 1.2],
+          [450, 58, 5, 1.2],
+          [424, 42, 4, 1.15],
+          [396, 46, 5, 1.1],
+        ],
+        color,
+      ) +
+      both(P(circ(274, 440, 5.5), '#8E5FC0', '', 2.8)),
+  },
+  {
+    id: 'bride',
+    name: 'Bandage Top',
+    theme: 'bride',
+    color: '#F6F1E7',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, dk(color, 0.2)) +
+      loose(
+        color,
+        L(
+          'M 240 408 L 360 392 M 236 414 L 364 422 M 220 446 L 390 430 M 210 452 L 390 464 M 220 480 L 380 470',
+          dk(color, 0.32),
+          3,
+        ),
+      ) +
+      at(270, 456, 0.85, STITCH(INK, 3), 14) +
+      collar('#5B4C57') +
+      at(300, 404, 1.15, ROSE('#A83A52')),
   },
   {
     id: 'dogbone',

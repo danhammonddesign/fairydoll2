@@ -1,6 +1,7 @@
 import { C, INK, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse } from '../art/ink';
 import {
+  IVY,
   BAT,
   BOLT,
   PLANET,
@@ -410,6 +411,56 @@ export const MAKEUP: Item[] = [
         P(circ(300, 308, 10), color, F('M 292 312 Q 302 318 310 304 V 322 H 290 Z', dk(color, 0.2)), 3.5) +
         ellipse(297, 304, 2.6, 2.6, '#FFFFFF') +
         both(L('M 290 332 Q 278 334 269 322 M 264 327 L 274 319', INK, 4)),
+    }),
+  },
+  {
+    id: 'dragon',
+    name: 'Dragon Face',
+    theme: 'dragon',
+    frame: '162 208 276 180',
+    color: '#DB4A40',
+    face: (color) => ({
+      fangs: true,
+      under: shade(color, '#F2B53F', 0.6),
+      over:
+        cheek(P(circ(0, 0, 6), '#F2B53F', '', 2.8), 1, 214, 330) +
+        cheek(P(circ(0, 0, 6), color, '', 2.8), 1, 230, 340) +
+        cheek(P(circ(0, 0, 6), '#F2B53F', '', 2.8), 1, 247, 347) +
+        nose(color, 11),
+    }),
+  },
+  {
+    id: 'ivy',
+    name: 'Ivy Face',
+    theme: 'ivy',
+    frame: '162 208 276 180',
+    color: '#6FAE4E',
+    eyes: { style: 'cat', color: '#A6D04E' },
+    face: (color) => ({
+      lip: '#4E7F3B',
+      blush: '#5B9A48',
+      paint:
+        F('M 0 0 H 600 V 600 H 0 Z', lt(color, 0.45), 0.8) +
+        both(F('M 150 200 H 226 C 206 246 200 300 226 372 H 150 Z', color, 0.6)),
+      scars: both(
+        L('M 184 236 C 196 290 206 330 250 366', '#3F6B34', 5) +
+          at(206, 336, 0.95, IVY('#5B9A48'), 40) +
+          at(236, 350, 0.85, IVY('#C9695A'), -20),
+      ),
+    }),
+  },
+  {
+    id: 'bride',
+    name: 'Stitched Face',
+    theme: 'bride',
+    frame: '162 208 276 180',
+    color: '#6E5A78',
+    face: (color) => ({
+      lip: '#7A2740',
+      blush: '#8FB08A',
+      paint: F('M 0 0 H 600 V 600 H 0 Z', '#CFE3BE', 0.88),
+      scars: SCARS,
+      under: shade(color, dk(color, 0.3), 0.6),
     }),
   },
   ...PRINCESSES.map((p): Item => {

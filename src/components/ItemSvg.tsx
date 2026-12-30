@@ -41,6 +41,8 @@ function pieceOf(cat: Category['id'], item: Item, color: string, doll: DollLook)
     case 'accessory':
       if (item.alone) return item.alone(ctx);
       return BACK(item.back?.(ctx) ?? '') + BODY((item.draw?.(ctx) ?? '') + (item.front?.(ctx) ?? ''));
+    case 'hat':
+      return (item.back?.(ctx) ?? '') + (item.draw?.(ctx) ?? '');
     default:
       return item.draw?.(ctx) ?? '';
   }

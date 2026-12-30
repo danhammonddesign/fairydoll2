@@ -6,6 +6,7 @@ import {
   COBRA,
   CALAVERA,
   POMPOM,
+  TRIO,
   BAT,
   PLANET,
   SMILE,
@@ -290,6 +291,21 @@ export const THEME_ICONS: Record<string, string> = {
     F('M 50 50 C 34 56 28 72 50 88 C 72 72 66 56 50 50 Z', C.cream) +
     F('M 26 42 L 44 50 L 40 58 L 28 54 Z M 74 42 L 56 50 L 60 58 L 72 54 Z', '#F6C945') +
     F('M 41 64 H 59 L 50 74 Z', INK),
+  dragon:
+    P('M 30 30 L 14 8 L 34 16 L 40 4 L 46 26 Z M 70 30 L 86 8 L 66 16 L 60 4 L 54 26 Z', '#F2B53F', '', 5) +
+    p('M 50 22 C 24 22 12 42 20 62 C 26 82 40 92 50 92 C 60 92 74 82 80 62 C 88 42 76 22 50 22 Z', '#DB4A40') +
+    P(circ(35, 46, 9) + circ(65, 46, 9), '#FFF8EE', F(circ(37, 47, 4.5) + circ(63, 47, 4.5), INK), 4.5) +
+    P('M 30 68 C 36 58 64 58 70 68 C 68 82 32 82 30 68 Z', '#F2B53F', F(circ(43, 69, 3) + circ(57, 69, 3), INK), 4.5),
+  ivy: at(50, 38, 2.1, TRIO('#6FAE4E')),
+  bride:
+    p('M 20 92 C 8 60 18 6 50 6 C 82 6 92 60 80 92 Z', C.black) +
+    F(
+      'M 28 84 L 22 62 L 32 54 L 24 38 L 38 14 L 40 34 L 34 44 L 40 58 Z M 72 84 L 78 62 L 68 54 L 76 38 L 62 14 L 60 34 L 66 44 L 60 58 Z',
+      '#FFF8EE',
+    ) +
+    P('M 32 92 V 60 Q 50 46 68 60 V 92 Q 50 100 32 92 Z', '#CFE3BE', '', 5) +
+    F(circ(42, 74, 3.6) + circ(58, 74, 3.6), INK) +
+    L('M 44 86 H 56', '#7A2740', 5),
   clown:
     at(20, 40, 1.35, POMPOM(C.black)) +
     at(80, 40, 1.35, POMPOM('#F27FB2')) +

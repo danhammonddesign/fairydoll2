@@ -1,6 +1,9 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
 import {
+  CLOUD,
+  ROSE,
+  IVY,
   POMPOM,
   diamonds,
   CALAVERA,
@@ -443,6 +446,55 @@ export const PANTS: Item[] = [
     draw: ({ color, shoes }) =>
       baggy(color, diamonds(against(color), 30, 42, 160, 452), { shoes, cuff: against(color) }) +
       band(C.black, at(300, 462, 0.8, POMPOM(C.cream))),
+  },
+  {
+    id: 'dragon',
+    name: 'Dragon Pants',
+    theme: 'dragon',
+    color: '#DB4A40',
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
+      baggy(color, scallops(478, 6, dk(color, 0.3)), { shoes, cuff: '#F2B53F' }) +
+      band('#3FA58E', at(300, 462, 0.8, CLOUD(C.cream))),
+  },
+  {
+    id: 'ivy',
+    name: 'Vine Leggings',
+    theme: 'ivy',
+    frame: '205 436 190 110',
+    color: '#8A6A50',
+    legs: (color) => [color],
+    draw: ({ color }) =>
+      snug(
+        color,
+        L(
+          'M 236 484 C 256 494 276 484 296 470 M 236 514 C 256 522 274 512 292 500 M 364 484 C 344 494 324 484 304 470 M 364 514 C 344 522 326 512 308 500',
+          '#5B9A48',
+          6,
+        ),
+      ) +
+      both(at(258, 490, 0.62, IVY('#8CC063', 4), 20) + at(272, 517, 0.55, IVY('#6FAE4E', 4), -24)) +
+      band('#4E7F3B') +
+      [262, 281, 300, 319, 338]
+        .map((x, i) => at(x, 462 + (i % 4 ? 2 : 0), 0.72, IVY(i % 2 ? '#8CC063' : '#6FAE4E', 4)))
+        .join(''),
+  },
+  {
+    id: 'bride',
+    name: 'Bandage Legs',
+    theme: 'bride',
+    frame: '205 436 190 110',
+    color: '#F6F1E7',
+    legs: (color) => [color],
+    draw: ({ color }) =>
+      snug(
+        color,
+        L(
+          'M 236 474 L 300 484 M 236 492 L 296 484 M 236 502 L 296 512 M 236 526 L 290 518 M 364 474 L 300 482 M 364 496 L 304 486 M 364 502 L 304 514 M 364 528 L 310 520',
+          dk(color, 0.32),
+          3,
+        ),
+      ) + band('#5B4C57', at(300, 463, 0.85, ROSE('#A83A52'))),
   },
   {
     id: 'jesterskirt',
