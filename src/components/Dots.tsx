@@ -3,7 +3,7 @@ import { BUTTON_ICONS } from '../art/icons';
 import { Icon } from './Icon';
 
 interface Props {
-  /** What is being coloured, for the labels: "Colour" or "Hair colour". */
+  /** What is being coloured, for the labels: "Colour" or "Skin colour". */
   label: string;
   colors: { name: string; color: string }[];
   /** The colour it had to begin with, on the first dot. Any CSS background. */
@@ -29,7 +29,7 @@ export function Dots({ label, colors, own, value, disabled = false, onPick }: Pr
   return (
     <div
       ref={row}
-      className={`no-bar flex h-[var(--paint)] shrink-0 items-center gap-2 overflow-x-auto transition-opacity ${disabled ? 'opacity-40' : ''}`}
+      className={`no-bar flex h-[var(--paint)] shrink-0 items-center gap-2 overflow-x-auto transition-opacity roomy:h-auto roomy:flex-wrap roomy:py-1 ${disabled ? 'opacity-40' : ''}`}
     >
       <Icon art={BUTTON_ICONS.paint} className="h-7 w-7 shrink-0 tablet:h-9 tablet:w-9" />
       {[{ name: '', color: null }, ...colors].map(({ name, color }) => (

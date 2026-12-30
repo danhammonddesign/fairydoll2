@@ -44,6 +44,16 @@
     --tile-wide: 196px;
   }
 }
+/* The round buttons along the top: three each side, so they shrink to fit a
+   narrow stage rather than bump into each other. */
+.corner {
+  --most: 48px;
+  width: min(var(--most), calc((100cqw - 64px) / 6));
+  aspect-ratio: 1;
+  @variant tablet {
+    --most: 64px;
+  }
+}
 .pic {
   height: var(--pic);
 }

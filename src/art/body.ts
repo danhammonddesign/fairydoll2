@@ -1,4 +1,4 @@
-import { C, INK, dk } from './palette';
+import { C, INK, dk, lt } from './palette';
 import { F, L, P, at, both, circ, ellipse, fit, flip, idFor } from './ink';
 import { HEART } from './motifs';
 
@@ -67,7 +67,7 @@ export const bareleg = (skin: string, wear?: Legwear) =>
           (wear[1] ? [512, 530, 548].map((y) => F(`M 230 ${y} H 300 V ${y + 9} H 230 Z`, wear[1])).join('') : '') +
           L('M 236 557 Q 268 565 292 557', INK, 4.5)
         : ''),
-  ) + L('M 168 627 Q 165 618 170 612 M 188 626 Q 185 615 190 608', dk(skin, 0.5), 4);
+  ) + L('M 168 627 Q 165 618 170 612 M 188 626 Q 185 615 190 608', crease(skin, 0.5), 4);
 
 // --------------------------------------------------------------------- face
 
@@ -75,6 +75,10 @@ const FACE = 'M 170 215 C 160 300 192 357 300 357 C 408 357 440 300 430 215 Z';
 /** A taller forehead, for hair that is swept off it. */
 const FOREHEAD =
   'M 170 240 C 148 160 220 122 300 122 C 380 122 452 160 430 240 C 440 302 408 357 300 357 C 192 357 160 302 170 240 Z';
+/** Fine lines on her skin: darker than it, or lighter if it is nearly black. */
+const nearlyBlack = (skin: string) => [1, 3, 5].reduce((sum, i) => sum + parseInt(skin.slice(i, i + 2), 16), 0) < 240;
+const crease = (skin: string, amount: number) => (nearlyBlack(skin) ? lt(skin, 0.35) : dk(skin, amount));
+
 export const ears = (skin: string) =>
   both(
     P(
@@ -82,7 +86,7 @@ export const ears = (skin: string) =>
       skin,
       F('M 188 250 L 166 262 C 176 290 164 306 160 322 L 200 322 Z', dk(skin, 0.12)),
       4.5,
-    ) + L('M 172 274 C 156 266 150 284 164 296', dk(skin, 0.4), 3.5),
+    ) + L('M 172 274 C 156 266 150 284 164 296', crease(skin, 0.4), 3.5),
   );
 
 const WHITE =
@@ -146,14 +150,19 @@ export interface FaceLook {
 }
 
 const BLUSH = '#E8604F';
-const cheeks = (blush = BLUSH) => `<g opacity=".55">${both(ellipse(229, 336, 25, 10, blush))}</g>`;
+/** Rosy cheeks. Coral goes muddy on green or blue skin, so there they are pink and stronger. */
+const cheeks = (skin: string, blush = BLUSH) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(skin.slice(i, i + 2), 16));
+  const cool = Math.max(g, b) > r;
+  return `<g opacity="${cool ? 0.8 : 0.55}">${both(ellipse(229, 336, 25, 10, cool && blush === BLUSH ? '#F58BB0' : blush))}</g>`;
+};
 const features = (skin: string, eyes: string, { mouth = 'smile', lip, happy, under = '', over = '' }: FaceLook) =>
-  L('M 295 311 Q 300 306 305 311', dk(skin, 0.42), 3.5) +
+  L('M 295 311 Q 300 306 305 311', crease(skin, 0.42), 3.5) +
   (happy
     ? GRIN
     : lip
       ? F('M 288 332 Q 294 325 300 329 Q 306 325 312 332 Q 300 346 288 332 Z', lip)
-      : L(MOUTH[mouth], '#7A2F2C', 4)) +
+      : L(MOUTH[mouth], nearlyBlack(skin) ? '#F2A9A0' : '#7A2F2C', 4)) +
   under +
   eyes +
   over;
@@ -163,12 +172,12 @@ export const face = (skin: string, eyes: string, open: boolean, look: FaceLook =
     open ? FOREHEAD : FACE,
     skin,
     (open ? '' : F('M 160 200 H 440 V 254 H 160 Z', dk(skin, 0.16))) +
-      cheeks(look.blush) +
+      cheeks(skin, look.blush) +
       (look.freckles
-        ? both(ellipse(284, 303, 2.2, 2.2, dk(skin, 0.42)) + ellipse(290, 297, 2.2, 2.2, dk(skin, 0.42)))
+        ? both(ellipse(284, 303, 2.2, 2.2, crease(skin, 0.42)) + ellipse(290, 297, 2.2, 2.2, crease(skin, 0.42)))
         : ''),
   ) + features(skin, look.happy ? both(JOY) : eye(eyes) + flip(eye(eyes, true)), look);
 
 /** Makeup up close, on skin that fills the frame, with her eyes shut to show it off. */
 export const closeUp = (skin: string, look: FaceLook = {}) =>
-  F('M 0 0 H 600 V 600 H 0 Z', skin) + cheeks(look.blush) + features(skin, both(LID), look);
+  F('M 0 0 H 600 V 600 H 0 Z', skin) + cheeks(skin, look.blush) + features(skin, both(LID), look);

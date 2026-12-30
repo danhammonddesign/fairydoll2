@@ -9,11 +9,11 @@ import { ACCESSORIES } from './accessories';
 import { MAKEUP } from './makeup';
 import { SHOES } from './shoes';
 import { HAIR_STYLES } from '../art/hair';
-import { EYE_COLORS, HAIR_COLORS, NATURAL, renewColor } from './looks';
+import { EYE_COLORS, HAIR_COLORS, NATURAL, SKIN_COLORS, renewColor } from './looks';
 import { SCENES } from './scenes';
 import { THEMES } from './themes';
 
-export { HAIR_COLORS, DOLLS, HATS, SHIRTS, PANTS, DRESSES, ACCESSORIES, MAKEUP, SHOES, THEMES };
+export { HAIR_COLORS, SKIN_COLORS, DOLLS, HATS, SHIRTS, PANTS, DRESSES, ACCESSORIES, MAKEUP, SHOES, THEMES };
 export { themeOf } from './themes';
 
 export interface Category {
@@ -35,8 +35,6 @@ export const CATEGORIES: Category[] = [
   { id: 'hair', label: 'Hair', items: HAIR_ITEMS, frame: '70 20 460 500' },
   { id: 'eyes', label: 'Eyes', items: EYE_COLORS, frame: '190 236 220 94' },
   { id: 'costume', label: 'Costumes', items: COSTUME_ITEMS, frame: STAGE },
-  // The closet's items are the player's own looks, so the app fills them in.
-  { id: 'closet', label: 'Closet', items: [], frame: PICTURE },
   { id: 'scene', label: 'Places', items: SCENE_ITEMS, frame: PICTURE },
   { id: 'hat', label: 'Hats', items: HATS, frame: '80 -20 440 390' },
   { id: 'dress', label: 'Dresses', items: DRESSES, frame: '128 363 344 224' },
@@ -70,8 +68,8 @@ export function findItem(cat: WearableId, id: string): Item | undefined {
 
 // ------------------------------------------------------------------- colours
 
-/** Where a chosen colour is kept: per item, or per doll for hair and eyes. */
-export const paintKey = (cat: WearableId | 'hair' | 'eyes', id: string) => `${cat}:${id}`;
+/** Where a chosen colour is kept: per item, or per doll for skin, hair and eyes. */
+export const paintKey = (cat: WearableId | 'skin' | 'hair' | 'eyes', id: string) => `${cat}:${id}`;
 
 /** The colour the player painted this item, if any. */
 export const paintOf = (o: Outfit, cat: WearableId): string | undefined => o.paints[paintKey(cat, o[cat])];
@@ -87,11 +85,12 @@ function withPaint(o: Outfit, key: string, color: string | null): Outfit {
 export const paintItem = (o: Outfit, cat: WearableId, color: string | null) =>
   withPaint(o, paintKey(cat, o[cat]), color);
 
-/** Dye her hair, or pass null for her own colour. */
-export const paintHair = (o: Outfit, color: string | null) => withPaint(o, paintKey('hair', o.doll), color);
+/** Colour the doll's skin or hair, or pass null for her own. */
+export const paintDoll = (o: Outfit, part: 'skin' | 'hair', color: string | null) =>
+  withPaint(o, paintKey(part, o.doll), color);
 
-/** The hair colour the player gave her, if any. */
-export const hairPaintOf = (o: Outfit): string | undefined => o.paints[paintKey('hair', o.doll)];
+/** The skin or hair colour the player gave her, if any. */
+export const dollPaintOf = (o: Outfit, part: 'skin' | 'hair'): string | undefined => o.paints[paintKey(part, o.doll)];
 
 /** Give this doll a hairstyle. Her own is simply left out. */
 function withHairdo(o: Outfit, style: HairStyleId): Outfit {
@@ -101,12 +100,14 @@ function withHairdo(o: Outfit, style: HairStyleId): Outfit {
   return { ...o, hairdos };
 }
 
-/** The doll, wearing whatever hair and eye colour the player gave her. */
-export function dollOf(o: Outfit): Doll & { naturalHair: string } {
+/** The doll, in whatever skin, hair and eye colour the player gave her. */
+export function dollOf(o: Outfit): Doll & { naturalHair: string; naturalSkin: string } {
   const doll = DOLLS.find((d) => d.id === o.doll) ?? DOLLS[0];
   return {
     ...doll,
     naturalHair: doll.hair,
+    naturalSkin: doll.skin,
+    skin: o.paints[paintKey('skin', doll.id)] ?? doll.skin,
     hairStyle: o.hairdos[doll.id] ?? doll.hairStyle,
     hair: o.paints[paintKey('hair', doll.id)] ?? doll.hair,
     eye: o.paints[paintKey('eyes', doll.id)] ?? doll.eye,
@@ -155,7 +156,7 @@ export function applyItem(o: Outfit, cat: CategoryId, id: string): Outfit {
 }
 
 /** Which option in a category is ticked. */
-export function selectedId(o: Outfit, cat: Exclude<CategoryId, 'closet'>): string | undefined {
+export function selectedId(o: Outfit, cat: CategoryId): string | undefined {
   if (cat === 'hair') return dollOf(o).hairStyle;
   if (cat === 'eyes') return o.paints[paintKey(cat, o.doll)] ?? NATURAL;
   if (cat === 'costume') {
@@ -213,6 +214,7 @@ export const CLOSET_SIZE = 30;
 export function lookFrom(o: Outfit): Outfit {
   const paints: Outfit['paints'] = {};
   const keys = [
+    paintKey('skin', o.doll),
     paintKey('hair', o.doll),
     paintKey('eyes', o.doll),
     ...WEARABLES.filter((cat) => o[cat] !== 'none').map((cat) => paintKey(cat, o[cat])),
@@ -229,7 +231,7 @@ export const sameLook = (a: Outfit, b: Outfit) => JSON.stringify(lookFrom(a)) ==
 /** Put a saved look back on, exactly as it was, keeping other painted colours. */
 export function wearLook(current: Outfit, look: Outfit): Outfit {
   const paints = { ...current.paints };
-  for (const key of ['hair', 'eyes'] as const) delete paints[paintKey(key, look.doll)];
+  for (const key of ['skin', 'hair', 'eyes'] as const) delete paints[paintKey(key, look.doll)];
   for (const cat of WEARABLES) delete paints[paintKey(cat, look[cat])];
   const hairdos = { ...current.hairdos };
   delete hairdos[look.doll];

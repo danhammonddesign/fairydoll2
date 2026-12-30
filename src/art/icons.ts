@@ -81,16 +81,6 @@ export const TAB_ICONS = {
     pair(F('M 17 17 L 28 23 L 18 32 Z', C.pink)) +
     F('M 45 30 H 55 L 50 36 Z', C.pink) +
     pair(L('M 30 29 Q 34 33 38 29', '#FFF6EA', 4)),
-  closet:
-    L('M 24 88 V 95 M 76 88 V 95', INK, 11) +
-    p(
-      'M 14 20 Q 14 10 24 10 H 76 Q 86 10 86 20 V 88 H 14 Z',
-      '#C98F68',
-      F('M 68 0 H 100 V 100 H 68 Z', dk('#C98F68', 0.15)),
-    ) +
-    L('M 50 10 V 88', INK, W) +
-    pair(at(31.5, 42, 1.15, F(HEART, '#FFF6EA'))) +
-    L('M 42 60 V 67 M 58 60 V 67', INK, 6),
   scene:
     p('M 10 44 H 36 V 94 H 10 Z M 64 44 H 90 V 94 H 64 Z', '#8DB5AE') +
     p('M 30 58 H 38 V 50 H 46 V 58 H 54 V 50 H 62 V 58 H 70 V 94 H 30 Z', lt('#8DB5AE', 0.25)) +
@@ -164,15 +154,41 @@ export const TAB_ICONS = {
 const waves = 'M 68 36 Q 78 50 68 64 M 80 24 Q 96 50 80 76';
 const speaker = p('M 10 38 H 26 L 50 16 V 84 L 26 62 H 10 Z', C.gold, F('M 0 56 H 60 V 100 H 0 Z', dk(C.gold, 0.15)));
 
-const HANGER = 'M 38 28 A 13 13 0 1 1 57 38 Q 50 42 50 50 L 88 74 Q 92 82 84 84 H 16 Q 8 82 12 74 L 50 50';
-
 /** The round buttons, and little pictures for messages. */
 export const BUTTON_ICONS = {
   undo:
     L('M 36 14 L 14 36 L 36 58 M 14 36 H 58 A 24 24 0 0 1 58 84 H 34', INK, 24) +
     L('M 36 14 L 14 36 L 36 58 M 14 36 H 58 A 24 24 0 0 1 58 84 H 34', C.pink, 11),
   // An empty hanger: nothing on.
-  reset: L(HANGER, INK, 22) + L(HANGER, C.coral, 9),
+  closet:
+    L('M 24 88 V 95 M 76 88 V 95', INK, 11) +
+    p(
+      'M 14 20 Q 14 10 24 10 H 76 Q 86 10 86 20 V 88 H 14 Z',
+      '#C98F68',
+      F('M 68 0 H 100 V 100 H 68 Z', dk('#C98F68', 0.15)),
+    ) +
+    L('M 50 10 V 88', INK, W) +
+    pair(at(31.5, 42, 1.15, F(HEART, '#FFF6EA'))) +
+    L('M 42 60 V 67 M 58 60 V 67', INK, 6),
+  // An eraser, with the line it has just rubbed out.
+  reset:
+    L('M 8 90 H 26 M 74 90 H 92', INK, 7) +
+    at(
+      50,
+      48,
+      1,
+      p(
+        'M -36 -20 H 34 Q 42 -20 42 -12 V 12 Q 42 20 34 20 H -36 Q -46 20 -46 10 V -10 Q -46 -20 -36 -20 Z',
+        C.pink,
+        F('M -50 8 H 50 V 24 H -50 Z', dk(C.pink, 0.16)),
+      ) +
+        p(
+          'M -8 -20 H 34 Q 42 -20 42 -12 V 12 Q 42 20 34 20 H -8 Z',
+          '#6E9CC4',
+          F('M -8 8 H 50 V 24 H -8 Z', dk('#6E9CC4', 0.2)) + F('M 6 -30 H 14 V 30 H 6 Z', '#FFF6EA'),
+        ),
+      -42,
+    ),
   soundOn: speaker + L(waves, INK, 8),
   soundOff: speaker + L('M 64 36 L 92 64 M 92 36 L 64 64', INK, 17) + L('M 64 36 L 92 64 M 92 36 L 64 64', C.coral, 7),
   dice:

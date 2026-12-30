@@ -6,7 +6,7 @@ import type { HAIR_STYLES, HatFit } from './art/hair';
 export type WearableId = 'hat' | 'shirt' | 'pants' | 'dress' | 'accessory' | 'makeup' | 'shoes';
 
 /** Every tab in the tray. */
-export type CategoryId = WearableId | 'doll' | 'hair' | 'eyes' | 'costume' | 'closet' | 'scene';
+export type CategoryId = WearableId | 'doll' | 'hair' | 'eyes' | 'costume' | 'scene';
 
 /** Everything a drawing function is allowed to know about the doll. */
 export interface DrawCtx {

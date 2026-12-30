@@ -44,6 +44,43 @@ export const EYE_COLORS = [
   ]),
 ];
 
+/** Skin for any doll: every colour of the rainbow, then the everyday ones. */
+export const SKIN_COLORS = [
+  { name: 'Bubblegum', color: '#F7A1C4' },
+  { name: 'Hot Pink', color: '#EE5C9A' },
+  { name: 'Red', color: '#E0504F' },
+  { name: 'Coral', color: '#F58A72' },
+  { name: 'Orange', color: '#F59A45' },
+  { name: 'Yellow', color: '#F9D65C' },
+  { name: 'Lemon', color: '#FBEE9C' },
+  { name: 'Lime', color: '#BFDD62' },
+  { name: 'Green', color: '#7CC36A' },
+  { name: 'Forest', color: '#4F8F5F' },
+  { name: 'Mint', color: '#A9E2C6' },
+  { name: 'Teal', color: '#4DB6AC' },
+  { name: 'Aqua', color: '#8FDDE6' },
+  { name: 'Sky', color: '#86C5F0' },
+  { name: 'Blue', color: '#4F8FDB' },
+  { name: 'Midnight', color: '#3A3F70' },
+  { name: 'Periwinkle', color: '#A3AEF0' },
+  { name: 'Lavender', color: '#CDB4EE' },
+  { name: 'Purple', color: '#9A6BD0' },
+  { name: 'Grape', color: '#6E4A9C' },
+  { name: 'Magenta', color: '#D05FC0' },
+  { name: 'White', color: '#FDF8F5' },
+  { name: 'Silver', color: '#C3C8D2' },
+  { name: 'Grey', color: '#8E929E' },
+  { name: 'Black', color: '#463F43' },
+  { name: 'Porcelain', color: '#FFE3D6' },
+  { name: 'Peach', color: '#FBCBA2' },
+  { name: 'Honey', color: '#F1B78F' },
+  { name: 'Caramel', color: '#E2A878' },
+  { name: 'Toffee', color: '#CC8A60' },
+  { name: 'Chestnut', color: '#A9694B' },
+  { name: 'Cocoa', color: '#8A5139' },
+  { name: 'Espresso', color: '#5E3A2A' },
+];
+
 /**
  * The colours these replaced, in the same order. Looks saved before the game was
  * redrawn are put back on in the new version of the same colour.
@@ -63,6 +100,7 @@ const RETIRED_PAINT =
 
 /** Today's version of a saved colour. `key` is the outfit's paint key. */
 export function renewColor(key: string, color: string): string {
+  if (key.startsWith('skin:')) return color;
   const c = color.toUpperCase();
   if (key.startsWith('hair:') || key.startsWith('eyes:')) {
     const [list, old] = RETIRED[key.startsWith('hair:') ? 0 : 1];

@@ -4,7 +4,7 @@ import { DollSvg } from './components/DollSvg';
 import { Icon } from './components/Icon';
 import { ItemSvg } from './components/ItemSvg';
 import { SceneSvg } from './components/SceneSvg';
-import { CATEGORIES, DEFAULT_OUTFIT, DOLLS, HATS, PANTS, SHIRTS, THEMES, applyItem, dollOf } from './data';
+import { CATEGORIES, DEFAULT_OUTFIT, DOLLS, HATS, PANTS, SHIRTS, SKIN_COLORS, THEMES, applyItem, dollOf } from './data';
 import type { Outfit } from './types';
 
 const BARE: Outfit = {
@@ -60,7 +60,19 @@ export default function Showcase() {
         )}
       </section>
 
-      {CATEGORIES.filter((c) => c.id !== 'closet' && c.id !== 'scene').map((c) => (
+      <Sheet
+        id="skins"
+        looks={SKIN_COLORS.map((s, i) => [
+          s.name,
+          {
+            ...BARE,
+            shirt: i % 3 ? 'none' : 'cat',
+            doll: DOLLS[i % 16].id,
+            paints: { [`skin:${DOLLS[i % 16].id}`]: s.color },
+          },
+        ])}
+      />
+      {CATEGORIES.filter((c) => c.id !== 'scene').map((c) => (
         <div key={c.id}>
           <Sheet id={c.id} looks={c.items.map((item) => [item.name, applyItem(BARE, c.id, item.id)])} />
           <section id={`${c.id}-buttons`} className="flex flex-wrap gap-2 bg-white p-3">

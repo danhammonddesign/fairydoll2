@@ -8,7 +8,6 @@ import type { CategoryId } from '../types';
 const SPOTS: Record<CategoryId, { y: number; r: number; stars?: number }> = {
   doll: { y: 340, r: 300, stars: 16 },
   costume: { y: 340, r: 300, stars: 16 },
-  closet: { y: 340, r: 300, stars: 16 },
   scene: { y: 340, r: 300, stars: 16 },
   hair: { y: 250, r: 270 },
   eyes: { y: 362, r: 210 },

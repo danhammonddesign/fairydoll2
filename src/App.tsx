@@ -13,15 +13,16 @@ import {
   CATEGORIES,
   CLOSET_SIZE,
   HAIR_COLORS,
+  SKIN_COLORS,
   applyItem,
   dollOf,
+  dollPaintOf,
   findItem,
-  hairPaintOf,
   isWearable,
   loadCloset,
   loadOutfit,
   lookFrom,
-  paintHair,
+  paintDoll,
   paintItem,
   paintOf,
   randomOutfit,
@@ -42,11 +43,11 @@ import { play, setSound, soundOn } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
 /** The round buttons in the top corners. */
-const CORNER =
-  'tap grid h-12 w-12 place-items-center rounded-full bg-white/90 shadow-lg ring-2 ring-pink-200 tablet:h-16 tablet:w-16';
+const CORNER = 'corner tap grid place-items-center rounded-full shadow-lg ring-2';
+const CORNER_PLAIN = `${CORNER} bg-white/90 ring-pink-200`;
 /** Effects drawn over the doll, at the same size as her. */
 const OVER_DOLL = 'pointer-events-none absolute inset-0 h-full w-full p-3 roomy:p-6 tablet:p-6';
-const CORNER_ICON = 'h-7 w-7 tablet:h-10 tablet:w-10';
+const CORNER_ICON = 'h-[60%] w-[60%]';
 
 /** How long the cheer in index.css takes, confetti and all. */
 const PARTY_MS = 2600;
@@ -60,6 +61,8 @@ export default function App() {
   /** What she's wearing, and the looks before it for Undo. */
   const [{ outfit, past }, setGame] = useState(() => ({ outfit: loadOutfit(), past: [] as Outfit[] }));
   const [active, setActive] = useState<CategoryId>('doll');
+  /** The closet opens over whichever tab was last used. */
+  const [closetOpen, setClosetOpen] = useState(false);
   const [cheer, setCheer] = useState<{ text: string; icon: keyof typeof BUTTON_ICONS } | null>(null);
   /** The latest burst of stars; a new id plays it again. */
   const [burst, setBurst] = useState<{ id: number; at: CategoryId } | null>(null);
@@ -76,7 +79,7 @@ export default function App() {
   const cheerTimer = useRef<number | undefined>(undefined);
 
   const category = CATEGORIES.find((c) => c.id === active)!;
-  const chosenId = active === 'closet' ? undefined : selectedId(outfit, active);
+  const chosenId = selectedId(outfit, active);
 
   /** The worn item in this tab, if it is something that can be repainted. */
   const worn = isWearable(active) && outfit[active] !== 'none' ? findItem(active, outfit[active]) : undefined;
@@ -95,7 +98,7 @@ export default function App() {
     const o = on.getBoundingClientRect();
     tray.scrollLeft += o.left + o.width / 2 - (t.left + t.width / 2);
     tray.scrollTop += o.top + o.height / 2 - (t.top + t.height / 2);
-  }, [active, rolls]);
+  }, [active, closetOpen, rolls]);
 
   /** Every change goes through here, so that all of them can be undone. */
   function change(next: Outfit, at: CategoryId, sound: Parameters<typeof play>[0]) {
@@ -127,7 +130,8 @@ export default function App() {
   }
 
   function repaint(color: string | null) {
-    if (active === 'hair') change(paintHair(outfit, color), active, 'paint');
+    if (active === 'doll') change(paintDoll(outfit, 'skin', color), active, 'paint');
+    else if (active === 'hair') change(paintDoll(outfit, 'hair', color), active, 'paint');
     else if (isWearable(active)) change(paintItem(outfit, active, color), active, 'paint');
   }
 
@@ -196,12 +200,12 @@ export default function App() {
 
   // Tabs without a paint row use that space for bigger pictures, so the tray
   // is the same height everywhere and the doll never jumps.
-  const tall = !isWearable(active) && active !== 'hair';
+  const tall = !isWearable(active) && active !== 'doll' && active !== 'hair';
 
   return (
     <div className="h-[100dvh] w-full flex flex-col side:flex-row bg-[#F7E3DD] overflow-hidden">
       {/* ---------------------------------------------------------------- stage */}
-      <main className="relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-[#F2D3CE]">
+      <main className="@container relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-[#F2D3CE]">
         <SceneSvg
           ref={sceneRef}
           scene={outfit.scene}
@@ -213,7 +217,7 @@ export default function App() {
             onClick={undo}
             disabled={!past.length}
             aria-label="Undo"
-            className={`${CORNER} transition-opacity disabled:opacity-40`}
+            className={`${CORNER_PLAIN} transition-opacity disabled:opacity-40`}
           >
             <Icon art={BUTTON_ICONS.undo} className={CORNER_ICON} />
           </button>
@@ -221,20 +225,31 @@ export default function App() {
             onClick={reset}
             disabled={bare}
             aria-label="Reset: take everything off"
-            className={`${CORNER} transition-opacity disabled:opacity-40`}
+            className={`${CORNER_PLAIN} transition-opacity disabled:opacity-40`}
           >
             <Icon art={BUTTON_ICONS.reset} className={CORNER_ICON} />
           </button>
-          <button onClick={toggleSound} aria-label="Sound" aria-pressed={loud} className={CORNER}>
+          <button onClick={toggleSound} aria-label="Sound" aria-pressed={loud} className={CORNER_PLAIN}>
             <Icon art={loud ? BUTTON_ICONS.soundOn : BUTTON_ICONS.soundOff} className={CORNER_ICON} />
           </button>
         </div>
 
         <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex gap-2 side:gap-1 roomy:gap-2">
-          <button onClick={surprise} aria-label="Surprise me with a random outfit" className={CORNER}>
+          <button onClick={surprise} aria-label="Surprise me with a random outfit" className={CORNER_PLAIN}>
             <Icon art={BUTTON_ICONS.dice} className={CORNER_ICON} />
           </button>
-          <button onClick={save} aria-label="Save a picture of your doll" className={CORNER}>
+          <button
+            onClick={() => {
+              play('tap');
+              setClosetOpen(!closetOpen);
+            }}
+            aria-label="Closet"
+            aria-pressed={closetOpen}
+            className={`${CORNER} ${closetOpen ? 'bg-pink-300 ring-pink-500' : 'bg-white/90 ring-pink-200'}`}
+          >
+            <Icon art={BUTTON_ICONS.closet} className={CORNER_ICON} />
+          </button>
+          <button onClick={save} aria-label="Save a picture of your doll" className={CORNER_PLAIN}>
             <Icon art={BUTTON_ICONS.save} className={CORNER_ICON} />
           </button>
         </div>
@@ -266,9 +281,9 @@ export default function App() {
       {/* ----------------------------------------------------------------- tray */}
       <section className="shrink-0 side:w-[min(440px,50vw)] side:h-full bg-[#FCF6EF] shadow-[0_-8px_24px_rgba(150,90,80,0.18)] side:shadow-[-8px_0_24px_rgba(150,90,80,0.15)] flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] side:pr-[max(0.75rem,env(safe-area-inset-right))]">
         {/* categories */}
-        <div className="no-bar flex gap-2 shrink-0 overflow-x-auto roomy:grid roomy:grid-cols-7 roomy:gap-1.5 roomy:overflow-visible">
+        <div className="no-bar flex gap-2 shrink-0 overflow-x-auto roomy:grid roomy:grid-cols-6 roomy:gap-1.5 roomy:overflow-visible">
           {CATEGORIES.map((c) => {
-            const on = c.id === active;
+            const on = !closetOpen && c.id === active;
             return (
               <button
                 key={c.id}
@@ -276,6 +291,7 @@ export default function App() {
                 onClick={(e) => {
                   play('tap');
                   setActive(c.id);
+                  setClosetOpen(false);
                   // Swiped-past tabs pull themselves back into view when tapped.
                   e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                 }}
@@ -293,16 +309,26 @@ export default function App() {
         </div>
 
         {/* colours */}
-        {active === 'hair' && (
+        {!closetOpen && active === 'doll' && (
+          <Dots
+            key={outfit.doll}
+            label="Skin colour"
+            colors={SKIN_COLORS}
+            own={doll.naturalSkin}
+            value={dollPaintOf(outfit, 'skin') ?? null}
+            onPick={repaint}
+          />
+        )}
+        {!closetOpen && active === 'hair' && (
           <Dots
             label="Hair colour"
             colors={HAIR_COLORS}
             own={doll.hairStyle === 'rainbow' ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : doll.naturalHair}
-            value={hairPaintOf(outfit) ?? null}
+            value={dollPaintOf(outfit, 'hair') ?? null}
             onPick={repaint}
           />
         )}
-        {isWearable(active) && (
+        {!closetOpen && isWearable(active) && (
           <Dots
             label="Colour"
             colors={PAINTS}
@@ -315,16 +341,16 @@ export default function App() {
 
         {/* options */}
         <div
-          key={active}
+          key={closetOpen ? 'closet' : active}
           ref={optionsRef}
           className="no-bar tiles flex gap-2 overflow-x-auto py-1 side:grid side:min-h-0 side:auto-rows-min side:content-start side:gap-3 side:flex-1 side:overflow-y-auto"
         >
-          {active === 'closet' ? (
+          {closetOpen ? (
             <Closet
               looks={closet}
               outfit={outfit}
               onKeep={keepLook}
-              onWear={(look) => change(wearLook(outfit, look), 'closet', 'sparkle')}
+              onWear={(look) => change(wearLook(outfit, look), 'costume', 'sparkle')}
               onThrowAway={(index) => {
                 play('takeOff');
                 setCloset(closet.filter((_, i) => i !== index));
@@ -347,7 +373,7 @@ export default function App() {
                   <DollSvg
                     outfit={active === 'doll' ? takeAllOff(previews[i]) : previews[i]}
                     viewBox={category.frame}
-                    className={`w-full ${active === 'costume' ? 'pic-body' : 'pic-tall'}`}
+                    className={`w-full ${active === 'costume' ? 'pic-body' : 'pic'}`}
                   />
                 ) : (
                   <ItemSvg
