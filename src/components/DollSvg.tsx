@@ -15,6 +15,7 @@ import {
   shorts,
   vest,
 } from '../art/body';
+import { eyes } from '../art/eyes';
 import { arms, cheer } from '../art/garments';
 import { both, limb } from '../art/ink';
 import { HAIR_STYLES, locks, tuck, type HairStyle } from '../art/hair';
@@ -64,7 +65,10 @@ function layers(outfit: Outfit, happy = false): string[] {
       art('shirt');
 
   const head = [
-    HEAD(ears(skin) + face(skin, doll.eye, !!style.open, { freckles: doll.freckles, ...makeup, happy })),
+    HEAD(
+      ears(skin) +
+        face(skin, eyes(doll.eye, doll.eyeStyle), !!style.open, { freckles: doll.freckles, ...makeup, happy }),
+    ),
     HEAD(
       tuck(style.front(hair, skin, own), hat?.fit) +
         // A hood is pulled on over the strands by her ears.

@@ -24,7 +24,7 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | --- | --- |
 | 👧 Doll | 16 characters, and dots above them for 33 skin colours, from bubblegum to midnight to cocoa, + her own |
 | 💇‍♀️ Hair | 16 hairstyles for any doll, and dots above them for 14 hair colours + her own |
-| 👀 Eyes | 14 eye colours + her own |
+| 👀 Eyes | 15 kinds, each with its own pupils and lashes — sparkle, cat, snake, evil, angel… — and dots above them for 19 colours + her own |
 | 👸 Costumes | All 16, each putting on the whole matching set in one tap |
 | 🏰 Places | 18 moving backgrounds — castle, rolling waves, snowfall, a night city, an erupting volcano… |
 | 👑 Hats | 16 + "no hat" — one per costume |
@@ -44,7 +44,7 @@ The **eraser** takes everything off, leaving the doll, her colours, her hair and
 The **closet**, next to the disk, keeps up to 30 looks to put back on or throw away.
 
 Every piece remembers the colour it was painted, each doll remembers her own
-hairstyle and skin, hair and eye colour, and the outfit and closet are kept in the browser's
+hairstyle, eyes and skin, hair and eye colour, and the outfit and closet are kept in the browser's
 `localStorage` for next time, on that device only. The first dot in the paint row (↺) puts an item's
 original colour back. The arrow in the
 top-left corner takes back up to the last 50 changes.

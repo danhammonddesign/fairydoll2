@@ -1,4 +1,5 @@
 import { STAGE } from './art/body';
+import { EYE_STYLES, type EyeStyleId } from './art/eyes';
 import { BUTTON_ICONS, TAB_ICONS, THEME_ICONS } from './art/icons';
 import { DollSvg } from './components/DollSvg';
 import { Icon } from './components/Icon';
@@ -70,6 +71,14 @@ export default function Showcase() {
             doll: DOLLS[i % 16].id,
             paints: { [`skin:${DOLLS[i % 16].id}`]: s.color },
           },
+        ])}
+      />
+      <Sheet
+        id="eyes-on"
+        viewBox="100 140 400 330"
+        looks={Object.entries(EYE_STYLES).map(([id, { name }], i) => [
+          name,
+          { ...BARE, doll: DOLLS[i % 16].id, eyeStyles: { [DOLLS[i % 16].id]: id as EyeStyleId } },
         ])}
       />
       {CATEGORIES.filter((c) => c.id !== 'scene').map((c) => (

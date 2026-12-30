@@ -11,6 +11,7 @@ import { Tile } from './components/Tile';
 import {
   CATEGORIES,
   CLOSET_SIZE,
+  EYE_COLORS,
   HAIR_COLORS,
   SKIN_COLORS,
   applyItem,
@@ -32,6 +33,8 @@ import {
   takeAllOff,
   themeOf,
   wearLook,
+  type DollLook,
+  type DollPart,
 } from './data';
 import { PALETTE, RAINBOW } from './art/palette';
 import { GRAIN } from './art/grain';
@@ -53,6 +56,21 @@ const PARTY_MS = 2600;
 const UNDO_STEPS = 50;
 
 const PAINTS = PALETTE.map((color) => ({ name: color, color }));
+
+/** Tabs whose dots colour the doll herself. */
+const PART_OF: Partial<Record<CategoryId, DollPart>> = { doll: 'skin', hair: 'hair', eyes: 'eyes' };
+const DOLL_COLORS = {
+  skin: { label: 'Skin colour', colors: SKIN_COLORS },
+  hair: { label: 'Hair colour', colors: HAIR_COLORS },
+  eyes: { label: 'Eye colour', colors: EYE_COLORS },
+};
+
+/** What the first dot shows: the colour she came with. */
+function ownColor(part: DollPart, doll: DollLook): string {
+  if (part === 'skin') return doll.naturalSkin;
+  if (part === 'eyes') return doll.naturalEye;
+  return doll.hairStyle === 'rainbow' ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : doll.naturalHair;
+}
 
 export default function App() {
   /** What she's wearing, and the looks before it for Undo. */
@@ -79,6 +97,7 @@ export default function App() {
   /** The worn item in this tab, if it is something that can be repainted. */
   const worn = isWearable(active) && outfit[active] !== 'none' ? findItem(active, outfit[active]) : undefined;
   const doll = dollOf(outfit);
+  const part = PART_OF[active];
   const bare = sameLook(outfit, takeAllOff(outfit));
 
   useEffect(() => saveOutfit(outfit), [outfit]);
@@ -125,8 +144,7 @@ export default function App() {
   }
 
   function repaint(color: string | null) {
-    if (active === 'doll') change(paintDoll(outfit, 'skin', color), active, 'paint');
-    else if (active === 'hair') change(paintDoll(outfit, 'hair', color), active, 'paint');
+    if (part) change(paintDoll(outfit, part, color), active, 'paint');
     else if (isWearable(active)) change(paintItem(outfit, active, color), active, 'paint');
   }
 
@@ -182,7 +200,7 @@ export default function App() {
 
   // Tabs without a paint row use that space for bigger pictures, so the tray
   // is the same height everywhere and the doll never jumps.
-  const tall = !isWearable(active) && active !== 'doll' && active !== 'hair';
+  const tall = !isWearable(active) && !part;
 
   return (
     <div className="h-[100dvh] w-full flex flex-col side:flex-row bg-[#F7E3DD] overflow-hidden">
@@ -289,22 +307,12 @@ export default function App() {
         </div>
 
         {/* colours */}
-        {!closetOpen && active === 'doll' && (
+        {!closetOpen && part && (
           <Dots
-            key={outfit.doll}
-            label="Skin colour"
-            colors={SKIN_COLORS}
-            own={doll.naturalSkin}
-            value={dollPaintOf(outfit, 'skin') ?? null}
-            onPick={repaint}
-          />
-        )}
-        {!closetOpen && active === 'hair' && (
-          <Dots
-            label="Hair colour"
-            colors={HAIR_COLORS}
-            own={doll.hairStyle === 'rainbow' ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : doll.naturalHair}
-            value={dollPaintOf(outfit, 'hair') ?? null}
+            key={`${active}-${outfit.doll}`}
+            {...DOLL_COLORS[part]}
+            own={ownColor(part, doll)}
+            value={dollPaintOf(outfit, part) ?? null}
             onPick={repaint}
           />
         )}

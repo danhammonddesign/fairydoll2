@@ -1,5 +1,6 @@
 import { C, INK, dk, lt } from './palette';
-import { F, L, P, at, both, circ, ellipse, fit, flip, idFor } from './ink';
+import { LID } from './eyes';
+import { F, L, P, at, both, ellipse, fit } from './ink';
 import { HEART } from './motifs';
 
 // ---------------------------------------------------------------------------
@@ -89,37 +90,6 @@ export const ears = (skin: string) =>
     ) + L('M 172 274 C 156 266 150 284 164 296', crease(skin, 0.4), 3.5),
   );
 
-const WHITE =
-  'M 194 284 C 194 262 212 250 238 250 C 264 250 279 266 278 288 C 276 311 258 323 236 323 C 211 323 195 306 194 284 Z';
-/** Her left eye shut. */
-export const LID = L(
-  'M 194 292 C 210 306 262 308 280 290 M 206 300 L 196 312 M 222 305 L 216 319 M 240 306 L 240 320',
-  INK,
-  7,
-);
-/**
- * Her left eye: dark at the top, fading to the eye colour. The `eye` group is
- * squashed flat to blink, and `lid` is what shows while it is shut (index.css).
- */
-export const eye = (color: string, mirror = false) => {
-  const fade = 'g' + idFor(color);
-  const clip = idFor(WHITE);
-  return (
-    `<g class="eye"><linearGradient id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset=".34" stop-color="#211B1C"/><stop offset="1" stop-color="${color}"/></linearGradient><clipPath id="${clip}"><path d="${WHITE}"/></clipPath>` +
-    F(WHITE, '#FFFBF4') +
-    `<g clip-path="url(#${clip})">${ellipse(238, 248, 60, 14, '#D9CFCB')}${F(circ(240, 284, 28, 34), `url(#${fade})`)}${F(circ(mirror ? 231 : 249, 273, 5.5, 6.5), '#FFFBF4')}</g>` +
-    L(WHITE, INK, 3) +
-    L('M 191 283 C 193 260 213 248 238 248 C 260 248 276 259 280 279', INK, 7) +
-    F(
-      'M 193 278 C 186 274 178 266 175 254 C 184 262 192 262 198 260 C 194 254 192 248 193 241 C 200 250 208 251 214 250 Z',
-      INK,
-    ) +
-    L('M 198 307 L 192 310 M 204 315 L 199 320', INK, 3) +
-    '</g>' +
-    `<g class="lid" opacity="0">${LID}</g>`
-  );
-};
-
 /** Her left eye squeezed shut with joy. */
 const JOY = L('M 200 300 C 208 262 266 262 276 300', INK, 9) + L('M 204 288 L 189 285 M 210 276 L 197 268', INK, 6);
 const GRIN = P(
@@ -167,6 +137,7 @@ const features = (skin: string, eyes: string, { mouth = 'smile', lip, happy, und
   eyes +
   over;
 
+/** Her face, with `eyes` already drawn. `open` is for hair with no fringe. */
 export const face = (skin: string, eyes: string, open: boolean, look: FaceLook = {}) =>
   P(
     open ? FOREHEAD : FACE,
@@ -176,7 +147,7 @@ export const face = (skin: string, eyes: string, open: boolean, look: FaceLook =
       (look.freckles
         ? both(ellipse(284, 303, 2.2, 2.2, crease(skin, 0.42)) + ellipse(290, 297, 2.2, 2.2, crease(skin, 0.42)))
         : ''),
-  ) + features(skin, look.happy ? both(JOY) : eye(eyes) + flip(eye(eyes, true)), look);
+  ) + features(skin, look.happy ? both(JOY) : eyes, look);
 
 /** Makeup up close, on skin that fills the frame, with her eyes shut to show it off. */
 export const closeUp = (skin: string, look: FaceLook = {}) =>

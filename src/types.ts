@@ -1,4 +1,5 @@
 import type { FaceLook, Legwear } from './art/body';
+import type { EyeStyleId } from './art/eyes';
 import type { HandSpot } from './art/garments';
 import type { HAIR_STYLES, HatFit } from './art/hair';
 
@@ -74,4 +75,6 @@ export interface Outfit extends Record<WearableId, string> {
   paints: Record<string, string>;
   /** Hairstyles the player chose, by doll. Anyone missing has her own. */
   hairdos: Record<string, HairStyleId>;
+  /** Eye styles the player chose, by doll. Everyone starts with the plain ones. */
+  eyeStyles: Record<string, EyeStyleId>;
 }

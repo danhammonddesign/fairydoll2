@@ -1,10 +1,11 @@
 import { memo } from 'react';
-import { BACK, BODY, bareleg, closeUp, eye } from '../art/body';
+import { BACK, BODY, bareleg, closeUp } from '../art/body';
+import { eyes } from '../art/eyes';
 import { HAIR_STYLES, locks, type HairStyle } from '../art/hair';
-import { at, circ, flip, L } from '../art/ink';
+import { at, circ, L } from '../art/ink';
 import { C, INK } from '../art/palette';
-import type { Category } from '../data';
-import type { Doll, Item } from '../types';
+import type { Category, DollLook } from '../data';
+import type { Item } from '../types';
 import { Art } from './Art';
 
 /** For "No Hat" and friends. */
@@ -12,7 +13,7 @@ const NOTHING = L(circ(50, 50, 30) + ' M 29 71 L 71 29', INK, 15) + L(circ(50, 5
 const NOTHING_FRAME = '-14 -14 128 128';
 
 /** Her hair, as a wig. */
-function wig({ hairStyle, hair, naturalHair }: Doll & { naturalHair: string }): string {
+function wig({ hairStyle, hair, naturalHair }: DollLook): string {
   const style: HairStyle = HAIR_STYLES[hairStyle];
   return (
     style.back(hair, undefined, naturalHair) +
@@ -26,14 +27,13 @@ function wig({ hairStyle, hair, naturalHair }: Doll & { naturalHair: string }): 
 const pairOf = (shoe: string) => at(74, -30, 1, shoe) + shoe;
 
 /** One thing from the wardrobe on its own, with nobody wearing it. */
-function pieceOf(cat: Category['id'], item: Item, color: string, doll: Doll & { naturalHair: string }): string {
+function pieceOf(cat: Category['id'], item: Item, color: string, doll: DollLook): string {
   const ctx = { color, skin: '' };
   switch (cat) {
     case 'hair':
       return wig(doll);
     case 'eyes':
-      // A little closer together than on her face, so they can be bigger.
-      return at(20, 0, 1, eye(doll.eye)) + at(-20, 0, 1, flip(eye(doll.eye, true)));
+      return eyes(doll.eye, doll.eyeStyle, 12);
     case 'makeup':
       return closeUp(doll.skin, item.face?.(color));
     case 'shoes':
@@ -50,7 +50,7 @@ interface Props {
   category: Category;
   item: Item;
   color: string;
-  doll: Doll & { naturalHair: string };
+  doll: DollLook;
   className?: string;
 }
 
