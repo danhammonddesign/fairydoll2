@@ -705,3 +705,375 @@ export const campfire = (x: number, y: number) =>
     P('M -20 8 L -14 -6 L 0 -10 L 16 -4 L 22 8 Z', '#8C6A62', '', 3) +
       at(0, -6, 1.1, move('swell', at(0, -10, 1, P(FLAME, C.gold, '', 2.6)), 0.4, x / 100, '--k:0.95,1.15')),
   );
+
+// -------------------------------------------------------------------- Japan
+
+/** A tall snowy mountain, its peak at 0,0. */
+export const fuji = (c: string) =>
+  F('M -34 0 Q 0 10 34 0 C 90 130 210 270 460 420 V 600 H -460 V 420 C -210 270 -90 130 -34 0 Z', c) +
+  F(
+    'M -34 0 Q 0 10 34 0 C 48 32 66 66 90 100 L 72 88 L 62 112 L 40 84 L 24 118 L 6 88 L -12 114 L -30 84 L -50 112 L -68 86 L -90 100 C -66 66 -48 32 -34 0 Z',
+    '#FFFDF6',
+  );
+/** The red and white tower. */
+export const redTower = (x: number, s: number, c = '#E4624F') =>
+  at(
+    x,
+    610,
+    s,
+    F(
+      'M -66 0 C -40 -110 -24 -210 -15 -350 H 15 C 24 -210 40 -110 66 0 H 38 C 30 -44 16 -66 0 -66 C -16 -66 -30 -44 -38 0 Z',
+      c,
+    ) +
+      L(
+        'M -46 -78 L 36 -134 M 46 -78 L -36 -134 M -30 -160 L 22 -206 M 30 -160 L -22 -206 M -18 -244 L 14 -290 M 18 -244 L -14 -290',
+        '#FFF1E2',
+        5,
+      ) +
+      F('M -46 -98 H 46 V -82 H -46 Z M -36 -236 H 36 V -206 H -36 Z M -20 -366 H 20 V -346 H -20 Z', '#FFF1E2') +
+      F('M -30 -226 H 30 V -216 H -30 Z', '#7F6FA8') +
+      L('M 0 -366 V -436', '#FFF1E2', 9) +
+      L('M 0 -388 V -404 M 0 -424 V -440', c, 9) +
+      move('light', F(circ(0, -448, 7), C.gold), 1.8, 0),
+  );
+/** Red posts and roofs that turn up at the corners. */
+export const pagoda = (x: number, s: number, roof = '#4F456F') =>
+  at(
+    x,
+    610,
+    s,
+    [0, 1, 2, 3]
+      .map((i) => {
+        const y = -i * 92;
+        const w = 52 - i * 7;
+        return (
+          F(`M ${-w} ${y} V ${y - 62} H ${w} V ${y} Z`, '#F7E3CC') +
+          F(
+            `M ${-w} ${y} V ${y - 62} h 9 V ${y} Z M ${w} ${y} V ${y - 62} h -9 V ${y} Z M ${-w} ${y} v -9 H ${w} v 9 Z`,
+            '#D9574C',
+          ) +
+          move(
+            'twinkle',
+            F(`M -14 ${y - 12} V ${y - 46} H 14 V ${y - 12} Z`, '#F9D27E'),
+            2 + i * 0.6,
+            i,
+            '--dim:0.55',
+          ) +
+          L(`M 0 ${y - 12} V ${y - 46} M -14 ${y - 29} H 14`, '#D9574C', 3) +
+          F(
+            `M ${-w - 42} ${y - 66} C ${-w - 18} ${y - 62} ${-w} ${y - 80} ${-w + 14} ${y - 98} H ${w - 14} C ${w} ${y - 80} ${w + 18} ${y - 62} ${w + 42} ${y - 66} Q ${w + 24} ${y - 48} ${w + 6} ${y - 52} H ${-w - 6} Q ${-w - 24} ${y - 48} ${-w - 42} ${y - 66} Z`,
+            roof,
+          )
+        );
+      })
+      .join('') +
+      L('M 0 -372 V -428', C.gold, 6) +
+      L('M -9 -388 H 9 M -7 -400 H 7 M -5 -412 H 5', C.gold, 5),
+  );
+/** A noodle shop's sign, reading "ramen" from top to bottom. */
+export const ramenSign = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    P('M -20 -76 H 20 V 78 H -20 Z', '#D9574C', '', 4) +
+      move(
+        'twinkle',
+        L('M -8 -64 H 8 M -11 -54 H 11 C 10 -44 2 -37 -7 -34', '#FFF1C9', 4.4) +
+          L('M 0 -22 V 0', '#FFF1C9', 4.4) +
+          L('M 9 10 C 6 22 -2 31 -11 36 M -8 18 L 10 33', '#FFF1C9', 4.4) +
+          L('M -10 48 L -3 53 M -9 69 C 2 66 9 58 11 48', '#FFF1C9', 4.4),
+        1.5,
+        0,
+        '--dim:0.45',
+      ),
+  );
+const BLOSSOM = 'M 0 -2 C -9 -8 -8 -17 -3 -18 L 0 -15 L 3 -18 C 8 -17 9 -8 0 -2 Z';
+export const blossom = (c = '#F9BFD0') =>
+  [0, 72, 144, 216, 288].map((a) => at(0, 0, 1, P(BLOSSOM, c, '', 2.6), a)).join('') + F(circ(0, 0, 3.6), '#D9577F');
+export const petal = F('M 0 -7 C 8 -4 7 6 0 8 C -7 6 -8 -4 0 -7 Z', '#F9BFD0');
+/** A branch of cherry blossom reaching in from the right. */
+export const cherryBranch = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    move(
+      'rock',
+      L(
+        'M 400 -60 C 200 -40 60 -30 -40 6 C -80 20 -110 22 -140 44 M -6 -8 C -30 -26 -52 -30 -70 -30 M -62 14 C -70 34 -70 46 -80 62 M 60 -28 C 50 4 40 16 20 34',
+        INK,
+        12,
+      ) +
+        L(
+          'M 400 -60 C 200 -40 60 -30 -40 6 C -80 20 -110 22 -140 44 M -6 -8 C -30 -26 -52 -30 -70 -30 M -62 14 C -70 34 -70 46 -80 62 M 60 -28 C 50 4 40 16 20 34',
+          '#8A6470',
+          5.5,
+        ) +
+        (
+          [
+            [-142, 46, 1, 10],
+            [-104, 24, 1.15, 40],
+            [-80, 62, 0.95, 0],
+            [-72, -30, 1, 20],
+            [-40, 4, 1.25, 60],
+            [-8, -14, 1, 15],
+            [20, 36, 1.05, 30],
+            [44, 4, 1.2, 50],
+            [64, -30, 1.15, 5],
+            [120, -34, 1.2, 25],
+          ] as [number, number, number, number][]
+        )
+          .map(([a, b, k, r], i) => at(a, b, k, blossom(i % 3 ? '#F9BFD0' : '#FFE3EA'), r))
+          .join(''),
+      4,
+      0,
+      '--r:1.4deg',
+    ),
+  );
+/** The bullet train, heading right. Its wheels are at 0. */
+const CARRIAGE = 'M -300 -8 V -58 Q -300 -64 -294 -64 H 150 C 204 -64 246 -44 286 -20 Q 298 -8 282 -8 Z';
+export const bullet = P(
+  CARRIAGE,
+  '#FFFDF6',
+  F('M -310 -30 H 262 L 290 -14 V -6 H -310 Z', '#5C8FC9') +
+    F('M -310 -30 H 262 L 256 -24 H -310 Z', '#3F6FA8') +
+    F([...Array(12)].map((_, i) => `M ${-284 + i * 34} -54 h 20 v 16 h -20 Z`).join(' '), '#5B5580') +
+    F('M 166 -62 C 194 -58 214 -48 230 -40 H 178 Q 166 -40 166 -50 Z', '#5B5580') +
+    L('M -92 -64 V -8 M 124 -64 V -8', dk('#FFFDF6', 0.25), 3),
+  4,
+);
+/** The lucky cat, waving you in. */
+export const luckyCat = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    P(
+      'M -30 0 C -42 -30 -30 -56 0 -56 C 30 -56 42 -30 30 0 Z',
+      '#FFFDF6',
+      F('M 12 -60 H 50 V 4 H 16 C 26 -20 24 -40 12 -60 Z', INK, 0.08),
+      4,
+    ) +
+      P(
+        'M -36 -78 L -34 -112 L -14 -100 H 14 L 34 -112 L 36 -78 C 38 -46 -38 -46 -36 -78 Z',
+        '#FFFDF6',
+        F('M -30 -104 L -28 -92 L -20 -98 Z M 30 -104 L 28 -92 L 20 -98 Z', '#D9574C'),
+        4,
+      ) +
+      L('M -20 -78 q 5 -7 10 0 M 10 -78 q 5 -7 10 0', INK, 3.6) +
+      L('M -5 -66 Q -2 -62 0 -66 Q 2 -62 5 -66', INK, 3) +
+      F('M -4 -73 H 4 L 0 -68 Z', '#D9577F') +
+      ellipse(-23, -69, 5, 3, C.pink) +
+      ellipse(23, -69, 5, 3, C.pink) +
+      P('M -27 -54 Q 0 -42 27 -54 L 26 -45 Q 0 -34 -26 -45 Z', '#D9574C', '', 3.4) +
+      P(circ(0, -39, 6.5), C.gold, '', 3.2) +
+      P(circ(-6, -16, 13, 17), C.gold, L('M -6 -26 V -6', dk(C.gold, 0.4), 3.4), 3.6) +
+      P(circ(-22, -22, 8), '#FFFDF6', '', 3.6) +
+      at(
+        36,
+        -46,
+        1,
+        move(
+          'rock',
+          P(
+            'M -9 6 C -10 -14 -9 -30 -6 -42 C -2 -54 16 -52 16 -40 C 16 -28 12 -8 9 6 Z',
+            '#FFFDF6',
+            F('M -10 -56 H 20 V -40 H -10 Z', C.pink, 0.5),
+            4,
+          ),
+          0.7,
+          0,
+          '--r:13deg',
+        ),
+      ),
+  );
+/** Drinks at any hour. */
+export const vending = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    P(
+      'M -38 0 V -146 Q -38 -152 -32 -152 H 32 Q 38 -152 38 -146 V 0 Z',
+      '#D9574C',
+      F('M -28 -142 H 28 V -58 H -28 Z', '#FFF6DC') +
+        F('M 28 -156 H 42 V 4 H 28 Z', INK, 0.14) +
+        F('M -22 -28 H 18 V -12 H -22 Z', '#6E3B45'),
+    ) +
+      ['#5C8FC9', '#F2B53F', '#6FAE7E', '#F27FB2', '#8E6CB8', '#EE8A4A']
+        .map((c, i) =>
+          at(
+            -17 + (i % 3) * 17,
+            i < 3 ? -108 : -70,
+            1,
+            F('M -5 0 V -18 L -3 -24 H 3 L 5 -18 V 0 Z', c) + F('M -5 -14 H 5 V -7 H -5 Z', '#FFFFFF', 0.75),
+          ),
+        )
+        .join('') +
+      L('M -26 -103 H 26 M -26 -65 H 26', dk('#FFF6DC', 0.25), 3) +
+      move('light', F(circ(-16, -44, 3.6) + circ(0, -44, 3.6), '#FFE79A'), 2.2, 0) +
+      F('M 10 -48 h 12 v 8 h -12 Z', '#6E3B45'),
+  );
+
+// ----------------------------------------------------------------- cemetery
+
+/** A headstone: `kind` 0 is round with "RIP", 1 has a cross on top, 2 is heart-shaped. */
+export const grave = (x: number, y: number, s: number, kind = 0, c = '#A9B3BD', turn = 0) => {
+  const top = [
+    'M -34 0 V -66 C -34 -106 34 -106 34 -66 V 0 Z',
+    'M -30 0 V -58 H -9 V -72 H -26 V -90 H -9 V -112 H 9 V -90 H 26 V -72 H 9 V -58 H 30 V 0 Z',
+    'M -26 0 L -28 -44 C -60 -78 -22 -112 0 -84 C 22 -112 60 -78 28 -44 L 26 0 Z',
+  ][kind];
+  return at(
+    x,
+    y,
+    s,
+    P(
+      top,
+      c,
+      F('M 14 -120 H 60 V 4 H 14 C 24 -30 24 -70 14 -120 Z', INK, 0.12) +
+        (kind === 0
+          ? L(
+              'M -20 -46 V -66 H -14 Q -9 -61 -14 -56 H -20 M -15 -56 L -9 -46 M -1 -66 V -46 M 9 -46 V -66 H 15 Q 21 -60 15 -55 H 9',
+              dk(c, 0.5),
+              4,
+            )
+          : L('M -14 -34 H 14 M -9 -22 H 9', dk(c, 0.45), 4)) +
+        L(kind ? 'M 24 -20 L 14 -12 L 18 -2' : 'M 32 -34 L 20 -26 L 24 -14 L 14 -6', dk(c, 0.45), 3) +
+        F('M -40 4 V -12 Q -30 -20 -22 -8 Q -14 -14 -8 4 Z', '#7F9F74'),
+    ),
+    turn,
+  );
+};
+/** The same shapes far off, flat. */
+export const farGraves = (list: [number, number, number, number][], c: string) =>
+  list
+    .map(([x, y, s, kind]) =>
+      at(
+        x,
+        y,
+        s,
+        F(
+          kind
+            ? 'M -6 0 V -40 H -22 V -52 H -6 V -70 H 6 V -52 H 22 V -40 H 6 V 0 Z'
+            : 'M -22 0 V -40 C -22 -66 22 -66 22 -40 V 0 Z',
+          c,
+        ),
+      ),
+    )
+    .join('');
+/** Iron railings with pointed tops, 600 wide. */
+export const railings = (y: number, c: string) =>
+  [...Array(15)]
+    .map(
+      (_, i) =>
+        L(`M ${20 + i * 40} 612 V ${y}`, c, 6) +
+        F(`M ${11 + i * 40} ${y + 2} L ${20 + i * 40} ${y - 24} L ${29 + i * 40} ${y + 2} Z`, c),
+    )
+    .join('') + L(`M 0 ${y + 22} H 600 M 0 590 H 600`, c, 6);
+/** The iron arch over the gate, high enough to clear her hat. */
+export const gateArch = (c: string) => {
+  const half =
+    L('M 30 250 C 30 110 130 14 300 4', c, 10) +
+    L('M 58 250 C 62 140 150 50 300 38', c, 6) +
+    L('M 33 200 L 62 212 M 50 148 L 78 162 M 84 98 L 108 116 M 134 56 L 152 78 M 196 26 L 206 52', c, 5) +
+    L(
+      'M 244 -4 C 232 -30 208 -30 208 -14 C 208 -2 224 -4 222 -14 M 120 44 C 100 26 84 40 92 52 C 98 60 108 52 102 46',
+      c,
+      6,
+    ) +
+    F('M 54 104 L 28 74 L 66 90 Z M 166 26 L 152 -8 L 180 20 Z', c);
+  return half + `<g transform="translate(600 0) scale(-1 1)">${half}</g>`;
+};
+/** A stone gatepost, `top` high. */
+export const pillar = (x: number, top: number, c = '#8E9AA8') =>
+  P(
+    `M ${x - 29} 640 V ${top} H ${x + 29} V 640 Z`,
+    c,
+    F(`M ${x + 11} ${top - 10} H ${x + 40} V 650 H ${x + 11} Z`, INK, 0.13) +
+      L(
+        [0, 1, 2, 3, 4, 5, 6]
+          .map((i) => `M ${x - 30} ${top + 50 + i * 50} h 60 M ${x + (i % 2 ? -9 : 9)} ${top + i * 50} v 50`)
+          .join(' '),
+        dk(c, 0.3),
+        3,
+      ) +
+      F(
+        `M ${x - 34} 460 C ${x - 10} 470 ${x - 14} 510 ${x - 4} 530 C ${x - 14} 560 ${x - 20} 590 ${x - 34} 600 Z`,
+        '#7F9F74',
+        0.75,
+      ),
+  ) + P(`M ${x - 38} ${top + 4} V ${top - 14} H ${x + 38} V ${top + 4} Z`, lt(c, 0.12));
+/** Faces right, keeping an eye on things. */
+export const raven = (x: number, y: number, s: number, f = 1) =>
+  at(
+    x,
+    y,
+    1,
+    `<g transform="scale(${s * f} ${s})">` +
+      L('M -4 0 V -12 M 8 0 V -12', INK, 4) +
+      P(
+        'M -46 -8 L -24 -34 C -14 -56 4 -52 10 -62 C 14 -78 38 -78 40 -60 L 58 -54 L 38 -48 C 36 -20 16 -6 -8 -10 L -26 -14 Z',
+        '#4A4660',
+        F('M -40 -10 C -20 -16 -6 -26 2 -42 C 12 -30 6 -12 -8 -8 Z', '#36334A'),
+        4,
+      ) +
+      P('M 38 -64 L 60 -54 L 38 -49 Z', C.gold, '', 3.4) +
+      P(circ(27, -61, 6.5), '#FFFDF6', '', 3) +
+      `<g transform="translate(27 -61)">${move('peek', F(circ(0, 0, 3.2), INK), 4, 0)}</g>` +
+      '</g>',
+  );
+/** A ghost who pops up from behind a headstone. */
+export const shyGhost = (x: number, y: number, s: number) =>
+  at(x, y, s, move('hop', at(0, -106, 1, ghost), 2.4, 0, '--h:46px'));
+/** Someone down there is waving. */
+export const bonyHand = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    at(
+      0,
+      0,
+      1,
+      move(
+        'rock',
+        [INK, '#FFF8E8']
+          .map((c, i) => {
+            const w = i ? 7 : 15;
+            return (
+              L('M 0 4 V -26', c, w + 3) +
+              L('M 0 -30 L -17 -46 M -2 -30 L -8 -58 M 2 -30 L 4 -60 M 4 -30 L 15 -54 M 5 -26 L 24 -34', c, w) +
+              F(circ(0, -30, i ? 7 : 12), c)
+            );
+          })
+          .join(''),
+        0.8,
+        0,
+        '--r:12deg',
+      ),
+    ) + P('M -30 8 C -26 -8 -12 -8 -6 -4 C 4 -12 22 -8 28 8 Z', '#7A6A62', '', 4),
+  );
+/** Low mist sliding over the ground: [x, y, size, seconds]. */
+export const mist = (list: number[][], c = '#DCE8EA') =>
+  list
+    .map(([x, y, s, secs]) =>
+      drift(
+        x,
+        at(
+          x,
+          y,
+          s,
+          F(
+            'M -150 8 C -150 -14 -96 -16 -84 -8 C -60 -28 -10 -24 4 -10 C 34 -26 84 -20 92 -4 C 130 -10 160 6 148 14 Z',
+            c,
+            0.42,
+          ),
+        ),
+        secs,
+        -560,
+        1160,
+      ),
+    )
+    .join('');

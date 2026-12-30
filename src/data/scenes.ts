@@ -1,6 +1,6 @@
 import { C, INK, RAINBOW, dk } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse, spread } from '../art/ink';
-import { FLAKE, FLAME, HEART, MOON, STAR } from '../art/motifs';
+import { FLAKE, FLAME, HEART, MOON, SKULL, STAR } from '../art/motifs';
 import {
   antenna,
   balloon,
@@ -55,6 +55,24 @@ import {
   wide,
   windows,
   witch,
+  fuji,
+  redTower,
+  pagoda,
+  ramenSign,
+  petal,
+  cherryBranch,
+  bullet,
+  luckyCat,
+  vending,
+  grave,
+  farGraves,
+  railings,
+  gateArch,
+  pillar,
+  raven,
+  shyGhost,
+  bonyHand,
+  mist,
 } from '../art/scenery';
 
 /**
@@ -588,6 +606,50 @@ export const SCENES: Scene[] = [
     },
   },
   {
+    id: 'japan',
+    name: 'Japan City',
+    draw: () => {
+      const [far, near, dark] = ['#A78FC0', '#83719F', '#665788'];
+      return (
+        sky('#F6C6C4') +
+        ellipse(300, 60, 210, 210, '#FAD8C8') +
+        ellipse(300, 34, 118, 118, '#EC6F5C') +
+        clouds(
+          [
+            [110, 40, 1.1, 80],
+            [520, 170, 1.2, 92],
+            [-170, 130, 1.3, 74],
+            [800, 60, 1.1, 86],
+          ],
+          '#FFEDE6',
+        ) +
+        at(300, 30, 1, fuji('#8F86BF')) +
+        wide(
+          block(112, 84, 330, far) +
+            windows(126, 352, 3, 5, 24, 40, near, '#FCE2A0') +
+            block(404, 84, 300, far) +
+            windows(418, 322, 3, 5, 24, 40, near, '#FCE2A0') +
+            block(-12, 58, 268, near) +
+            windows(6, 292, 1, 7, 24, 42, dark, '#FCE2A0') +
+            block(566, 60, 330, near) +
+            windows(580, 352, 1, 5, 24, 42, dark, '#FCE2A0'),
+        ) +
+        redTower(100, 1.08) +
+        pagoda(530, 1.02) +
+        ramenSign(17, 420, 1) +
+        // The railway, on its viaduct.
+        F('M -1300 548 H 1900 V 566 H -1300 Z', dark) +
+        F([...Array(23)].map((_, i) => `M ${-1290 + i * 140} 560 h 24 v 54 h -24 Z`).join(' '), dark) +
+        drift(330, at(330, 552, 1, bullet), 9, -1100, 1700) +
+        ground('#B7A6C6') +
+        luckyCat(48, 662, 0.98) +
+        vending(562, 660, 0.98) +
+        cherryBranch(566, 84, 1) +
+        falling(16, () => petal, 11)
+      );
+    },
+  },
+  {
     id: 'village',
     name: 'Spooky Village',
     draw: () =>
@@ -636,6 +698,85 @@ export const SCENES: Scene[] = [
       ground('#A79CC0') +
       pumpkin(52, 654, 1.15) +
       pumpkin(546, 658, 1.2),
+  },
+  {
+    id: 'cemetery',
+    name: 'Cemetery',
+    draw: () => {
+      const iron = '#333B4F';
+      return (
+        sky('#55788C') +
+        ellipse(118, 128, 150, 150, '#668A9B') +
+        ellipse(118, 128, 78, 78, '#F6EFC8') +
+        ellipse(92, 108, 14, 12, '#E6DCA8') +
+        ellipse(142, 154, 18, 14, '#E6DCA8') +
+        ellipse(140, 96, 8, 7, '#E6DCA8') +
+        stars(
+          [
+            [250, 90, 0, 0.7],
+            [400, 100, 10, 0.8],
+            [480, 40],
+            [566, 130, 0, 0.8],
+            [-90, 40],
+            [690, 90],
+            [510, 200, 0, 0.7],
+          ],
+          '#F6EFC8',
+        ) +
+        clouds(
+          [
+            [200, 176, 1.2, 66],
+            [500, 110, 1.3, 78],
+            [-160, 210, 1.3, 72],
+          ],
+          '#7F9FAE',
+          0.9,
+        ) +
+        bare(500, 0.95, '#3F5566', -1) +
+        wide(
+          F('M 0 610 V 440 C 110 380 210 420 300 470 C 390 410 500 390 600 450 V 610 Z', '#6C8F94') +
+            farGraves(
+              [
+                [116, 424, 0.9, 0],
+                [172, 432, 0.8, 1],
+                [86, 474, 1.1, 1],
+                [430, 438, 0.8, 0],
+                [486, 428, 0.9, 1],
+                [524, 474, 1.1, 0],
+              ],
+              '#4E6B78',
+            ) +
+            railings(506, iron),
+        ) +
+        bats([
+          [420, 56, 1, -13],
+          [-140, 150, 1.1, 15],
+          [820, 190, 1, -17],
+        ]) +
+        drift(446, at(446, 140, 0.72, move('bob', ghost, 1.8, 0, '--h:36px')), 24, -420, 1080) +
+        at(0, 14, 1, gateArch(iron)) +
+        at(300, 20, 1.75, SKULL()) +
+        ground('#86A384') +
+        pillar(30, 264) +
+        pillar(570, 264) +
+        raven(34, 250, 0.92) +
+        // A lantern on the other gatepost.
+        move('twinkle', ellipse(570, 214, 52, 52, '#FBDD8A', 0.4), 1.4, 0, '--dim:0.45') +
+        P('M 552 246 L 548 200 H 592 L 588 246 Z', '#FBDD8A') +
+        at(570, 230, 1, move('swell', P(FLAME, '#EE8A4A', '', 2.6), 0.5, 0, '--k:0.85,1.15')) +
+        P('M 542 202 L 570 176 L 598 202 Z M 546 252 V 242 H 594 V 252 Z', iron) +
+        shyGhost(548, 640, 0.92) +
+        grave(548, 662, 1.12, 0, '#A9B3BD', 3) +
+        grave(40, 662, 1.02, 1, '#B4BCC2', -5) +
+        bonyHand(96, 668, 0.8) +
+        mist([
+          [120, 604, 1.2, 44],
+          [470, 616, 1.3, 52],
+          [-240, 598, 1.3, 48],
+          [800, 610, 1.2, 56],
+        ])
+      );
+    },
   },
   {
     id: 'park',
