@@ -21,6 +21,11 @@ import type { Item } from '../types';
 // Drawn at the head's size: eyes at y 286, fringe down to 243. `fit` is how the
 // hair makes room; see art/hair.ts.
 
+// A snug hat's crown and brim. Everyone's head is this wide here, and loose hair
+// only spreads out below it, so one size fits all.
+const SNUG = 'M 144 222 C 130 124 204 74 300 74 C 396 74 470 124 456 222 Q 300 180 144 222 Z';
+const SNUG_BRIM = 'M 144 198 Q 300 156 456 198 C 468 202 472 232 460 239 Q 300 196 140 239 C 128 232 132 202 144 198 Z';
+
 /** The pharaoh's deep blue. */
 const LAPIS = '#3F6FB0';
 
@@ -372,34 +377,30 @@ export const HATS: Item[] = [
     id: 'skater',
     name: 'Skater Cap',
     theme: 'skater',
-    frame: '86 58 428 170',
+    frame: '112 56 376 196',
     color: '#4A4042',
     fit: 'hood',
     draw: ({ color }) =>
       P(
-        'M 108 226 C 92 128 186 74 300 74 C 414 74 508 128 492 226 Q 300 176 108 226 Z',
+        SNUG,
         color,
-        F('M 400 80 C 470 120 480 180 470 240 H 520 V 70 Z', INK, 0.18) +
+        F('M 384 80 C 440 116 450 170 440 240 H 490 V 70 Z', INK, 0.18) +
           L(
-            'M 300 74 V 200 M 204 92 C 168 130 160 170 164 214 M 396 92 C 432 130 440 170 436 214',
+            'M 300 74 V 200 M 222 90 C 196 124 188 164 190 206 M 378 90 C 404 124 412 164 410 206',
             lt(color, 0.2),
             3.5,
           ),
       ) +
-      P(
-        'M 108 226 C 104 212 102 200 104 188 Q 300 138 496 188 C 498 200 496 212 492 226 Q 300 176 108 226 Z',
-        C.cream,
-        checks(96, 146, 26, 6, 16, INK),
-      ) +
+      P(SNUG_BRIM, C.cream, checks(124, 168, 24, 5, 15, INK)) +
       P(circ(300, 74, 11, 8), C.coral) +
-      at(300, 122, 1.9, SMILE()),
+      at(300, 128, 1.9, SMILE()),
     pins: earrings(C.gold),
   },
   {
     id: 'snow',
     name: 'Snow Beanie',
     theme: 'snow',
-    frame: '86 14 428 226',
+    frame: '112 10 376 242',
     color: '#58ABA2',
     fit: 'hood',
     draw: ({ color }) =>
@@ -409,19 +410,19 @@ export const HATS: Item[] = [
         F('M 256 60 H 344 V 90 H 256 Z', dk(C.cream, 0.12)),
       ) +
       P(
-        'M 112 214 C 100 126 190 72 300 72 C 410 72 500 126 488 214 Z',
+        SNUG,
         color,
         L(
-          'M 96 158 L 130 128 L 164 158 L 198 128 L 232 158 L 266 128 L 300 158 L 334 128 L 368 158 L 402 128 L 436 158 L 470 128 L 504 158',
+          'M 132 160 L 160 132 L 188 160 L 216 132 L 244 160 L 272 132 L 300 160 L 328 132 L 356 160 L 384 132 L 412 160 L 440 132 L 468 160',
           C.cream,
           9,
-        ) + F('M 410 76 C 470 120 480 180 474 220 H 520 V 70 Z', INK, 0.13),
+        ) + F('M 384 80 C 440 116 450 170 440 240 H 490 V 70 Z', INK, 0.13),
       ) +
       P(
-        'M 104 196 Q 300 144 496 196 C 502 212 500 226 494 238 Q 300 186 106 238 C 100 226 98 212 104 196 Z',
+        SNUG_BRIM,
         '#EE7FA4',
         L(
-          'M 140 180 V 236 M 172 172 V 230 M 204 166 V 224 M 396 166 V 224 M 428 172 V 230 M 460 180 V 236',
+          'M 156 180 V 250 M 180 176 V 244 M 204 172 V 238 M 396 172 V 238 M 420 176 V 244 M 444 180 V 250',
           dk('#EE7FA4', 0.18),
           5,
         ),
