@@ -7,7 +7,7 @@ import { BOLT, FLAME, HEART, SHELL, STAR, shellLines } from './motifs';
 
 // ------------------------------------------------------------------- moving
 // Each of these wraps a drawing in a group that index.css moves, but only on the
-// big stage. On buttons and in saved pictures it stays exactly where it's drawn,
+// big stage. On buttons and in the closet it stays exactly where it's drawn,
 // so always draw it somewhere it can be seen.
 
 type Motion = 'bob' | 'rock' | 'twinkle' | 'light' | 'flap' | 'flit' | 'turn' | 'swell' | 'hop' | 'peek' | 'shoot';

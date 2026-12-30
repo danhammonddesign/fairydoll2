@@ -224,10 +224,6 @@ export const BUTTON_ICONS = {
     p('M 12 18 H 88 V 32 H 12 Z', '#CDB1DF'),
   heart: at(50, 54, 3.6, P(HEART, C.coral, F('M 5 -14 H 16 V 12 H 3 Z', dk(C.coral, 0.15)), 1.8)),
   star: at(50, 53, 1, p(STAR(42, 0.55), C.gold)),
-  sad:
-    p(circ(50, 50, 40), C.gold) +
-    F(circ(36, 44, 5, 7) + ' ' + circ(64, 44, 5, 7), INK) +
-    L('M 34 72 Q 50 56 66 72', INK, W),
 };
 
 /** The badge for each costume; see data/themes.ts. Drawn about 0,0. */

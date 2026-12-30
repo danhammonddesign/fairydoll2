@@ -11,7 +11,3 @@ const filter =
 const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}">${filter}<rect width="100%" height="100%" filter="url(#grain)" opacity=".22"/></svg>`;
 
 export const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
-
-/** The same grain, for laying over a saved picture. */
-export const grainOver = (x: number, y: number, w: number, h: number) =>
-  `${filter}<rect x="${x}" y="${y}" width="${w}" height="${h}" filter="url(#grain)" opacity=".22"/>`;

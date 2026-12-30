@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import { Closet } from './components/Closet';
 import { Confetti } from './components/Confetti';
 import { DollSvg } from './components/DollSvg';
@@ -35,10 +34,8 @@ import {
   wearLook,
 } from './data';
 import { PALETTE, RAINBOW } from './art/palette';
-import { PICTURE } from './art/body';
 import { GRAIN } from './art/grain';
 import { BUTTON_ICONS, TAB_ICONS } from './art/icons';
-import { savePicture } from './savePicture';
 import { play, setSound, soundOn } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
@@ -72,8 +69,6 @@ export default function App() {
   const [rolls, setRolls] = useState(0);
   const [closet, setCloset] = useState(loadCloset);
   const [loud, setLoud] = useState(soundOn);
-  const stageRef = useRef<SVGSVGElement>(null);
-  const sceneRef = useRef<SVGSVGElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
   const partyTimer = useRef<number | undefined>(undefined);
   const cheerTimer = useRef<number | undefined>(undefined);
@@ -141,18 +136,21 @@ export default function App() {
     flash('Ta-da!', 'star');
   }
 
+  /** Put this look in the closet, for the save button and the closet's own +. */
   function keepLook() {
     if (closet.some((look) => sameLook(look, outfit))) {
       play('tap');
-      flash('Already in here!', 'heart');
+      flash('Already saved!', 'closet');
     } else if (closet.length >= CLOSET_SIZE) {
       play('tap');
-      flash('The closet is full!', 'heart');
+      // Open it, so she can throw one away.
+      setClosetOpen(true);
+      flash('The closet is full!', 'closet');
     } else {
       celebrate();
       setCloset([lookFrom(outfit), ...closet]);
       setRolls((n) => n + 1);
-      flash('In the closet!', 'heart');
+      flash('In your closet!', 'closet');
     }
   }
 
@@ -176,22 +174,6 @@ export default function App() {
     partyTimer.current = window.setTimeout(() => setParty(null), PARTY_MS);
   }
 
-  async function save() {
-    // Back to standing still first, if she's still celebrating the last one.
-    flushSync(() => setParty(null));
-    if (!stageRef.current || !sceneRef.current) return;
-    const result = await savePicture(
-      [sceneRef.current, stageRef.current],
-      PICTURE,
-      `${dollOf(outfit).name}-dressup.png`,
-    );
-    if (result === 'saved') {
-      celebrate();
-      flash('Saved!', 'save');
-    }
-    if (result === 'failed') flash('Could not save', 'sad');
-  }
-
   /** What tapping each option would give, for the pictures on the buttons. */
   const previews = useMemo(
     () => category.items.map((item) => applyItem(outfit, active, item.id)),
@@ -207,7 +189,6 @@ export default function App() {
       {/* ---------------------------------------------------------------- stage */}
       <main className="@container relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-[#F2D3CE]">
         <SceneSvg
-          ref={sceneRef}
           scene={outfit.scene}
           className="live pointer-events-none absolute inset-0 h-full w-full p-3 pt-[calc(0.75rem+env(safe-area-inset-top))] roomy:p-6 roomy:pt-[calc(1.5rem+env(safe-area-inset-top))] tablet:p-6 tablet:pt-[calc(1.5rem+env(safe-area-inset-top))]"
         />
@@ -245,11 +226,11 @@ export default function App() {
             }}
             aria-label="Closet"
             aria-pressed={closetOpen}
-            className={`${CORNER} ${closetOpen ? 'bg-pink-300 ring-pink-500' : 'bg-white/90 ring-pink-200'}`}
+            className={`${CORNER} ${party ? 'nudge' : ''} ${closetOpen ? 'bg-pink-300 ring-pink-500' : 'bg-white/90 ring-pink-200'}`}
           >
             <Icon art={BUTTON_ICONS.closet} className={CORNER_ICON} />
           </button>
-          <button onClick={save} aria-label="Save a picture of your doll" className={CORNER_PLAIN}>
+          <button onClick={keepLook} aria-label="Save to your closet" className={CORNER_PLAIN}>
             <Icon art={BUTTON_ICONS.save} className={CORNER_ICON} />
           </button>
         </div>
@@ -259,7 +240,6 @@ export default function App() {
           <DollSvg
             // A new cheer starts from the beginning.
             key={`doll${party ?? ''}`}
-            ref={stageRef}
             outfit={outfit}
             happy={!!party}
             className="alive overflow-visible h-full w-full p-3 roomy:p-6 tablet:p-6 drop-shadow-xl"

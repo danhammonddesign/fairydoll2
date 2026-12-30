@@ -1,4 +1,4 @@
-import { forwardRef, memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import {
   BACK,
   BODY,
@@ -93,29 +93,21 @@ function layers(outfit: Outfit, happy = false): string[] {
   ];
 }
 
-export const DollSvg = memo(
-  forwardRef<SVGSVGElement, Props>(function DollSvg({ outfit, viewBox = STAGE, className, happy }, ref) {
-    const drawing = useMemo(() => layers(outfit, happy), [outfit, happy]);
-    return (
-      <svg
-        ref={ref}
-        viewBox={viewBox}
-        className={className}
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid meet"
-      >
-        <g strokeLinejoin="round" strokeLinecap="round">
-          {/* Her shadow stays on the ground when she jumps. */}
-          <g className={happy ? 'cheer-shadow' : undefined}>
-            <Art svg={drawing[0]} />
-          </g>
-          <g className={happy ? 'cheer' : undefined}>
-            {drawing.slice(1).map((svg, i) => (
-              <Art key={i} svg={svg} />
-            ))}
-          </g>
+export const DollSvg = memo(function DollSvg({ outfit, viewBox = STAGE, className, happy }: Props) {
+  const drawing = useMemo(() => layers(outfit, happy), [outfit, happy]);
+  return (
+    <svg viewBox={viewBox} className={className} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Her shadow stays on the ground when she jumps. */}
+        <g className={happy ? 'cheer-shadow' : undefined}>
+          <Art svg={drawing[0]} />
         </g>
-      </svg>
-    );
-  }),
-);
+        <g className={happy ? 'cheer' : undefined}>
+          {drawing.slice(1).map((svg, i) => (
+            <Art key={i} svg={svg} />
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+});

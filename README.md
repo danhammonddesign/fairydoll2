@@ -37,11 +37,11 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
 away the dress — the way a real dress-up box works. The **dice** dresses the same doll
-in a random costume, and the **disk** saves her, in the place she's standing, as a PNG.
-Saving a picture, or a look in the closet, sets her jumping with her hands in the air and confetti flying.
+in a random costume, and the **disk** saves her look, place and all, in the closet,
+which sets her jumping with her hands in the air and confetti flying.
 The **speaker** turns on soft chimes; sound starts off.
 The **eraser** takes everything off, leaving the doll, her colours, her hair and the place as they are.
-The **closet**, next to the disk, keeps up to 30 of the player's own looks.
+The **closet**, next to the disk, keeps up to 30 looks to put back on or throw away.
 
 Every piece remembers the colour it was painted, each doll remembers her own
 hairstyle and skin, hair and eye colour, and the outfit and closet are kept in the browser's
@@ -90,7 +90,6 @@ whatever is in her hand.
 - `src/art/scenery.ts` — what the places are made of, and the helpers that make things move
 - `src/App.tsx` — the kid-facing UI
 - `src/sounds.ts` — the chimes, made with Web Audio rather than sound files
-- `src/savePicture.ts` — turns the doll into a PNG
 - `src/Showcase.tsx` — dev-only contact sheets of every item, and every hat on every hairstyle, at `/?showcase`
 
 ## Playing without internet

@@ -11,7 +11,7 @@ import { HEART } from './motifs';
 
 export const STAGE = '10 0 580 665';
 
-/** The part of the scene that goes in a saved picture: the stage, a bit wider. */
+/** The part of the scene that shows in a framed picture of a look or a place: the stage, a bit wider. */
 export const PICTURE = '-20 -90 640 853';
 
 /** Chin at y 357, eyes at (238, 286) and (362, 286). */

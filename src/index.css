@@ -157,12 +157,29 @@ body {
     opacity: 1;
   }
 }
+/* The closet button hops when a look goes in, to show where it went. */
+@keyframes nudge {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(1.25) rotate(-8deg);
+  }
+  60% {
+    transform: scale(1.15) rotate(6deg);
+  }
+}
+.nudge {
+  animation: nudge 0.7s ease-out;
+}
 .pop {
   animation: popIn 0.35s ease-out;
 }
 
 /* The big doll rocks gently on her feet and blinks. Only she does: the little
-   dolls on the option buttons stay still, and so does the saved picture. */
+   dolls on the option buttons stay still, and so do the looks in the closet. */
 @keyframes sway {
   0%,
   100% {
@@ -523,6 +540,7 @@ body {
     animation: none !important;
   }
   .pop,
+  .nudge,
   .sway,
   .alive .eye,
   .alive .lid,
