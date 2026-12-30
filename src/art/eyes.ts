@@ -172,6 +172,19 @@ export const EYE_STYLES = styles({
       spot(x(228), 280, 2.6),
     lashes: TOP + CURLS + LOW,
   },
+  cross: {
+    name: 'X Eyes',
+    inside: (c, x) =>
+      ellipse(240, 286, 33, 36, dk(c, 0.3)) +
+      fade(circ(240, 286, 29, 32), [
+        [0, c],
+        [1, lt(c, 0.6)],
+      ]) +
+      L('M 226 270 L 254 302 M 254 270 L 226 302', DARK, 12) +
+      spot(x(258), 268, 4.5) +
+      spot(x(223), 288, 2.6),
+    lashes: TOP + FLICKS + lashes([[193, 290, 170, 291]]) + LOW,
+  },
   stars: {
     name: 'Starry',
     inside: (c, x) =>

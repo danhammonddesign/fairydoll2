@@ -26,7 +26,7 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | --- | --- |
 | 👧 Doll | 20 characters — a zombie, a skeleton, a vampire and Dracula among them — and dots above them for 33 skin colours, from bubblegum to midnight to cocoa, + her own |
 | 💇‍♀️ Hair | 19 hairstyles for any doll, and dots above them for 14 hair colours + her own |
-| 👀 Eyes | 15 kinds, each with its own pupils and lashes — sparkle, cat, snake, evil, angel… — and dots above them for 19 colours + her own |
+| 👀 Eyes | 16 kinds, each with its own pupils and lashes — sparkle, cat, snake, hearts, X's, angel… — and dots above them for 19 colours + her own |
 | 👸 Costumes | All 28, each putting on the whole matching set in one tap |
 | 🏰 Places | 18 moving backgrounds — castle, rolling waves, snowfall, a night city, an erupting volcano… |
 | 👑 Hats | 28 + "no hat" — one per costume |
