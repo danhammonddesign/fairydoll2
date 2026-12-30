@@ -70,10 +70,131 @@ export const fit = (k: number, x: number, y: number, X: number, Y: number) => (a
       .replace(LIMB_WIDTH, (_, w) => `stroke-width="${(+w + 9 / k).toFixed(2)}"`) +
     '</g>';
 
-/** Stretch a skirt or dress out and down over the shoes, below y0. */
+/**
+ * How far cloth moves at a point on her body to settle on her shoes: down over
+ * her ankles, and up where it rests on her toes. Nothing happens at the waist.
+ */
+function settle(x: number, y: number): number {
+  const down = Math.min(1.15, Math.max(0, (y - 445) / 110));
+  const to = y + down ** 1.2 * (25 - 31 * Math.min(1.3, ((x - 300) / 136) ** 2));
+  // Below every hem: patterns run on down there, so that they always reach the edge.
+  if (y > 582) return 60;
+  // Points don't hang down over her soles.
+  return (to > 582 ? 582 + (to - 582) * 0.4 : to) - y;
+}
+
+type Move = (x: number, y: number) => number;
+const ARGS: Record<string, number> = { M: 2, L: 2, H: 1, V: 1, Q: 4, T: 2, C: 6, A: 7, Z: 0 };
+
+/** Bend an outline by moving its points up or down. Straight lines become curves. */
+function bend(d: string, move: Move): string {
+  const n = (v: number) => +v.toFixed(1);
+  const at = (x: number, y: number) => `${n(x)} ${n(y + move(x, y))}`;
+  let [x, y, x0, y0, cx, cy] = [0, 0, 0, 0, 0, 0];
+  const curve = (qx: number, qy: number, tx: number, ty: number) => {
+    // Move the middle of the curve, not its control point.
+    const [mx, my] = [(x + 2 * qx + tx) / 4, (y + 2 * qy + ty) / 4];
+    const lift = 2 * move(mx, my) - (move(x, y) + move(tx, ty)) / 2;
+    [cx, cy, x, y] = [qx, qy, tx, ty];
+    return `Q ${n(qx)} ${n(qy + lift)} ${at(tx, ty)}`;
+  };
+  const out: string[] = [];
+  for (const [, letter, rest] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
+    const kind = letter.toUpperCase();
+    const all = (rest.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+    const size = ARGS[kind];
+    if (!size) {
+      out.push('Z');
+      [x, y] = [x0, y0];
+      continue;
+    }
+    for (let i = 0; i < all.length; i += size) {
+      const [ox, oy] = letter === kind ? [0, 0] : [x, y];
+      const a = all.slice(i, i + size);
+      if (kind !== 'Q' && kind !== 'T') [cx, cy] = [NaN, NaN];
+      if (kind === 'M' && i === 0) {
+        [x, y] = [x0, y0] = [a[0] + ox, a[1] + oy];
+        out.push(`M ${at(x, y)}`);
+      } else if (kind === 'M' || kind === 'L' || kind === 'H' || kind === 'V') {
+        const tx = kind === 'V' ? x : a[0] + ox;
+        const ty = kind === 'H' ? y : a[kind === 'V' ? 0 : 1] + oy;
+        if (Math.abs(tx - x) > 20) out.push(curve((x + tx) / 2, (y + ty) / 2, tx, ty));
+        else {
+          [x, y] = [tx, ty];
+          out.push(`L ${at(x, y)}`);
+        }
+        [cx, cy] = [NaN, NaN];
+      } else if (kind === 'Q') {
+        out.push(curve(a[0] + ox, a[1] + oy, a[2] + ox, a[3] + oy));
+      } else if (kind === 'T') {
+        const [qx, qy] = Number.isNaN(cx) ? [x, y] : [2 * x - cx, 2 * y - cy];
+        out.push(curve(qx, qy, a[0] + ox, a[1] + oy));
+      } else if (kind === 'C') {
+        out.push(`C ${at(a[0] + ox, a[1] + oy)} ${at(a[2] + ox, a[3] + oy)} ${at(a[4] + ox, a[5] + oy)}`);
+        [x, y] = [a[4] + ox, a[5] + oy];
+      } else {
+        [x, y] = [a[5] + ox, a[6] + oy];
+        out.push(`A ${a.slice(0, 5).join(' ')} ${at(x, y)}`);
+      }
+    }
+  }
+  return out.join(' ');
+}
+
+/** The same, for an outline on her body. */
+export const settled = (d: string) => bend(d, settle);
+
+const hung = new Map<string, string>();
+/**
+ * Let a drawing hang: its own shapes bend, and little pictures on it just move
+ * along. `y0` and the scales say how it will be stretched afterwards.
+ */
+export function hang(art: string, y0 = 0, kx = 1, ky = 1): string {
+  const key = `${y0} ${kx} ${ky} ${art}`;
+  const known = hung.get(key);
+  if (known !== undefined) return known;
+  const mark = idFor(`${y0} ${kx} ${ky}`).slice(0, 5);
+  /** One for each open group: how far down it is, or null inside a picture. */
+  const open: (number | null)[] = [0];
+  const done = art.replace(/<(\/?)(\w+)([^>]*)>/g, (tag, close: string, name: string, rest: string) => {
+    if (close) {
+      if (name === 'g') open.pop();
+      return tag;
+    }
+    const down = open[open.length - 1];
+    if (name === 'g') {
+      const spot = rest.match(/transform="translate\((-?[\d.]+) (-?[\d.]+)\)(.*?)"/);
+      if (down === null || !spot || spot[3] === ' scale(-1 1)') {
+        open.push(down);
+        return down === null ? tag : tag.replace(/url\(#(\w+)\)/, `url(#$1${mark})`);
+      }
+      const [x, y] = [+spot[1], +spot[2]];
+      if (x === 0 && !spot[3]) {
+        open.push(down + y);
+        return tag;
+      }
+      open.push(null);
+      const dy = settle(300 + (x - 300) * kx, y0 + (y + down - y0) * ky) / ky;
+      return tag.replace(spot[0], `transform="translate(${x} ${(y + dy).toFixed(1)})${spot[3]}"`);
+    }
+    if (down === null) return tag;
+    return tag.replace(/ id="(\w+)"/, ` id="$1${mark}"`).replace(/ d="([^"]*)"/, (_, d: string) => {
+      const move: Move = (x, y) => settle(300 + (x - 300) * kx, y0 + (y + down - y0) * ky) / ky;
+      return ` d="${bend(d, move)}"`;
+    });
+  });
+  if (hung.size > 600) hung.clear();
+  hung.set(key, done);
+  return done;
+}
+
+/** Stretch a skirt or dress out and down below y0, and let it settle over the shoes. */
 export const drape = (art: string, y0 = 372, kx = 1.2, ky = 1.23) =>
   `<g transform="translate(300 ${y0}) scale(${kx} ${ky}) translate(-300 ${-y0})">` +
-  art.replace(INK_WIDTH, (_, w) => `stroke-width="${(w / Math.sqrt(kx * ky)).toFixed(2)}" data-i=""`) +
+  hang(art, y0, kx, ky).replace(
+    INK_WIDTH,
+    (_, w) => `stroke-width="${(w / Math.sqrt(kx * ky)).toFixed(2)}" data-i=""`,
+  ) +
   '</g>';
 
 /** Flare an outline: the lower a point is below y0, the further out it goes. */

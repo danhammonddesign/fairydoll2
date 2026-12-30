@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  FULL_MOON,
   BRAIN,
   BAT,
   HEART,
@@ -357,6 +358,16 @@ const cottontail = (color: string) =>
   );
 const collarBell =
   ribbon(C.pink) + at(300, 404, 1, P(circ(0, 0, 12), C.gold, '', 3.5) + L('M -5 2 H 5 M 0 2 V 7', INK, 3));
+const moonCollar = ribbon('#5B4C57') + at(300, 408, 1.05, FULL_MOON());
+/** Big and bushy, with a pale tip. */
+const wolfTail = (c: string) =>
+  P(
+    'M 290 500 C 340 530 392 536 424 512 L 420 494 L 440 494 L 440 470 L 460 474 L 464 446 L 482 454 L 494 420 L 508 436 C 522 420 530 404 532 388 C 552 412 566 446 564 478 L 580 476 L 566 504 L 578 514 L 552 530 L 556 548 L 528 552 L 522 570 L 498 566 L 484 584 L 462 574 C 400 596 330 580 290 552 Z',
+    c,
+    F('M 480 380 H 590 V 452 L 566 470 L 556 452 L 540 474 L 526 450 L 508 466 L 494 440 L 480 452 Z', lt(c, 0.6)) +
+      F('M 290 548 C 380 580 480 570 580 500 V 600 H 290 Z', dk(c, 0.16)) +
+      L('M 400 546 L 414 556 M 450 532 L 466 540 M 500 504 L 516 508', dk(c, 0.35), 4),
+  );
 const collarBone = ribbon(C.coral) + at(300, 412, 0.85, BONE_EDGE + bone('#FFFDF6'));
 const collarBow = (c: string) => ribbon(c) + at(300, 398, 0.42, bow(C.pink));
 const cape = (c: string) =>
@@ -775,6 +786,16 @@ export const ACCESSORIES: Item[] = [
     color: C.black,
     back: ({ color }) => countCape(color),
     draw: () => ribbon('#C8343F') + at(300, 402, 1, P(circ(0, 0, 11), C.gold, F(circ(0, 0, 4.5), '#C8343F'), 3.5)),
+  },
+  {
+    id: 'werewolf',
+    name: 'Wolf Tail',
+    theme: 'werewolf',
+    frame: '262 372 330 236',
+    alone: ({ color }) => wolfTail(color) + at(-270, -390, 2.1, moonCollar),
+    color: '#8B7F88',
+    back: ({ color }) => wolfTail(color),
+    draw: () => moonCollar,
   },
   ...PRINCESSES.map((p): Item => {
     const { own, head } = WANDS[p.id];

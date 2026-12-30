@@ -301,6 +301,25 @@ export const MAKEUP: Item[] = [
       over: both(P('M 178 248 C 200 236 240 240 268 262 C 238 254 206 252 184 262 Z', '#3B3233', '', 3)),
     }),
   },
+  {
+    id: 'werewolf',
+    name: 'Wolf Face',
+    theme: 'werewolf',
+    frame: '182 208 236 206',
+    color: '#8B7F88',
+    face: (color) => ({
+      mouth: 'cat',
+      fangs: true,
+      paint: both(
+        F(
+          'M 160 240 H 214 L 196 262 L 206 272 L 190 290 L 204 302 L 194 318 L 214 326 L 208 344 L 232 350 L 220 370 H 150 Z',
+          color,
+        ),
+      ),
+      under: shade(color, dk(color, 0.4), 0.5),
+      over: nose('#3B3233', 13) + whisk('#3B3233'),
+    }),
+  },
   ...PRINCESSES.map((p): Item => {
     const { own, deep, lip, cheeks } = PAINTED[p.id];
     return {

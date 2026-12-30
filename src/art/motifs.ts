@@ -160,6 +160,13 @@ export const RIBS = (c: string, heart: string = C.coral) =>
     6,
   ) +
   at(9, -6, 0.72, P(HEART, heart, '', 3));
+/** Checked cloth, over all of a dress or shirt. */
+export const plaid = (c: string) =>
+  [0, 1, 2, 3, 4, 5, 6, 7].map((i) => F(`M ${176 + i * 34} 360 h 13 V 620 h -13 Z`, c, 0.55)).join('') +
+  [0, 1, 2, 3, 4, 5].map((i) => F(`M 130 ${392 + i * 30} H 470 v 11 H 130 Z`, c, 0.55)).join('');
+/** A full moon. */
+export const FULL_MOON = (c = '#F9E7A6') =>
+  P(circ(0, 0, 12), c, F(circ(-4, -3, 3) + circ(5, 3, 2.4) + circ(-2, 6, 1.8), dk(c, 0.16)), 2.6);
 export type MotifKind = 'heart' | 'snow' | 'flame' | 'rainbow' | 'moon' | 'wave';
 /** Each princess's emblem, flat, in any colour. */
 export const emblem = (kind: MotifKind, c: string): string => {

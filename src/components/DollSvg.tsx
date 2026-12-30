@@ -10,6 +10,7 @@ import {
   chest,
   ears,
   face,
+  hemShade,
   legs,
   neck,
   shorts,
@@ -49,9 +50,12 @@ function layers(outfit: Outfit, happy = false): string[] {
   const stockings = wearingDress && !barefoot && dress?.legs?.(colorOf('dress'));
   const hand = happy ? 'up' : ((wearingDress ? dress : shirt)?.hand ?? 'bare');
 
+  const hem = wearingDress ? dress : outfit.pants !== 'none' && !leggings ? pants : undefined;
+
   const art = (cat: WearableId, part: 'draw' | 'back' | 'front' = 'draw') =>
     worn(cat)?.[part]?.({ color: colorOf(cat), skin, hand }) ?? '';
 
+  const foot = barefoot ? bareleg(skin, leggings || undefined) : art('shoes');
   const hat = worn('hat');
   const makeup = worn('makeup')?.face?.(colorOf('makeup'));
 
@@ -90,9 +94,7 @@ function layers(outfit: Outfit, happy = false): string[] {
     BACK(art('accessory', 'back')),
     // Shoes go on before the clothes, so that hems drape over them.
     FEET(
-      barefoot
-        ? both(bareleg(skin, leggings || undefined))
-        : legs(leggings || stockings || [skin]) + both(art('shoes')),
+      (barefoot ? '' : legs(leggings || stockings || [skin])) + both(foot + (hem && !hem.short ? hemShade(foot) : '')),
     ),
     // Her big head hides her shoulders, but not hands thrown in the air.
     ...(happy

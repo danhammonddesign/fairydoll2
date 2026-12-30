@@ -43,6 +43,7 @@ const CHARACTERS: Theme[] = [
   { id: 'skeleton', name: 'Skeleton' },
   { id: 'vampire', name: 'Vampire' },
   { id: 'dracula', name: 'Dracula' },
+  { id: 'werewolf', name: 'Werewolf' },
 ];
 
 export const PRINCESSES: Princess[] = [

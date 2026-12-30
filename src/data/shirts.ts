@@ -1,6 +1,8 @@
 import { C, INK, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  plaid,
+  FULL_MOON,
   BRAIN,
   HEART,
   PATCH,
@@ -339,6 +341,28 @@ export const SHIRTS: Item[] = [
       L('M 310 456 Q 332 474 352 456', C.gold, 2.6) +
       collar(C.cream) +
       at(300, 394, 0.62, bow(C.black)),
+  },
+  {
+    id: 'werewolf',
+    name: 'Ripped Flannel',
+    theme: 'werewolf',
+    color: '#C94B48',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#A79CA4') +
+      P(
+        'M 268 377 H 332 C 341 410 366 446 384 480 L 362 476 L 348 496 L 330 480 L 312 502 L 296 482 L 276 498 L 258 480 L 240 494 L 232 474 L 216 480 C 234 446 259 410 268 377 Z',
+        color,
+        plaid('#4A3338') + side,
+      ) +
+      // Fur bursting out of the front.
+      P(
+        'M 276 380 H 324 L 318 404 L 326 410 L 312 424 L 314 436 L 300 446 L 286 436 L 288 424 L 274 410 L 282 404 Z',
+        '#A79CA4',
+        L('M 292 404 L 296 412 M 308 402 L 304 410 M 298 422 L 301 430', dk('#A79CA4', 0.35), 3),
+      ) +
+      both(P('M 254 372 L 276 376 L 290 392 L 262 404 Z', color, plaid('#4A3338'))) +
+      at(344, 452, 0.72, FULL_MOON()),
   },
   {
     id: 'dogbone',

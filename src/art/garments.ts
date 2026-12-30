@@ -1,5 +1,5 @@
 import { C, INK, dk, lt } from './palette';
-import { F, L, P, at, both, circ, drape, ellipse, flare, idFor, limb } from './ink';
+import { F, L, P, at, both, circ, drape, ellipse, flare, hang, idFor, settled, limb } from './ink';
 
 // The baggy shapes that every costume is cut from: bell sleeves, loose bodies
 // that flare at the hem, skirts and pants that drape over the shoes, snug
@@ -181,6 +181,11 @@ export const HEMS = {
   round: 'M 270 372 H 330 C 350 420 398 470 408 514 Q 300 546 192 514 C 202 470 250 420 270 372 Z',
 };
 export const sheen = F(flare('M 336 372 C 350 430 372 470 372 540 H 430 V 372 Z', 372, 512, 0.2), INK, 0.12);
+/** Hems with gaps in them, that need the inside of the cloth showing behind. */
+const JAGGED = ['spike', 'flame', 'witch'];
+/** Soft folds running up from the hem. */
+const folds = (c: string) =>
+  both(L('M 222 520 C 226 500 234 486 244 474 M 268 530 C 268 512 272 500 276 492', dk(c, 0.24), 3));
 interface GownOptions {
   hem?: keyof typeof HEMS;
   inside?: string;
@@ -197,7 +202,8 @@ export const gown = (
   { hem = 'scallop', inside = '', sash = C.gold, sleeve = lt(c, 0.25), trim, long, seams }: GownOptions = {},
 ) =>
   drape(
-    P(flare(HEMS[hem], 372, 512, 0.2), c, sheen + inside) +
+    (JAGGED.includes(hem) ? P(flare(HEMS.round, 372, 512, 0.12), dk(c, 0.5)) : '') +
+      P(flare(HEMS[hem], 372, 512, 0.2), c, sheen + inside + (seams ? '' : folds(c))) +
       (seams ? L('M 262 414 L 240 512 M 338 414 L 362 512', dk(c, 0.42), 3) : '') +
       P('M 262 404 Q 300 414 338 404 L 342 420 Q 300 430 258 420 Z', sash),
   ) + (long ? overL : overS)(skin, sleeve, trim);
@@ -220,9 +226,10 @@ const SKIRTS = {
 };
 const shade = F('M 334 440 C 344 480 356 500 358 540 H 400 V 440 Z', INK, 0.12);
 /** The waist stays at the belt while the hem swings out over the shoes. */
-export const skirtOf = (d: string, c: string, inside = '', k = 1.4, ky = 1.42) =>
-  P(flare(d, 450, 512, k - 1, ky), c, drape(inside, 450, k, ky));
+export const skirtOf = (d: string, c: string, inside = '', k = 1.4, ky = 1.5) =>
+  P(settled(flare(d, 450, 512, k - 1, ky)), c, drape(inside, 450, k, ky));
 export const skirt = (hem: keyof typeof SKIRTS, c: string, inside = '') =>
+  (hem === 'spike' ? skirtOf(SKIRTS.round, dk(c, 0.5), '', 1.42, 1.42) : '') +
   skirtOf(flare(SKIRTS[hem], 450, 512, 0.13), c, inside + shade);
 /** One frilly layer of a tutu. */
 export const tier = (y: number, w: number, c: string) =>
@@ -241,15 +248,22 @@ export const tier = (y: number, w: number, c: string) =>
   );
 const crease = F('M 338 440 C 350 480 370 520 378 590 H 430 V 440 Z M 276 502 H 300 V 590 H 266 Z', INK, 0.12);
 /** Loose pants that flare out over the shoes. */
-export const baggy = (c: string, inside = '') =>
-  P(
-    'M 252 450 H 348 C 362 490 402 530 420 558 Q 366 584 309 564 L 300 506 L 291 564 Q 234 584 180 558 C 198 530 238 490 252 450 Z',
-    c,
-    inside + crease,
+export const baggy = (c: string, inside = '', d = BAGGY) =>
+  hang(
+    P(
+      d,
+      c,
+      inside +
+        crease +
+        // Where it bunches up on her shoe.
+        both(L('M 214 540 Q 232 552 250 548 M 246 526 Q 262 536 280 530 M 206 556 Q 222 566 236 564', dk(c, 0.3), 3)),
+    ),
   );
+const BAGGY =
+  'M 252 450 H 348 C 362 490 402 530 420 558 Q 366 584 309 564 L 300 506 L 291 564 Q 234 584 180 558 C 198 530 238 490 252 450 Z';
 export const baggyShorts = (c: string, inside = '') =>
   P(
-    'M 252 450 H 348 C 360 478 390 508 406 530 Q 356 553 308 535 L 300 502 L 292 535 Q 244 553 194 530 C 210 508 240 478 252 450 Z',
+    'M 252 450 H 348 C 360 476 384 500 398 519 Q 354 541 308 526 L 300 498 L 292 526 Q 246 541 202 519 C 216 500 240 476 252 450 Z',
     c,
     inside + crease,
   );
@@ -374,5 +388,16 @@ export const bunnyShoe = (w: string, pink: string, nose: string) =>
   L('M 184 606 Q 188 611 191 606 Q 194 611 198 606', INK, 3) +
   ellipse(153, 600, 9, 6, pink) +
   ellipse(229, 600, 9, 6, pink);
+/** A big furry foot with claws. */
+export const wolfPaw = (c: string) =>
+  P(
+    'M 294 630 V 556 L 284 540 L 274 550 L 262 536 L 250 550 L 238 538 L 230 552 C 214 540 196 534 178 538 L 172 528 L 162 542 L 148 536 L 144 552 L 128 556 L 130 572 L 116 582 L 122 596 C 112 606 110 622 114 630 Q 118 641 132 641 H 285 Q 294 641 294 630 Z',
+    c,
+    F('M 100 624 C 160 632 250 630 300 616 V 650 H 100 Z', dk(c, 0.2)) +
+      F('M 276 530 H 300 V 640 H 280 Z', dk(c, 0.14)) +
+      L('M 196 560 L 202 572 L 208 562 M 226 578 L 232 590 L 238 580 M 170 566 L 175 577 L 181 568', dk(c, 0.35), 3.5),
+  ) +
+  L('M 156 640 C 150 622 154 608 164 602 M 200 640 C 194 622 198 608 208 602', INK, 4) +
+  [120, 162, 208].map((x) => P(`M ${x} 626 q 10 -9 20 0 q -1 14 -12 20 q -9 -6 -8 -20 Z`, '#FFF6EA', '', 3.5)).join('');
 /** The top of a sock, showing above a shoe. */
 export const sock = (c: string) => P('M 236 534 H 286 V 560 H 236 Z', c);

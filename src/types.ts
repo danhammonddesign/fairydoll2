@@ -39,6 +39,8 @@ export interface Item {
   back?: Draw;
   /** Drawn in front of everything (wands, bags). */
   front?: Draw;
+  /** Clothes: too short to reach her shoes. */
+  short?: boolean;
   /** Clothes: what is on her legs under them. */
   legs?: (color: string) => Legwear;
   /** Clothes with sleeves: where her hands end up. */

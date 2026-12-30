@@ -1,7 +1,7 @@
 import { C, INK, dk, lt } from './palette';
 import { LID } from './eyes';
 import { STITCH } from './motifs';
-import { F, L, P, at, both, ellipse, fit } from './ink';
+import { F, L, P, at, both, ellipse, fit, idFor } from './ink';
 import { HEART } from './motifs';
 
 // ---------------------------------------------------------------------------
@@ -26,6 +26,16 @@ export const BACK = fit(0.88, 300, 372, 300, 455);
 export const FEET = fit(0.675, 300, 641, 300, 641);
 
 export const SHADOW = ellipse(300, 642, 154, 11, INK, 0.17);
+
+/**
+ * The shadow her hem casts on the tops of her shoes, or her bare feet. It is
+ * kept inside whatever outlines the left foot is drawn with.
+ */
+export function hemShade(foot: string): string {
+  const outline = [...foot.matchAll(/<clipPath id="\w+"><path d="([^"]*)"/g)].map((m) => m[1]).join(' ');
+  const id = 's' + idFor(outline);
+  return `<clipPath id="${id}"><path d="${outline}"/></clipPath><g clip-path="url(#${id})">${F('M 104 500 Q 202 608 300 608 V 480 H 104 Z', INK, 0.26)}</g>`;
+}
 
 // --------------------------------------------------------------------- body
 

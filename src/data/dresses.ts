@@ -1,6 +1,8 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
 import {
+  FULL_MOON,
+  plaid,
   BAT,
   PATCH,
   RIBS,
@@ -112,7 +114,7 @@ export const DRESSES: Item[] = [
         ]
           .map(
             ([x, r], i) =>
-              `<g transform="translate(${300 + (x - 300) * 0.7} 440) rotate(${-r * 0.95})">${P('M 0 0 C -30 30 -26 66 0 92 C 26 66 30 30 0 0 Z', Math.abs(x - 300) % 64 ? lt(color, 0.22) : color, L('M 0 10 V 84', dk(color, 0.35), 3))}</g>`,
+              `<g transform="translate(${300 + (x - 300) * 0.7} 440) rotate(${-r * 0.95}) scale(1 ${1.2 - Math.abs(r) / 180})">${P('M 0 0 C -30 30 -26 66 0 92 C 26 66 30 30 0 0 Z', Math.abs(x - 300) % 64 ? lt(color, 0.22) : color, L('M 0 10 V 84', dk(color, 0.35), 3))}</g>`,
           )
           .join('') +
           P(
@@ -249,6 +251,7 @@ export const DRESSES: Item[] = [
     name: 'Hero Outfit',
     theme: 'hero',
     color: C.red,
+    short: true,
     hand: 'short',
     draw: ({ color, skin }) =>
       baggyShorts(C.blue) +
@@ -501,6 +504,25 @@ export const DRESSES: Item[] = [
       at(300, 390, 0.62, bow(C.black)) +
       both(P('M 256 372 L 270 370 L 292 396 L 268 416 Z', color)) +
       at(300, 424, 0.62, P(STAR(13, 0.7, 8), C.gold, '', 4) + F(circ(0, 0, 5), '#C8343F')),
+  },
+  {
+    id: 'werewolf',
+    name: 'Howl Dress',
+    theme: 'werewolf',
+    color: '#C94B48',
+    hand: 'overLong',
+    legs: () => ['#8B7F88'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'witch',
+        long: true,
+        sash: '#5B4C57',
+        sleeve: color,
+        trim: '#A79CA4',
+        inside: plaid('#4A3338'),
+      }) +
+      fur('#A79CA4') +
+      at(300, 446, 1.05, FULL_MOON()),
   },
   {
     id: 'gown-pinkP',

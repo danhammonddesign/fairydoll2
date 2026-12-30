@@ -18,7 +18,7 @@ import {
   FLAME,
   FLOWER,
 } from '../art/motifs';
-import { sneaker, platform, stomper, bunnyShoe, sock } from '../art/garments';
+import { wolfPaw, sneaker, platform, stomper, bunnyShoe, sock } from '../art/garments';
 import type { Item } from '../types';
 
 // Drawn at the feet's size, soles at y 641. Only the left shoe is drawn; the right
@@ -188,6 +188,13 @@ export const SHOES: Item[] = [
     color: C.black,
     draw: ({ color }) =>
       sock(C.cream) + stomper(color, { strap: '#C8343F', sole: '#8E3340', badge: F(STAR(11, 0.6, 8), C.gold) }),
+  },
+  {
+    id: 'werewolf',
+    name: 'Wolf Paws',
+    theme: 'werewolf',
+    color: '#8B7F88',
+    draw: ({ color }) => wolfPaw(color),
   },
   {
     id: 'heels-pinkP',

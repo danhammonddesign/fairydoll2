@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
 import {
+  FULL_MOON,
   PATCH,
   STITCH,
   BAT,
@@ -93,7 +94,7 @@ export const PANTS: Item[] = [
         ]
           .map(
             ([x, r], i) =>
-              `<g transform="translate(${300 + (x - 300) * 0.45} 452) rotate(${-r * 0.8})">${P('M 0 0 C -26 24 -22 54 0 76 C 22 54 26 24 0 0 Z', i % 3 ? color : lt(color, 0.22), L('M 0 10 V 68', dk(color, 0.35), 3))}</g>`,
+              `<g transform="translate(${300 + (x - 300) * 0.45} 452) rotate(${-r * 0.8}) scale(1 ${1.24 - Math.abs(r) / 150})">${P('M 0 0 C -26 24 -22 54 0 76 C 22 54 26 24 0 0 Z', i % 3 ? color : lt(color, 0.22), L('M 0 10 V 68', dk(color, 0.35), 3))}</g>`,
           )
           .join(''),
         450,
@@ -115,6 +116,7 @@ export const PANTS: Item[] = [
     name: 'Puppy Shorts',
     theme: 'dog',
     color: '#A9714B',
+    short: true,
     draw: ({ color }) =>
       baggyShorts(
         color,
@@ -194,6 +196,7 @@ export const PANTS: Item[] = [
     name: 'Fluffy Shorts',
     theme: 'bunny',
     color: '#FFF6EE',
+    short: true,
     draw: ({ color }) =>
       P(
         'M 252 450 H 348 C 364 474 392 498 402 518 q 4 16 -12 18 q -12 10 -24 3 q -14 10 -28 1 q -16 6 -28 -6 L 300 502 L 290 534 q -12 12 -28 6 q -14 9 -28 -1 q -12 7 -24 -3 q -16 -2 -12 -18 C 208 498 236 474 252 450 Z',
@@ -299,14 +302,13 @@ export const PANTS: Item[] = [
     theme: 'zombie',
     color: '#77658C',
     draw: ({ color }) =>
-      P(
-        'M 252 450 H 348 C 362 490 398 524 418 552 L 398 548 L 384 570 L 364 550 L 346 574 L 330 552 L 311 564 L 300 506 L 289 564 L 270 552 L 254 574 L 236 550 L 216 570 L 202 548 L 182 552 C 202 524 238 490 252 450 Z',
+      baggy(
         color,
         at(238, 514, 1, PATCH('#A8CF98'), -14) +
           F('M 338 500 Q 354 490 374 502 Q 368 516 348 514 Z', C.cream) +
           L('M 340 503 H 374 M 344 510 H 370', dk(color, 0.2), 2.5) +
-          at(362, 534, 0.9, STITCH(), 20) +
-          F('M 338 440 C 350 480 370 520 378 590 H 430 V 440 Z M 276 502 H 300 V 590 H 266 Z', INK, 0.12),
+          at(362, 534, 0.9, STITCH(), 20),
+        'M 252 450 H 348 C 362 490 398 524 418 552 L 398 548 L 384 570 L 364 550 L 346 574 L 330 552 L 311 564 L 300 506 L 289 564 L 270 552 L 254 574 L 236 550 L 216 570 L 202 548 L 182 552 C 202 524 238 490 252 450 Z',
       ) +
       band('#A97B52') +
       at(300, 461, 0.62, STITCH(C.cream, 4), 8),
@@ -336,7 +338,7 @@ export const PANTS: Item[] = [
     color: '#4A3A4C',
     draw: ({ color }) =>
       skirtOf(
-        'M 254 450 H 346 C 362 474 388 496 400 516 Q 384 540 362 522 Q 344 544 322 524 L 300 546 L 278 524 Q 256 544 238 522 Q 216 540 200 516 C 212 496 238 474 254 450 Z',
+        'M 254 450 H 346 C 362 474 388 496 400 516 Q 384 540 362 522 Q 344 544 322 524 L 300 534 L 278 524 Q 256 544 238 522 Q 216 540 200 516 C 212 496 238 474 254 450 Z',
         '#A82C42',
       ) +
       skirt(
@@ -361,6 +363,28 @@ export const PANTS: Item[] = [
         L('M 240 462 C 218 506 204 536 196 580 M 360 462 C 382 506 396 536 404 580', '#C8343F', 8) +
           L('M 262 470 C 250 506 240 536 238 580 M 338 470 C 350 506 360 536 362 580', lt(color, 0.25), 3),
       ) + band('#C8343F', at(300, 462, 1, P('M -9 -8 h 18 v 16 h -18 Z', C.gold, '', 3.5))),
+  },
+  {
+    id: 'werewolf',
+    name: 'Shredded Jeans',
+    theme: 'werewolf',
+    color: '#56719A',
+    draw: ({ color }) =>
+      baggy('#A79CA4') +
+      baggy(
+        color,
+        // Fur showing through the knees.
+        both(
+          P(
+            'M 222 506 L 234 498 L 244 504 L 256 496 L 270 504 L 262 516 L 268 524 L 250 522 L 240 530 L 232 520 L 220 518 Z',
+            '#A79CA4',
+            L('M 236 508 L 240 516 M 250 506 L 252 514', dk('#A79CA4', 0.35), 2.6),
+            3,
+          ),
+        ),
+        'M 252 450 H 348 C 360 484 390 514 408 538 L 390 536 L 380 554 L 362 538 L 346 558 L 330 540 L 310 552 L 300 504 L 290 552 L 270 540 L 254 558 L 238 538 L 220 554 L 210 536 L 192 538 C 210 514 240 484 252 450 Z',
+      ) +
+      band('#5B4C57', at(300, 462, 0.85, FULL_MOON())),
   },
   {
     id: 'starflares',

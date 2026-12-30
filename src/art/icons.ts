@@ -275,6 +275,14 @@ export const THEME_ICONS: Record<string, string> = {
   dracula:
     p('M 24 14 H 76 L 70 72 H 30 Z', C.black, F('M 26 52 H 80 V 66 H 26 Z', '#C8343F')) +
     p('M 8 72 Q 50 62 92 72 V 84 Q 50 94 8 84 Z', C.black),
+  werewolf:
+    p(
+      'M 10 8 L 38 26 H 62 L 90 8 L 88 50 L 94 62 L 82 66 L 76 80 L 50 94 L 24 80 L 18 66 L 6 62 L 12 50 Z',
+      '#8B7F88',
+    ) +
+    F('M 50 50 C 34 56 28 72 50 88 C 72 72 66 56 50 50 Z', C.cream) +
+    F('M 26 42 L 44 50 L 40 58 L 28 54 Z M 74 42 L 56 50 L 60 58 L 72 54 Z', '#F6C945') +
+    F('M 41 64 H 59 L 50 74 Z', INK),
   pinkP: tiny(P(HEART, C.coral, '', 2)),
   iceP: tiny(FLAKE(INK, 6) + FLAKE('#A9D3E6', 2.8)),
   fireP: at(50, 57, 3, P(FLAME, '#E9774B', '', 2)),
