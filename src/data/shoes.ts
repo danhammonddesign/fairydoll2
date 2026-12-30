@@ -1,4 +1,4 @@
-import { C, INK, RAINBOW, dk } from '../art/palette';
+import { C, INK, RAINBOW, dk, lt } from '../art/palette';
 import { F, L, P, at, circ } from '../art/ink';
 import {
   BRAIN,
@@ -18,7 +18,7 @@ import {
   FLAME,
   FLOWER,
 } from '../art/motifs';
-import { wolfPaw, sneaker, platform, stomper, bunnyShoe, sock } from '../art/garments';
+import { NILE, sandal, wolfPaw, sneaker, platform, stomper, bunnyShoe, sock } from '../art/garments';
 import type { Item } from '../types';
 
 // Drawn at the feet's size, soles at y 641. Only the left shoe is drawn; the right
@@ -104,9 +104,15 @@ export const SHOES: Item[] = [
     id: 'pharaoh',
     name: 'Gold Sandals',
     theme: 'pharaoh',
-    color: C.gold,
-    draw: ({ color }) =>
-      platform(color, { sole: '#FFF3DC', strap: '#3F6FB0', badge: P(circ(0, 0, 9), '#4DB6AC', '', 3) }),
+    color: NILE.gold,
+    draw: ({ color, skin }) => sandal(skin, color, lt(color, 0.15), P(circ(0, 0, 9), NILE.teal, '', 3)),
+  },
+  {
+    id: 'anubis',
+    name: 'Black Sandals',
+    theme: 'anubis',
+    color: NILE.black,
+    draw: ({ color, skin }) => sandal(skin, color, '#F6C65B', P(HEART, NILE.coral, '', 2.8)),
   },
   {
     id: 'astro',

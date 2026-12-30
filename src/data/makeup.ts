@@ -1,6 +1,7 @@
-import { C, INK, dk } from '../art/palette';
+import { C, INK, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse } from '../art/ink';
 import { BAT, BOLT, PLANET, HEART, STAR, MOON, SKULL, FLAKE, FLAME, WAVE, FLOWER, rainbowBadge } from '../art/motifs';
+import { NILE } from '../art/garments';
 import { SCARS, skullPaint, zombiePaint } from '../art/body';
 import { PRINCESSES } from './themes';
 import type { Item } from '../types';
@@ -178,20 +179,38 @@ export const MAKEUP: Item[] = [
   },
   {
     id: 'pharaoh',
-    name: 'Eye of Egypt',
+    name: 'Queen Eyes',
     theme: 'pharaoh',
-    color: '#3F8FB8',
+    frame: '182 208 236 206',
+    color: NILE.teal,
     face: (color) => ({
-      under: shade(color, C.gold, 0.7),
-      lip: '#C8583F',
+      under: shade(color, lt(color, 0.35), 0.8),
       over: both(
-        L('M 196 292 C 184 296 172 296 160 290', INK, 6.5) +
-          L(
-            'M 214 322 C 214 334 208 342 198 346 M 232 324 C 232 344 252 352 262 344 C 268 336 258 328 252 336',
-            INK,
-            5,
-          ),
+        P('M 196 292 C 180 294 162 286 150 266 C 164 272 176 272 190 268 Z', INK, '', 3) +
+          L('M 208 326 L 201 340 M 226 334 L 222 348', INK, 8) +
+          at(250, 350, 0.5, F(HEART, NILE.coral)),
       ),
+    }),
+  },
+  {
+    id: 'anubis',
+    name: 'Jackal Eyes',
+    theme: 'anubis',
+    frame: '182 208 236 206',
+    color: NILE.coral,
+    face: (color) => ({
+      mouth: 'cat',
+      under: shade(color, lt(color, 0.3), 0.75),
+      over:
+        nose(INK, 7) +
+        both(
+          P('M 196 288 C 180 290 164 284 152 268 C 166 272 178 270 192 264 Z', INK, '', 3) +
+            L(
+              'M 214 326 C 212 338 208 348 200 354 M 232 330 C 236 346 252 352 262 344 C 266 336 258 330 253 336',
+              INK,
+              5.5,
+            ),
+        ),
     }),
   },
   {

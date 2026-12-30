@@ -32,7 +32,7 @@ export const arms = (sleeve: Sleeve, left: string) =>
 /** Her left arm thrown up beside her head, elbow bent. */
 function raised([cut, skin, c = '', cuff = '', stripe]: Sleeve): string {
   const arm = limb('M 262 400 C 170 424 84 372 44 270', skin);
-  if (cut === 'bare') return arm;
+  if (cut === 'bare') return arm + (c && at(78, 340, 1, bangle(c, cuff), -24));
   if (cut === 'short') {
     return (
       arm +
@@ -149,14 +149,50 @@ export const scallops = (y0: number, rows: number, c: string) =>
     )
     .join('');
 
-/** A pharaoh's wide collar, in rings of beads. */
-export const broadCollar = P(
-  'M 262 372 Q 300 396 338 372 L 382 404 Q 300 474 218 404 Z',
-  '#F2B53F',
-  L('M 250 377 Q 300 414 350 377', '#3F6FB0', 7) +
-    L('M 240 388 Q 300 432 360 388', '#DC5548', 7) +
-    L('M 228 398 Q 300 452 372 398', '#4DB6AC', 8),
-);
+/** The colours of the Nile. */
+export const NILE = {
+  gold: '#D9A95B',
+  teal: '#4FB3AE',
+  mint: '#8CCFBB',
+  coral: '#EF7373',
+  black: '#3A3032',
+  linen: '#FFF6E8',
+};
+const SUN_COLLAR = 'M 262 372 Q 300 394 338 372 L 374 398 Q 300 452 226 398 Z';
+/** A wide Egyptian collar, striped like sunbeams. */
+export const sunCollar = (rays: string[], gold = NILE.gold) =>
+  P(
+    SUN_COLLAR,
+    rays[0],
+    [...Array(17)]
+      .map((_, i) => {
+        const x = 156 + i * 18;
+        return F(`M 300 330 L ${x} 470 H ${x + 18} Z`, rays[i % rays.length]);
+      })
+      .join('') +
+      L('M 226 394 Q 300 448 374 394', INK, 21) +
+      L('M 226 394 Q 300 448 374 394', gold, 14) +
+      L('M 254 372 Q 300 402 346 372', INK, 17) +
+      L('M 254 372 Q 300 402 346 372', gold, 10),
+  );
+/** Bare arms with a big bracelet on each; `wide` holds them clear of a dress. */
+export const bangles = (skin: string, c: string, gem: string, wide = false) =>
+  arms(
+    ['bare', skin, c, gem],
+    skin &&
+      limb(wide ? 'M 252 400 C 228 424 206 450 197 480' : 'M 252 398 C 230 424 214 442 206 466', skin) +
+        at(wide ? 206 : 215, wide ? 456 : 445, 1, bangle(c, gem), wide ? 27 : 34),
+  );
+const bangle = (c: string, gem: string) =>
+  P('M -18 -9 Q 0 -4 18 -9 V 7 Q 0 13 -18 7 Z', c, F('M -20 -3 Q 0 2 20 -3 V 2 Q 0 7 -20 2 Z', gem));
+/** The long panel hanging down the front of an Egyptian skirt. */
+export const panel = (c: string, edge: string, x = 300) =>
+  P(
+    `M ${x - 17} 414 H ${x + 17} L ${x + 27} 520 Q ${x} 530 ${x - 27} 520 Z`,
+    c,
+    L(`M ${x - 17} 412 L ${x - 27} 524 M ${x + 17} 412 L ${x + 27} 524`, edge, 11) +
+      F(`M ${x - 40} 511 Q ${x} 522 ${x + 40} 511 V 540 H ${x - 40} Z`, edge),
+  );
 /** A thick furry collar. */
 export const fur = (c: string) =>
   P(
@@ -388,6 +424,26 @@ export const bunnyShoe = (w: string, pink: string, nose: string) =>
   L('M 184 606 Q 188 611 191 606 Q 194 611 198 606', INK, 3) +
   ellipse(153, 600, 9, 6, pink) +
   ellipse(229, 600, 9, 6, pink);
+/** Crossed straps over her bare toes, on a thick sole. */
+export const sandal = (skin: string, c: string, sole: string, badge = '') =>
+  (skin
+    ? P(
+        'M 240 500 H 288 V 606 H 126 C 118 582 146 566 182 560 C 218 554 240 544 240 524 Z',
+        skin,
+        F('M 272 490 H 300 V 610 H 268 Z', dk(skin, 0.13)),
+      ) + L('M 146 596 Q 142 586 147 579 M 166 594 Q 162 582 168 574', dk(skin, 0.45), 4)
+    : // With no foot in it, the heel stands up behind the straps.
+      P('M 242 520 Q 266 532 290 520 V 606 H 126 C 120 592 136 582 160 582 C 200 582 238 580 242 520 Z', dk(c, 0.4))) +
+  P('M 238 512 L 294 542 V 562 L 238 530 Z', dk(c, 0.18)) +
+  P('M 293 512 L 214 552 C 212 562 216 572 224 576 L 293 532 Z', c) +
+  P(
+    'M 174 604 C 170 584 176 566 188 554 C 202 548 226 546 242 550 C 250 566 250 588 246 604 Z',
+    c,
+    F('M 226 540 H 260 V 610 H 230 Z', dk(c, 0.16)),
+  ) +
+  slab(sole, { arch: true, h: 598 }) +
+  L('M 116 612 H 290', dk(sole, 0.3), 4) +
+  at(209, 577, 1.15, badge);
 /** A big furry foot with claws. */
 export const wolfPaw = (c: string) =>
   P(

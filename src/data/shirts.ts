@@ -27,7 +27,20 @@ import {
   shellLines,
   emblem,
 } from '../art/motifs';
-import { bellL, bellS, stripesS, loose, side, collar, curve, scallops, broadCollar, fur } from '../art/garments';
+import {
+  bellL,
+  bellS,
+  stripesS,
+  loose,
+  side,
+  collar,
+  curve,
+  scallops,
+  sunCollar,
+  bangles,
+  NILE,
+  fur,
+} from '../art/garments';
 import { PRINCESSES } from './themes';
 import type { Item } from '../types';
 
@@ -208,15 +221,30 @@ export const SHIRTS: Item[] = [
   },
   {
     id: 'pharaoh',
-    name: 'Pharaoh Top',
+    name: 'Linen Wrap',
     theme: 'pharaoh',
-    color: '#3F6FB0',
+    color: NILE.linen,
+    draw: ({ color, skin }) =>
+      loose(
+        color,
+        L('M 262 404 L 350 440 M 246 424 L 350 466 M 230 448 L 320 486 M 338 404 L 300 422', dk(color, 0.2), 4),
+        { band: NILE.gold },
+      ) +
+      bangles(skin, NILE.gold, NILE.teal) +
+      sunCollar([NILE.teal, NILE.linen, NILE.coral, NILE.teal, NILE.black]) +
+      at(300, 448, 0.95, ANKH(NILE.coral)),
+  },
+  {
+    id: 'anubis',
+    name: 'Jackal Top',
+    theme: 'anubis',
+    color: NILE.mint,
     hand: 'short',
     draw: ({ color, skin }) =>
-      bellS(skin, color, C.gold) +
-      loose(color, curve(462, 5, C.cream), { band: C.gold }) +
-      broadCollar +
-      at(300, 456, 0.85, ANKH('#F7CE62')),
+      bellS(skin, lt(color, 0.2), '#F6C65B') +
+      loose(color, curve(416, 9, '#F6C65B') + curve(438, 9, '#F6C65B') + curve(460, 40, NILE.coral)) +
+      sunCollar([NILE.linen, NILE.coral], '#F6C65B') +
+      at(300, 452, 1.5, P(HEART, NILE.coral, '', 2.8)),
   },
   {
     id: 'astro',

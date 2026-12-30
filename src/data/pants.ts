@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
 import {
+  TEMPLE_CAT,
   FULL_MOON,
   PATCH,
   STITCH,
@@ -20,7 +21,7 @@ import {
   checks,
   emblem,
 } from '../art/motifs';
-import { scallops, band, skirtOf, skirt, tier, baggy, baggyShorts, snug } from '../art/garments';
+import { scallops, band, skirtOf, skirt, tier, baggy, baggyShorts, snug, NILE } from '../art/garments';
 import { PRINCESSES } from './themes';
 import type { Item } from '../types';
 
@@ -206,27 +207,61 @@ export const PANTS: Item[] = [
   },
   {
     id: 'pharaoh',
-    name: 'Royal Kilt',
+    name: 'Nile Kilt',
     theme: 'pharaoh',
-    color: '#FFF3DC',
+    color: NILE.linen,
     draw: ({ color }) =>
       skirt(
         'round',
         color,
-        L('M 262 450 L 226 540 M 276 450 L 252 540 M 338 450 L 374 540 M 324 450 L 348 540', dk(color, 0.16), 3.5) +
-          F('M 190 502 Q 300 526 410 502 V 545 H 190 Z', C.gold),
+        // The drapes part in front, with the lining showing between them.
+        F('M 284 446 H 316 C 332 474 342 500 350 550 H 250 C 258 500 268 474 284 446 Z', dk(color, 0.2)) +
+          both(
+            L('M 284 446 C 268 474 258 500 250 550', INK, 4) +
+              L('M 262 450 C 252 480 236 506 214 540 M 250 456 C 238 480 222 498 200 514', dk(color, 0.17), 4),
+          ),
       ) +
       drape(
         P(
-          'M 286 452 H 314 L 326 520 L 300 534 L 274 520 Z',
-          '#3F6FB0',
-          L('M 262 470 L 300 482 L 338 470 M 262 490 L 300 502 L 338 490 M 262 510 L 300 522 L 338 510', C.gold, 5),
-        ),
+          'M 285 452 H 315 L 324 518 Q 300 528 276 518 Z',
+          NILE.black,
+          L('M 285 448 L 276 522 M 315 448 L 324 522', NILE.gold, 9) +
+            F('M 260 511 Q 300 521 340 511 V 540 H 260 Z', NILE.gold),
+        ) + at(300, 492, 0.85, F(TEMPLE_CAT, NILE.gold)),
         450,
         1.1,
         1.42,
       ) +
-      band(C.gold, at(300, 462, 1, P(circ(0, 0, 10), '#4DB6AC', '', 3.5))),
+      P(
+        'M 254 446 Q 300 458 346 446 L 350 464 Q 300 477 250 464 Z',
+        NILE.black,
+        L('M 262 440 V 474 M 278 444 V 478 M 322 444 V 478 M 338 440 V 474', NILE.gold, 6),
+      ) +
+      at(300, 464, 1, P(circ(0, 0, 16, 11), NILE.gold, '', 3.8) + P(circ(0, 0, 9, 6), NILE.teal, '', 2.6)),
+  },
+  {
+    id: 'anubis',
+    name: 'Wrap Skirt',
+    theme: 'anubis',
+    color: NILE.linen,
+    draw: ({ color }) =>
+      skirt(
+        'round',
+        color,
+        F('M 262 446 H 300 C 304 486 316 510 346 550 H 240 Z', dk(color, 0.2)) +
+          L('M 300 446 C 304 486 316 510 346 550', INK, 4) +
+          L('M 318 452 C 326 482 344 506 372 536 M 334 452 C 344 474 364 494 392 510', dk(color, 0.17), 4) +
+          L('M 256 456 C 246 482 230 504 212 520', dk(color, 0.17), 4),
+      ) +
+      drape(
+        P('M 266 452 H 298 L 302 520 Q 278 528 254 518 Z', '#F6C65B') +
+          at(281, 474, 0.85, F(HEART, NILE.coral)) +
+          at(279, 499, 0.8, F(TEMPLE_CAT, NILE.black)),
+        450,
+        1.1,
+        1.42,
+      ) +
+      band(NILE.coral, at(282, 462, 1, P(circ(0, 0, 10), '#F6C65B', '', 3.5))),
   },
   {
     id: 'astro',

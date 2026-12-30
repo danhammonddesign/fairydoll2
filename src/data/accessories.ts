@@ -22,7 +22,7 @@ import {
   rainbowBadge,
 } from '../art/motifs';
 import { PRINCESSES } from './themes';
-import { HANDS } from '../art/garments';
+import { HANDS, NILE } from '../art/garments';
 import type { DrawCtx, Item } from '../types';
 
 // `back` goes behind her, `draw` around her neck, and `front` in her hand.
@@ -315,7 +315,7 @@ const goblet = (c: string) =>
     4,
   ) +
   at(0, -46, 0.62, F(HEART, '#C8343F'));
-const crookStick = 'M 0 60 V -70 C 0 -108 44 -108 44 -78 C 44 -62 28 -58 24 -68';
+const LONG_CROOK = 'M 0 112 V -66 C 0 -106 50 -106 50 -72 C 50 -64 47 -56 42 -50';
 const parasol = (c: string) =>
   L('M 0 40 V -120 M 0 40 C 0 56 -18 56 -18 42', INK, 13) +
   L('M 0 40 V -120 M 0 40 C 0 56 -18 56 -18 42', '#8E6CB8', 5) +
@@ -656,18 +656,40 @@ export const ACCESSORIES: Item[] = [
   },
   {
     id: 'pharaoh',
-    name: 'Royal Crook',
+    name: 'Candy Crook',
     theme: 'pharaoh',
-    frame: '312 404 150 186',
-    color: C.gold,
+    frame: '325 420 124 216',
+    color: NILE.teal,
     front: (ctx) =>
       held(
         ctx,
-        L(crookStick, INK, 17) +
-          L(crookStick, ctx.color, 9) +
-          L('M -5 -56 H 5 M -5 -36 H 5 M -5 -16 H 5 M -5 34 H 5 M -5 50 H 5', '#3F6FB0', 9) +
-          at(0, 0, 1, L('M 12 -99 L 16 -90 M 36 -99 L 31 -91', '#3F6FB0', 7)),
-        18,
+        L(LONG_CROOK, INK, 21) +
+          L(LONG_CROOK, ctx.color, 13) +
+          `<path d="${LONG_CROOK}" fill="none" stroke="${NILE.coral}" stroke-width="13" stroke-dasharray="13 15" stroke-linecap="butt"/>`,
+        8,
+      ),
+  },
+  {
+    id: 'anubis',
+    name: 'Jackal Staff',
+    theme: 'anubis',
+    frame: '325 420 124 216',
+    color: '#5A4B4E',
+    front: (ctx) =>
+      held(
+        ctx,
+        at(
+          0,
+          10,
+          0.9,
+          P(
+            'M -7 116 L -5 -56 C -24 -72 -26 -122 14 -124 C 48 -124 56 -96 50 -70 L 60 -44 L 34 -66 C 40 -92 36 -106 16 -106 C -4 -104 -4 -80 9 -66 L 7 116 Q 0 122 -7 116 Z',
+            ctx.color,
+            F('M 3 -60 H 12 V 120 H 3 Z', dk(ctx.color, 0.3)) +
+              F('M -10 -50 H 12 V -40 H -10 Z M -10 -32 H 12 V -26 H -10 Z M -10 96 H 12 V 106 H -10 Z', '#F6C65B'),
+          ),
+        ),
+        6,
       ),
   },
   {

@@ -111,6 +111,31 @@ export const rainbowBadge = (bands = RAINBOW) =>
   P('M -14 8 A 14 14 0 0 1 14 8 H 1.5 A 1.5 1.5 0 0 0 -1.5 8 Z', bands[3], arc(bands), 1.8);
 const ANKH_PATH = 'M 0 0 C -13 -12 -8 -23 0 -23 C 8 -23 13 -12 0 0 V 17 M -11 3 H 11';
 export const ANKH = (c: string) => L(ANKH_PATH, INK, 9) + L(ANKH_PATH, c, 4.4);
+/** A friendly cobra with her hood up, standing on (0, 0). */
+export const COBRA = (c: string, teal: string, coral: string) =>
+  P(
+    'M -20 0 C -18 -24 -54 -34 -54 -68 C -54 -96 -24 -106 0 -106 C 24 -106 54 -96 54 -68 C 54 -34 18 -24 20 0 Q 0 9 -20 0 Z',
+    c,
+    F('M -11 8 C -9 -26 -43 -40 -43 -68 C -40 -88 40 -88 43 -68 C 43 -40 9 -26 11 8 Z', coral) +
+      F('M -11 -112 H 11 L 60 -90 V -46 H -60 V -90 Z', teal) +
+      F(
+        'M -20 0 C -18 -24 -54 -34 -54 -68 C -54 -96 -24 -106 0 -106 L 0 -90 C -20 -90 -43 -84 -43 -68 C -43 -42 -11 -28 -11 10 Z M 20 0 C 18 -24 54 -34 54 -68 C 54 -96 24 -106 0 -106 L 0 -90 C 20 -90 43 -84 43 -68 C 43 -42 11 -28 11 10 Z',
+        c,
+      ) +
+      F('M -10 -90 H 10 V 10 H -10 Z', '#FFF6E8') +
+      L('M -10 -62 H 10 M -10 -49 H 10 M -10 -36 H 10 M -10 -23 H 10 M -10 -10 H 10', coral, 4.5),
+  ) +
+  L('M 0 -86 V -73 L -5 -67 M 0 -73 L 5 -67', '#C8453F', 3.6) +
+  P(
+    'M -31 -100 C -36 -124 -18 -134 0 -134 C 18 -134 36 -124 31 -100 C 26 -86 12 -82 0 -82 C -12 -82 -26 -86 -31 -100 Z',
+    c,
+    F('M 12 -140 H 44 V -76 H 8 C 22 -90 24 -116 12 -140 Z', dk(c, 0.16)),
+  ) +
+  F(circ(-14, -109, 5) + circ(14, -109, 5), INK) +
+  L('M -9 -96 Q 0 -89 9 -96', INK, 3.6);
+/** A cat sitting up very straight, like the ones carved in Egypt. */
+export const TEMPLE_CAT =
+  'M -12 18 H 12 V 13 H 10 C 13 2 8 -5 3 -9 L 5 -14 L 4 -21 L 0 -17 H -4 L -8 -21 L -9 -13 C -9 -9 -6 -7 -5 -5 C -9 2 -8 8 -8 13 H -12 Z';
 const RING = 'M -10 3 C -23 11 -18 15 0 8 C 19 1 25 -8 10 -6';
 /** A little planet with a ring. */
 export const PLANET = (c: string, ring = C.gold) =>

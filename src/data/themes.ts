@@ -35,6 +35,7 @@ const CHARACTERS: Theme[] = [
   { id: 'hero', name: 'Superhero' },
   { id: 'bunny', name: 'Bunny' },
   { id: 'pharaoh', name: 'Pharaoh' },
+  { id: 'anubis', name: 'Anubis' },
   { id: 'astro', name: 'Astronaut' },
   { id: 'skater', name: 'Skater Girl' },
   { id: 'snow', name: 'Snowboarder' },

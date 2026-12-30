@@ -6,12 +6,12 @@ piece with a tap.
 
 ## Costumes
 
-The wardrobe is built around **26 costumes**, and every category has a matching
+The wardrobe is built around **27 costumes**, and every category has a matching
 piece for each one — so a witch hat, witch dress and witch boots are all there
 to be found together.
 
 🧙‍♀️ Witch · 🧚 Fairy · 🐱 Cat · 🐶 Puppy · 🖤 Gothic · 🧜‍♀️ Mermaid ·
-🦄 Unicorn · 🩰 Ballerina · 🦸‍♀️ Superhero · 🐰 Bunny · 🐍 Pharaoh ·
+🦄 Unicorn · 🩰 Ballerina · 🦸‍♀️ Superhero · 🐰 Bunny · 🐍 Pharaoh · ☥ Anubis ·
 🚀 Astronaut · 🛹 Skater Girl · 🏂 Snowboarder · 🦇 Gothic Girl ·
 🧟‍♀️ Zombie · 💀 Skeleton · 🧛‍♀️ Vampire · 🎩 Dracula · 🐺 Werewolf
 
@@ -27,15 +27,15 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | 👧 Doll | 20 characters — a zombie, a skeleton, a vampire and Dracula among them — and dots above them for 33 skin colours, from bubblegum to midnight to cocoa, + her own |
 | 💇‍♀️ Hair | 19 hairstyles for any doll, and dots above them for 14 hair colours + her own |
 | 👀 Eyes | 15 kinds, each with its own pupils and lashes — sparkle, cat, snake, evil, angel… — and dots above them for 19 colours + her own |
-| 👸 Costumes | All 26, each putting on the whole matching set in one tap |
+| 👸 Costumes | All 27, each putting on the whole matching set in one tap |
 | 🏰 Places | 18 moving backgrounds — castle, rolling waves, snowfall, a night city, an erupting volcano… |
-| 👑 Hats | 26 + "no hat" — one per costume |
-| 👗 Dresses | 26 + "no dress" |
-| 👚 Shirts | 28 + "no shirt" |
-| 👖 Pants | 30 + "no pants" — skirts, tutus, leggings, shorts, flares and baggies |
-| 👟 Shoes | 26 + bare feet |
-| 🧚 Extras | 40 + "nothing" — a dozen pairs of wings, tails, capes, wands, bags |
-| 💄 Makeup | 27 + natural — whiskers, masks, gems, themed lids and lips |
+| 👑 Hats | 27 + "no hat" — one per costume |
+| 👗 Dresses | 27 + "no dress" |
+| 👚 Shirts | 29 + "no shirt" |
+| 👖 Pants | 31 + "no pants" — skirts, tutus, leggings, shorts, flares and baggies |
+| 👟 Shoes | 27 + bare feet |
+| 🧚 Extras | 41 + "nothing" — a dozen pairs of wings, tails, capes, wands, bags |
+| 💄 Makeup | 28 + natural — whiskers, masks, gems, themed lids and lips |
 
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
 away the dress — the way a real dress-up box works. The **dice** dresses the same doll
@@ -84,7 +84,7 @@ whatever is in her hand.
 - `src/art/` — palette, drawing helpers, small motifs, body and hair, and
   `garments.ts`: the shared sleeves, skirts, bodices and shoes every costume
   is assembled from
-- `src/data/themes.ts` — the 26 costumes and their palettes
+- `src/data/themes.ts` — the 27 costumes and their palettes
 - `src/data/` — one file per wardrobe category
 - `src/data/looks.ts` — the hair and eye colours
 - `src/data/index.ts` — what tapping an option does, and saving between visits

@@ -3,7 +3,7 @@ import {
   BONE_EDGE,
   BRAIN,
   bone,
-  ANKH,
+  COBRA,
   BAT,
   PLANET,
   SMILE,
@@ -254,7 +254,12 @@ export const THEME_ICONS: Record<string, string> = {
     p('M 16 66 C 16 46 32 38 50 38 C 68 38 84 46 84 66 C 84 86 68 94 50 94 C 32 94 16 86 16 66 Z', '#FFF6EE') +
     F(circ(36, 64, 4.5, 6) + ' ' + circ(64, 64, 4.5, 6), INK) +
     F('M 45 72 H 55 L 50 78 Z', C.coral),
-  pharaoh: at(50, 55, 1.85, ANKH(C.gold)),
+  pharaoh: at(50, 92, 0.66, COBRA('#D9A95B', '#4FB3AE', '#EF7373')),
+  anubis:
+    p('M 16 58 C 14 34 22 14 32 4 L 47 36 H 53 L 68 4 C 78 14 86 34 84 58 L 66 72 L 58 94 H 42 L 34 72 Z', '#3A3032') +
+    F('M 26 46 C 24 32 28 22 32 16 L 40 38 Z M 74 46 C 76 32 72 22 68 16 L 60 38 Z', '#8CCFBB') +
+    F('M 26 54 L 44 58 L 38 66 Z M 74 54 L 56 58 L 62 66 Z', '#F6C65B') +
+    F('M 43 84 H 57 L 50 91 Z', '#EF7373'),
   astro: tiny(PLANET('#8E86C4'), 0.6),
   skater: tiny(SMILE()),
   snow:

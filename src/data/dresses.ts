@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
 import {
+  TEMPLE_CAT,
   FULL_MOON,
   plaid,
   BAT,
@@ -40,7 +41,10 @@ import {
   baggy,
   baggyShorts,
   band,
-  broadCollar,
+  sunCollar,
+  bangles,
+  panel,
+  NILE,
   fur,
 } from '../art/garments';
 import type { Item } from '../types';
@@ -295,34 +299,74 @@ export const DRESSES: Item[] = [
   },
   {
     id: 'pharaoh',
-    name: 'Pharaoh Gown',
+    name: 'Nile Gown',
     theme: 'pharaoh',
-    color: '#FFF3DC',
+    color: NILE.linen,
     hand: 'overShort',
-    legs: () => [C.gold],
     draw: ({ color, skin }) =>
-      gown(skin, color, {
-        hem: 'round',
-        sleeve: color,
-        trim: C.gold,
-        inside:
-          L(
-            'M 268 420 C 256 460 236 490 214 540 M 284 420 C 278 460 266 500 256 550 M 332 420 C 344 460 364 490 386 540',
-            dk(color, 0.16),
-            3.5,
-          ) +
-          F('M 160 488 Q 300 520 440 488 V 550 H 160 Z', C.gold) +
-          L('M 160 498 Q 300 530 440 498', '#3F6FB0', 7),
-      }) +
       drape(
-        P(
-          'M 284 414 H 316 L 330 528 Q 300 538 270 528 Z',
-          '#3F6FB0',
-          L('M 260 444 L 300 456 L 340 444 M 260 468 L 300 480 L 340 468 M 260 492 L 300 504 L 340 492', C.gold, 6),
-        ),
+        // Two long drapes that part in the middle, over a darker lining.
+        P(flare(HEMS.round, 372, 512, 0.1), dk(color, 0.2)) +
+          P(
+            flare(
+              'M 270 372 H 330 C 350 420 398 470 414 516 Q 384 534 344 524 C 338 490 326 452 312 420 H 288 C 274 452 262 490 256 524 Q 216 534 186 516 C 202 470 250 420 270 372 Z',
+              372,
+              512,
+              0.2,
+            ),
+            color,
+            sheen +
+              both(L('M 262 420 C 250 456 230 490 204 526 M 276 424 C 264 460 252 494 240 530', dk(color, 0.17), 4)) +
+              L('M 262 384 L 330 410 M 258 396 L 312 418 M 270 376 L 340 402', dk(color, 0.17), 3.5),
+          ) +
+          panel(NILE.black, NILE.gold) +
+          at(300, 454, 0.72, L('M 0 -18 q 9 5 0 10 t 0 10 t 0 10 t 0 8', NILE.gold, 5)) +
+          at(300, 490, 0.8, F(TEMPLE_CAT, NILE.gold)) +
+          P(
+            'M 256 410 Q 300 422 344 410 L 350 430 Q 300 444 250 430 Z',
+            NILE.black,
+            L('M 262 404 L 256 440 M 278 408 L 274 444 M 322 408 L 326 444 M 338 404 L 344 440', NILE.gold, 6),
+          ),
       ) +
-      broadCollar +
-      at(300, 458, 0.95, P(circ(0, 0, 12), '#4DB6AC', '', 3.4)),
+      bangles(skin, NILE.gold, NILE.teal, true) +
+      sunCollar([NILE.teal, NILE.linen, NILE.coral, NILE.teal, NILE.black]) +
+      at(300, 443, 1, P(circ(0, 0, 17, 12), NILE.gold, '', 3.8) + P(circ(0, 0, 10, 6.5), NILE.teal, '', 2.6)),
+  },
+  {
+    id: 'anubis',
+    name: 'Jackal Gown',
+    theme: 'anubis',
+    color: NILE.linen,
+    hand: 'overShort',
+    draw: ({ color, skin }) =>
+      drape(
+        P(flare(HEMS.round, 372, 512, 0.14), dk(color, 0.2)) +
+          // Wrapped over to one side.
+          P(
+            flare('M 270 372 L 300 372 L 292 508 Q 240 520 194 500 C 206 466 250 420 270 372 Z', 372, 512, 0.2),
+            color,
+            L('M 262 420 C 250 456 232 486 210 510', dk(color, 0.17), 4),
+          ) +
+          P(
+            flare(
+              'M 280 372 H 330 C 350 420 398 470 412 520 Q 378 540 344 524 C 316 512 296 486 288 452 Z',
+              372,
+              512,
+              0.2,
+            ),
+            color,
+            sheen +
+              L('M 304 424 C 320 462 346 494 384 516 M 324 420 C 338 450 360 478 396 500', dk(color, 0.17), 4) +
+              L('M 280 390 L 340 402 M 280 404 L 340 414', dk(color, 0.17), 3.5),
+          ) +
+          panel('#F6C65B', '#F6C65B', 286) +
+          at(287, 452, 0.85, F(HEART, NILE.coral)) +
+          at(286, 473, 0.62, L('M 0 0 C -13 -12 -8 -23 0 -23 C 8 -23 13 -12 0 0 V 17 M -11 3 H 11', NILE.black, 6)) +
+          at(286, 498, 0.72, F(TEMPLE_CAT, NILE.black)) +
+          P('M 256 410 Q 300 422 344 410 L 348 424 Q 300 438 252 424 Z', NILE.coral),
+      ) +
+      bangles(skin, '#F6C65B', '#F6C65B', true) +
+      sunCollar([NILE.mint, NILE.coral], '#F6C65B'),
   },
   {
     id: 'astro',
