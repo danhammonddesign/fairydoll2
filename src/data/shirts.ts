@@ -1,6 +1,7 @@
 import { C, INK, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  CALAVERA,
   plaid,
   FULL_MOON,
   BRAIN,
@@ -391,6 +392,22 @@ export const SHIRTS: Item[] = [
       ) +
       both(P('M 254 372 L 276 376 L 290 392 L 262 404 Z', color, plaid('#4A3338'))) +
       at(344, 452, 0.72, FULL_MOON()),
+  },
+  {
+    id: 'sugar',
+    name: 'Fiesta Top',
+    theme: 'sugar',
+    color: '#E8487F',
+    hand: 'short',
+    draw: ({ color, skin }) =>
+      bellS(skin, C.cream, '#3FB5AC') +
+      loose(color, curve(462, 40, C.black) + L('M 200 462 Q 300 484 400 462', '#F6A32D', 5)) +
+      both(at(256, 446, 0.72, FLOWER('#F6A32D', C.cream, false))) +
+      collar(
+        '#3FB5AC',
+        'M 252 373 Q 300 398 348 373 L 366 398 Q 356 412 342 405 Q 332 419 317 411 Q 300 424 283 411 Q 268 419 258 405 Q 244 412 234 398 Z',
+      ) +
+      at(300, 438, 1.5, CALAVERA()),
   },
   {
     id: 'dogbone',

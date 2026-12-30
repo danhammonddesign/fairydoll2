@@ -46,11 +46,13 @@ function layers(outfit: Outfit, happy = false): string[] {
   const { dress, shirt, pants } = { dress: worn('dress'), shirt: worn('shirt'), pants: worn('pants') };
   const wearingDress = outfit.dress !== 'none';
   const barefoot = outfit.shoes === 'none';
-  const leggings = !wearingDress && pants?.legs?.(colorOf('pants'));
+  const leggings = wearingDress
+    ? dress?.hem === 'leggings' && dress.legs?.(colorOf('dress'))
+    : pants?.legs?.(colorOf('pants'));
   const stockings = wearingDress && !barefoot && dress?.legs?.(colorOf('dress'));
   const hand = happy ? 'up' : ((wearingDress ? dress : shirt)?.hand ?? 'bare');
 
-  const bottom = wearingDress ? dress : outfit.pants !== 'none' && !leggings ? pants : undefined;
+  const bottom = leggings ? undefined : wearingDress ? dress : outfit.pants !== 'none' ? pants : undefined;
 
   const art = (cat: WearableId, part: 'draw' | 'back' | 'front' = 'draw') =>
     worn(cat)?.[part]?.({ color: colorOf(cat), skin, hand, shoes: !barefoot }) ?? '';

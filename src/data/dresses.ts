@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
 import {
+  CALAVERA,
   TEMPLE_CAT,
   FULL_MOON,
   plaid,
@@ -42,6 +43,8 @@ import {
   baggyShorts,
   band,
   sunCollar,
+  snug,
+  bellS,
   bangles,
   panel,
   NILE,
@@ -568,6 +571,43 @@ export const DRESSES: Item[] = [
       }) +
       fur('#A79CA4') +
       at(300, 446, 1.05, FULL_MOON()),
+  },
+  {
+    id: 'sugar',
+    name: 'Fiesta Dress',
+    theme: 'sugar',
+    color: C.black,
+    hem: 'leggings',
+    hand: 'short',
+    legs: () => [C.cream, C.black],
+    draw: ({ color, skin }) =>
+      // Short and full, to show off her stripy leggings.
+      snug(C.cream, '', C.black) +
+      bellS(skin, color, '#3FB5AC') +
+      `<g transform="translate(0 44.6) scale(1 0.88)">` +
+      P(
+        'M 236 450 H 364 C 378 466 392 482 402 494 Q 386 514 367 500 Q 350 517 333 504 Q 316 520 300 505 Q 284 520 267 504 Q 250 517 233 500 Q 214 514 198 494 C 208 482 222 466 236 450 Z',
+        '#E8487F',
+        L(
+          'M 244 478 L 234 506 M 272 484 L 267 512 M 300 486 V 514 M 328 484 L 333 512 M 356 478 L 366 506',
+          dk('#E8487F', 0.3),
+          3,
+        ),
+      ) +
+      loose(
+        color,
+        F('M 200 464 Q 300 488 400 464 V 510 H 200 Z', '#3FB5AC') + L('M 200 464 Q 300 488 400 464', C.cream, 4),
+      ) +
+      both(
+        at(250, 452, 0.72, FLOWER('#F6A32D', C.cream, false)) + F(circ(272, 420, 3) + circ(262, 434, 2.4), '#3FB5AC'),
+      ) +
+      P(
+        'M 252 373 Q 300 398 348 373 L 366 398 Q 356 412 342 405 Q 332 419 317 411 Q 300 424 283 411 Q 268 419 258 405 Q 244 412 234 398 Z',
+        '#E8487F',
+        L('M 244 392 Q 300 420 356 392', C.cream, 3.5),
+      ) +
+      at(300, 440, 1.5, CALAVERA()) +
+      '</g>',
   },
   {
     id: 'gown-pinkP',

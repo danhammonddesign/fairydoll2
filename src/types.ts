@@ -41,8 +41,8 @@ export interface Item {
   back?: Draw;
   /** Drawn in front of everything (wands, bags). */
   front?: Draw;
-  /** Clothes: whether they stop above her shoes, or bunch up on them. Otherwise they hang over them. */
-  hem?: 'short' | 'slouch';
+  /** Clothes: whether they stop above her shoes, bunch up on them, or have leggings under them. Otherwise they hang over them. */
+  hem?: 'short' | 'slouch' | 'leggings';
   /** Clothes: what is on her legs under them. */
   legs?: (color: string) => Legwear;
   /** Clothes with sleeves: where her hands end up. */
@@ -51,6 +51,8 @@ export interface Item {
   pins?: string;
   /** Hats: how her hair makes room. */
   fit?: HatFit;
+  /** Makeup: the eyes that go with it, unless the player picks others. */
+  eyes?: { style: EyeStyleId; color: string };
   /** Makeup: what it does to her face. */
   face?: (color: string) => FaceLook;
 }

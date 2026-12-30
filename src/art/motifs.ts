@@ -36,6 +36,20 @@ export const SKULL = (c = '#FFF8EE') =>
   ) +
   F(circ(-5.2, -1, 3.2, 3.9) + ' ' + circ(5.2, -1, 3.2, 3.9), INK) +
   F('M 0 3 l -1.8 3 h 3.6 Z', INK);
+/** A sugar skull: heart eyes, a flower on her forehead and icing dots. */
+export const CALAVERA = (c = '#FFF8EE', heart = '#E8487F', icing = '#3FB5AC') =>
+  P(
+    'M -14 -3 C -14 -19 14 -19 14 -3 C 14 3 11 6 8.5 7.5 L 8 12 Q 5.5 14.5 2.8 12 Q 0 14.5 -2.8 12 Q -5.5 14.5 -8 12 L -8.5 7.5 C -11 6 -14 3 -14 -3 Z',
+    c,
+    '',
+    2.6,
+  ) +
+  at(-5.8, -1.4, 0.42, F(HEART, heart)) +
+  at(5.8, -1.4, 0.42, F(HEART, heart)) +
+  at(0, -9.4, 0.27, FLOWER(icing, '#F2B53F', false)) +
+  F(circ(-10.4, 3.2, 1.1) + circ(10.4, 3.2, 1.1) + circ(-6.4, -10, 1) + circ(6.4, -10, 1), icing) +
+  F('M 0 3 l -1.7 2.8 h 3.4 Z', INK) +
+  L('M -5 9 H 5 M -2.8 7.6 V 10.6 M 0 7.6 V 10.6 M 2.8 7.6 V 10.6', INK, 1.1);
 /** The same with no outline, for printing on cloth. */
 export const skullFlat = (c: string, bg: string) =>
   F(

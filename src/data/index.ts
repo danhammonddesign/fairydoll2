@@ -89,6 +89,15 @@ export type DollPart = 'skin' | 'hair' | 'eyes';
 /** Where a chosen colour is kept: per item, or per doll for skin, hair and eyes. */
 export const paintKey = (cat: WearableId | DollPart, id: string) => `${cat}:${id}`;
 
+/** The eyes that come with the makeup she has on, if any. */
+const madeUpEyes = (o: Outfit) => findItem('makeup', o.makeup)?.eyes;
+
+/**
+ * Who a chosen look belongs to. Eyes picked over makeup that brings its own are
+ * kept apart, so that her usual ones are still there when it comes off.
+ */
+const owner = (o: Outfit, part: DollPart) => (part === 'eyes' && madeUpEyes(o) ? `${o.doll}+${o.makeup}` : o.doll);
+
 /** The colour the player painted this item, if any. */
 export const paintOf = (o: Outfit, cat: WearableId): string | undefined => o.paints[paintKey(cat, o[cat])];
 
@@ -105,10 +114,10 @@ export const paintItem = (o: Outfit, cat: WearableId, color: string | null) =>
 
 /** Colour the doll's skin, hair or eyes, or pass null for her own. */
 export const paintDoll = (o: Outfit, part: DollPart, color: string | null) =>
-  withPaint(o, paintKey(part, o.doll), color);
+  withPaint(o, paintKey(part, owner(o, part)), color);
 
 /** The skin, hair or eye colour the player gave her, if any. */
-export const dollPaintOf = (o: Outfit, part: DollPart): string | undefined => o.paints[paintKey(part, o.doll)];
+export const dollPaintOf = (o: Outfit, part: DollPart): string | undefined => o.paints[paintKey(part, owner(o, part))];
 
 const PLAIN_EYES: EyeStyleId = 'gradient';
 
@@ -117,8 +126,9 @@ const ownEyes = (id: string): EyeStyleId => DOLLS.find((d) => d.id === id)?.eyeS
 /** Give this doll a kind of eyes. Her own are simply left out. */
 function withEyes(o: Outfit, style: EyeStyleId): Outfit {
   const eyeStyles = { ...o.eyeStyles };
-  if (style === ownEyes(o.doll)) delete eyeStyles[o.doll];
-  else eyeStyles[o.doll] = style;
+  const key = owner(o, 'eyes');
+  if (style === (madeUpEyes(o)?.style ?? ownEyes(o.doll))) delete eyeStyles[key];
+  else eyeStyles[key] = style;
   return { ...o, eyeStyles };
 }
 
@@ -136,16 +146,18 @@ export type DollLook = Doll & { naturalSkin: string; naturalHair: string; natura
 /** The doll, in whatever skin, hair and eye colour the player gave her. */
 export function dollOf(o: Outfit): DollLook {
   const doll = DOLLS.find((d) => d.id === o.doll) ?? DOLLS[0];
+  const madeUp = madeUpEyes(o);
+  const naturalEye = madeUp?.color ?? doll.eye;
   return {
     ...doll,
     naturalHair: doll.hair,
     naturalSkin: doll.skin,
-    naturalEye: doll.eye,
-    eyeStyle: o.eyeStyles[doll.id] ?? ownEyes(doll.id),
+    naturalEye,
+    eyeStyle: o.eyeStyles[owner(o, 'eyes')] ?? madeUp?.style ?? ownEyes(doll.id),
     skin: o.paints[paintKey('skin', doll.id)] ?? doll.skin,
     hairStyle: o.hairdos[doll.id] ?? doll.hairStyle,
     hair: o.paints[paintKey('hair', doll.id)] ?? doll.hair,
-    eye: o.paints[paintKey('eyes', doll.id)] ?? doll.eye,
+    eye: o.paints[paintKey('eyes', owner(o, 'eyes'))] ?? naturalEye,
   };
 }
 
@@ -252,13 +264,14 @@ export function lookFrom(o: Outfit): Outfit {
   const keys = [
     paintKey('skin', o.doll),
     paintKey('hair', o.doll),
-    paintKey('eyes', o.doll),
+    paintKey('eyes', owner(o, 'eyes')),
     ...WEARABLES.filter((cat) => o[cat] !== 'none').map((cat) => paintKey(cat, o[cat])),
   ];
   for (const key of keys) if (o.paints[key]) paints[key] = o.paints[key];
   const look: Outfit = { ...DEFAULT_OUTFIT, doll: o.doll, scene: o.scene, paints, hairdos: {}, eyeStyles: {} };
   if (o.hairdos[o.doll]) look.hairdos[o.doll] = o.hairdos[o.doll];
-  if (o.eyeStyles[o.doll]) look.eyeStyles[o.doll] = o.eyeStyles[o.doll];
+  const eyes = owner(o, 'eyes');
+  if (o.eyeStyles[eyes]) look.eyeStyles[eyes] = o.eyeStyles[eyes];
   for (const cat of WEARABLES) look[cat] = o[cat];
   return look;
 }
@@ -268,12 +281,12 @@ export const sameLook = (a: Outfit, b: Outfit) => JSON.stringify(lookFrom(a)) ==
 /** Put a saved look back on, exactly as it was, keeping other painted colours. */
 export function wearLook(current: Outfit, look: Outfit): Outfit {
   const paints = { ...current.paints };
-  for (const key of ['skin', 'hair', 'eyes'] as const) delete paints[paintKey(key, look.doll)];
+  for (const part of ['skin', 'hair', 'eyes'] as const) delete paints[paintKey(part, owner(look, part))];
   for (const cat of WEARABLES) delete paints[paintKey(cat, look[cat])];
   const hairdos = { ...current.hairdos };
   delete hairdos[look.doll];
   const eyeStyles = { ...current.eyeStyles };
-  delete eyeStyles[look.doll];
+  delete eyeStyles[owner(look, 'eyes')];
   return {
     ...look,
     paints: { ...paints, ...look.paints },

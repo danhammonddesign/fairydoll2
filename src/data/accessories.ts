@@ -1,6 +1,8 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  CALAVERA,
+  bowFlat,
   FULL_MOON,
   BRAIN,
   BAT,
@@ -818,6 +820,23 @@ export const ACCESSORIES: Item[] = [
     color: '#8B7F88',
     back: ({ color }) => wolfTail(color),
     draw: () => moonCollar,
+  },
+  {
+    id: 'sugar',
+    name: 'Skull Maraca',
+    theme: 'sugar',
+    frame: '336 410 124 152',
+    color: '#FFF8EE',
+    front: (ctx) =>
+      held(
+        ctx,
+        L('M 0 34 V -42', INK, 16) +
+          L('M 0 34 V -42', '#F6A32D', 8) +
+          at(-7, -40, 1, P(bowFlat, '#3FB5AC', '', 3), 150) +
+          at(7, -40, 1, P(bowFlat, '#3FB5AC', '', 3), 30) +
+          at(0, -72, 2.1, CALAVERA(ctx.color)),
+        46,
+      ),
   },
   ...PRINCESSES.map((p): Item => {
     const { own, head } = WANDS[p.id];

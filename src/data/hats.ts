@@ -681,6 +681,47 @@ export const HATS: Item[] = [
       L('M 300 170 V 188', INK, 4),
   },
   {
+    id: 'sugar',
+    name: 'Fiesta Crown',
+    theme: 'sugar',
+    frame: '92 36 416 230',
+    color: '#E8487F',
+    fit: 'crown',
+    draw: ({ color }) =>
+      // Leaves, then the flowers, with the biggest in the middle.
+      both(
+        [
+          [148, 232, -70],
+          [160, 186, -48],
+          [192, 148, -30],
+          [232, 118, -20],
+          [272, 100, -6],
+        ]
+          .map(([x, y, a]) =>
+            at(
+              x,
+              y,
+              1,
+              P('M 0 14 C -15 2 -13 -16 0 -28 C 13 -16 15 2 0 14 Z', '#4FA56B', L('M 0 12 V -18', '#357A4E', 3)),
+              a,
+            ),
+          )
+          .join(''),
+      ) +
+      [
+        [156, 226, 1.15, -30, '#8E5FC0'],
+        [444, 226, 1.15, 30, '#8E5FC0'],
+        [178, 190, 1.4, -20, '#F6A32D'],
+        [422, 190, 1.4, 20, '#F6A32D'],
+      ]
+        .map(([x, y, s, r, c]) => at(+x, +y, +s, FLOWER(c as string, C.cream), +r))
+        .join('') +
+      both(at(212, 158, 1.75, ROSE(color), -14)) +
+      both(at(254, 134, 1.45, FLOWER('#3FB5AC', C.gold), -8)) +
+      at(300, 120, 2.3, ROSE(color)) +
+      both(F(circ(196, 176, 3.5) + circ(234, 142, 3.5) + circ(275, 122, 3.5), C.cream)),
+  },
+  {
     id: 'crown-pinkP',
     name: 'Pink Crown',
     theme: 'pinkP',

@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
 import {
+  CALAVERA,
   TEMPLE_CAT,
   FULL_MOON,
   PATCH,
@@ -421,6 +422,15 @@ export const PANTS: Item[] = [
         { shoes, ragged: true },
       ) +
       band('#5B4C57', at(300, 462, 0.85, FULL_MOON())),
+  },
+  {
+    id: 'sugar',
+    name: 'Stripy Leggings',
+    theme: 'sugar',
+    frame: '205 436 190 110',
+    color: C.black,
+    legs: (color) => [C.cream, color],
+    draw: ({ color }) => snug(C.cream, '', color) + band('#E8487F', at(300, 463, 0.8, CALAVERA())),
   },
   {
     id: 'starflares',

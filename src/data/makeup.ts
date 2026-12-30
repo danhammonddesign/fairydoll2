@@ -339,6 +339,44 @@ export const MAKEUP: Item[] = [
       over: nose('#3B3233', 13) + whisk('#3B3233'),
     }),
   },
+  {
+    id: 'sugar',
+    name: 'Sugar Skull',
+    theme: 'sugar',
+    frame: '150 186 300 200',
+    color: '#3FB5AC',
+    eyes: { style: 'hearts', color: '#E8487F' },
+    face: (color) => ({
+      mouth: 'stitched',
+      blush: '#F09BB4',
+      paint:
+        F('M 0 0 H 600 V 600 H 0 Z', '#FFF8EE', 0.94) +
+        // A ring of petals around each eye.
+        both(
+          [...Array(14)]
+            .map((_, i) => {
+              const a = (i / 14) * 2 * Math.PI;
+              return P(
+                circ(+(238 + 46 * Math.cos(a)).toFixed(1), +(286 + 41 * Math.sin(a)).toFixed(1), 11.5),
+                i % 2 ? color : lt(color, 0.45),
+                '',
+                2.6,
+              );
+            })
+            .join('') +
+            ellipse(238, 286, 47, 42, dk(color, 0.35)) +
+            F(circ(262, 345, 2.8) + circ(251, 349, 2.2) + circ(188, 334, 3) + circ(183, 322, 2.2), '#E8487F'),
+        ) +
+        // For girls with no fringe.
+        at(300, 214, 1.15, FLOWER('#E8487F', C.gold)) +
+        both(
+          L('M 278 214 C 262 206 252 214 256 222 C 260 228 268 224 266 219', color, 3.5) +
+            F(circ(244, 214, 2.6), '#F6A32D'),
+        ) +
+        at(300, 246, 0.7, F(HEART, '#E8487F')),
+      over: at(300, 309, 0.85, `<g transform="rotate(180)">${F(HEART, INK)}</g>`),
+    }),
+  },
   ...PRINCESSES.map((p): Item => {
     const { own, deep, lip, cheeks } = PAINTED[p.id];
     return {

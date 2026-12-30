@@ -4,6 +4,7 @@ import {
   BRAIN,
   bone,
   COBRA,
+  CALAVERA,
   BAT,
   PLANET,
   SMILE,
@@ -288,6 +289,7 @@ export const THEME_ICONS: Record<string, string> = {
     F('M 50 50 C 34 56 28 72 50 88 C 72 72 66 56 50 50 Z', C.cream) +
     F('M 26 42 L 44 50 L 40 58 L 28 54 Z M 74 42 L 56 50 L 60 58 L 72 54 Z', '#F6C945') +
     F('M 41 64 H 59 L 50 74 Z', INK),
+  sugar: at(50, 53, 3.1, CALAVERA()),
   pinkP: tiny(P(HEART, C.coral, '', 2)),
   iceP: tiny(FLAKE(INK, 6) + FLAKE('#A9D3E6', 2.8)),
   fireP: at(50, 57, 3, P(FLAME, '#E9774B', '', 2)),

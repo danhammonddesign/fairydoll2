@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, dk, lt } from '../art/palette';
 import { F, L, P, at, circ } from '../art/ink';
 import {
+  ROSE,
   BRAIN,
   STITCH,
   BAT,
@@ -201,6 +202,13 @@ export const SHOES: Item[] = [
     theme: 'werewolf',
     color: '#8B7F88',
     draw: ({ color }) => wolfPaw(color),
+  },
+  {
+    id: 'sugar',
+    name: 'Rose Shoes',
+    theme: 'sugar',
+    color: C.black,
+    draw: ({ color }) => platform(color, { sole: '#E8487F', strap: '#3FB5AC', badge: at(0, 0, 0.62, ROSE('#E8487F')) }),
   },
   {
     id: 'heels-pinkP',

@@ -193,10 +193,10 @@ export const face = (skin: string, eyes: string, open: boolean, look: FaceLook =
         : ''),
   ) + features(skin, look.happy ? both(JOY) : eyes, look);
 
-/** Makeup up close, on skin that fills the frame, with her eyes shut to show it off. */
-export const closeUp = (skin: string, look: FaceLook = {}) =>
+/** Makeup up close, on skin that fills the frame, with her eyes shut to show it off, unless they are part of it. */
+export const closeUp = (skin: string, look: FaceLook = {}, eyes = both(LID)) =>
   F('M 0 0 H 600 V 600 H 0 Z', skin) +
   (look.paint ?? '') +
   cheeks(skin, look.blush) +
   (look.scars ?? '') +
-  features(skin, both(LID), look);
+  features(skin, eyes, look);

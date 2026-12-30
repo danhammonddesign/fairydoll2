@@ -35,7 +35,7 @@ function pieceOf(cat: Category['id'], item: Item, color: string, doll: DollLook)
     case 'eyes':
       return eyes(doll.eye, doll.eyeStyle, 12);
     case 'makeup':
-      return closeUp(doll.skin, item.face?.(color));
+      return closeUp(doll.skin, item.face?.(color), item.eyes && eyes(item.eyes.color, item.eyes.style));
     case 'shoes':
       return pairOf(item.draw?.(ctx) ?? bareleg(doll.skin));
     case 'accessory':
