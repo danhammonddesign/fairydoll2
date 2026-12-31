@@ -183,9 +183,6 @@ export const NOTE = (c: string) =>
   L('M -5 9 V -11 L 9 -14 V 6', INK, 6.5) +
   P(circ(-8, 9, 5, 4) + circ(6, 6, 5, 4), c, '', 2.4) +
   L('M -5 9 V -11 L 9 -14 V 6', c, 2.4);
-export const CANDY = (c: string) =>
-  P('M -9 0 L -20 -8 V 8 Z M 9 0 L 20 -8 V 8 Z', lt(c, 0.45), '', 2.4) +
-  P(circ(0, 0, 10), c, L('M -8 -9 Q 2 0 -4 12 M 1 -12 Q 10 0 4 12', '#FFFFFF', 3), 2.4);
 export const CARROT =
   P('M -3 -11 C -12 -16 -8 -24 -4 -23 C -4 -30 4 -30 4 -23 C 8 -24 12 -16 3 -11 Z', '#7CC36A', '', 2.4) +
   P('M -8 -11 H 8 C 10 -2 4 14 0 20 C -4 14 -10 -2 -8 -11 Z', '#F59A45', L('M -8 -3 H -2 M 7 4 H 1', INK, 1.8), 2.4);
@@ -272,7 +269,7 @@ export const loopyStraw = (x: number, y: number, juice: string) => {
 };
 
 // ------------------------------------------------------------- zombie hands
-// Drawn standing on the ground at 0, 0, with enough arm to go under it.
+// These and the mummies stand on the ground at 0, 0, with enough of them to go under it.
 
 /** Fingers are thick lines. Outlines go under everything, so that the hand is all one shape. */
 const palm = (skin: string, fingers: string, back: string) =>
@@ -311,27 +308,29 @@ const bony = (_: string, cloth: string) => L(BONES, INK, 20) + L(BONES, '#FFF8EE
 
 const GREENS = ['#9CC57F', '#8DB8A2', '#B3C58A'];
 const RAGS = ['#6E7FA6', '#8E6CB8', '#A8715A', '#5B7F78'];
-const DIRT = '#8A6B58';
-const mound =
+/** A heap of earth, with whatever it is coming out of the top. */
+const mound = (dirt: string) =>
   P(
     'M -58 14 C -56 -6 -38 -4 -31 -13 C -20 -23 -8 -14 0 -19 C 12 -25 20 -14 31 -13 C 42 -8 56 -6 58 14 Q 0 25 -58 14 Z',
-    DIRT,
-    F('M -70 8 Q 0 20 70 2 V 40 H -70 Z', dk(DIRT, 0.2)) + F(circ(-24, -2, 4) + circ(20, -5, 3.4), lt(DIRT, 0.3)),
-  ) + P('M -66 14 l 7 -8 l 9 7 l -5 7 Z M 52 17 l 8 -9 l 9 6 l -4 8 Z', DIRT, '', 3.6);
-const ABOVE = 'M -90 -210 H 90 V 6 H -90 Z';
+    dirt,
+    F('M -70 8 Q 0 20 70 2 V 40 H -70 Z', dk(dirt, 0.2)) + F(circ(-24, -2, 4) + circ(20, -5, 3.4), lt(dirt, 0.3)),
+  ) + P('M -66 14 l 7 -8 l 9 7 l -5 7 Z M 52 17 l 8 -9 l 9 6 l -4 8 Z', dirt, '', 3.6);
+const ABOVE = 'M -130 -230 H 130 V 6 H -130 Z';
 
-/** Hands that burst out of the ground, wave about, and sink again: [x, y, size, when in ms]. */
-export const undead = (spots: [x: number, y: number, size: number, wait: number][], ms: number) =>
+/** Where something comes out of the ground: x, y, size, and when in ms. */
+type Spot = [x: number, y: number, size: number, wait: number];
+
+/** Things that burst out of the ground, sway about, and sink again. */
+const outOfTheGround = (spots: Spot[], ms: number, dirt: string, one: (i: number) => string) =>
   spots
     .map(([x, y, size, wait], i) => {
-      const hand = pick([reaching, grabbing, bony, grabbing, reaching], i)(pick(GREENS, i), pick(RAGS, i));
       const life = `animation-delay:${wait}ms;animation-duration:${ms - wait - 60}ms`;
       return (
         `<g transform="translate(${x} ${y}) scale(${i % 2 ? -size : size} ${size})">` +
         `<clipPath id="above"><path d="${ABOVE}"/></clipPath>` +
-        `<g clip-path="url(#above)"><g class="rising" style="${life}"><g class="grasping" style="animation-delay:${-i * 170}ms">${hand}</g></g></g>` +
-        `<g class="mound" style="${life}">${mound}</g></g>` +
-        burst([CRUMB(DIRT), CRUMB(dk(DIRT, 0.2))], x, y - 12, 95 * size, {
+        `<g clip-path="url(#above)"><g class="rising" style="${life}"><g class="grasping" style="animation-delay:${-i * 170}ms">${one(i)}</g></g></g>` +
+        `<g class="mound" style="${life}">${mound(dirt)}</g></g>` +
+        burst([CRUMB(dirt), CRUMB(dk(dirt, 0.2))], x, y - 12, 95 * size, {
           n: 8,
           wait: wait + 180,
           ms: 750,
@@ -340,3 +339,72 @@ export const undead = (spots: [x: number, y: number, size: number, wait: number]
       );
     })
     .join('');
+
+export const zombieHands = (spots: Spot[], ms: number) =>
+  outOfTheGround(spots, ms, '#8A6B58', (i) =>
+    pick([reaching, grabbing, bony, grabbing, reaching], i)(pick(GREENS, i), pick(RAGS, i)),
+  );
+
+// ----------------------------------------------------------------- mummies
+
+const LINEN = '#F6EBD6';
+const wraps = (d: string) => L(d, dk(LINEN, 0.3), 3.4);
+const MUMMY_ARMS = 'M -30 -58 C -52 -56 -66 -66 -74 -88 M 30 -58 C 52 -56 66 -66 74 -88';
+/** What its eyes do, by turns. */
+const PEEPERS = [
+  P(circ(-15, -122, 10) + circ(15, -122, 10), '#FFFFFF', '', 3) + F(circ(-12, -121, 5) + circ(18, -121, 5), INK),
+  P(circ(-15, -122, 10), '#FFFFFF', '', 3) +
+    F(circ(-13, -121, 5), INK) +
+    L('M 6 -121 Q 15 -129 24 -121', '#FFFFFF', 4.5),
+  at(-15, -121, 1, F(HEART, '#F58BB0')) + at(15, -121, 1, F(HEART, '#F58BB0')),
+  L('M -24 -118 Q -15 -128 -6 -118 M 6 -118 Q 15 -128 24 -118', '#FFFFFF', 4.5),
+];
+/** Something from its tomb to wear. */
+const FINERY = [
+  () => '',
+  // A striped headdress like hers.
+  (c: string) =>
+    P(
+      'M -43 -132 C -40 -176 40 -176 43 -132 L 52 -78 H 34 L 32 -132 Q 0 -150 -32 -132 L -34 -78 H -52 Z',
+      '#F0BE4E',
+      L(
+        'M -24 -168 L -34 -134 M 0 -174 V -138 M 24 -168 L 34 -134 M -52 -112 H -32 M -54 -94 H -32 M 52 -112 H 32 M 54 -94 H 32',
+        c,
+        8,
+      ),
+    ) + P(circ(0, -152, 7), '#D9574C', '', 3),
+  // A bow.
+  () => at(20, -158, 0.42, P(bowTie, C.pink, '', 7) + P(circ(0, 0, 10), C.pink, '', 7), 14),
+  // A gold collar.
+  (c: string) =>
+    P('M -34 -76 Q 0 -58 34 -76 L 40 -58 Q 0 -34 -40 -58 Z', '#F0BE4E', L('M -38 -66 Q 0 -45 38 -66', c, 5), 3.6),
+];
+const bowTie = 'M -5 0 C -24 -26 -48 -20 -46 0 C -48 20 -24 26 -5 0 Z M 5 0 C 24 -26 48 -20 46 0 C 48 20 24 26 5 0 Z';
+
+/** A little mummy, arms up, coming undone at the edges. */
+const mummy = (i: number, trim: string) =>
+  L('M 74 -88 C 92 -84 84 -62 98 -54', INK, 13) +
+  L('M 74 -88 C 92 -84 84 -62 98 -54', LINEN, 6) +
+  L(MUMMY_ARMS, INK, 33) +
+  L(MUMMY_ARMS, LINEN, 24) +
+  wraps(
+    'M -44 -70 L -50 -47 M -60 -83 L -72 -66 M -84 -84 L -64 -92 M 44 -70 L 50 -47 M 60 -83 L 72 -66 M 84 -84 L 64 -92',
+  ) +
+  P(
+    'M -36 -80 H 36 C 44 -40 44 20 40 200 H -40 C -44 20 -44 -40 -36 -80 Z',
+    LINEN,
+    F('M 16 -90 H 60 V 200 H 14 C 26 40 26 -40 16 -90 Z', dk(LINEN, 0.13)) +
+      wraps('M -50 -52 L 50 -66 M -50 -34 L 50 -46 M -50 -24 L 50 -14 M -50 -8 L 50 4 M -50 22 L 50 10'),
+  ) +
+  P(
+    'M -44 -118 C -44 -146 -26 -164 0 -164 C 26 -164 44 -146 44 -118 C 44 -90 26 -74 0 -74 C -26 -74 -44 -90 -44 -118 Z',
+    LINEN,
+    F('M 12 -170 H 60 V -70 H 6 C 30 -86 34 -140 12 -170 Z', dk(LINEN, 0.13)) +
+      wraps('M -50 -148 L 30 -168 M -50 -138 L 50 -154 M -50 -94 L 50 -100 M -40 -84 L 40 -88') +
+      P('M -52 -134 Q 0 -146 52 -136 V -110 Q 0 -102 -52 -110 Z', '#4A4042', '', 3.4),
+  ) +
+  pick(PEEPERS, i) +
+  pick(FINERY, i)(trim);
+
+export const mummies = (spots: Spot[], ms: number, trim: string) =>
+  outOfTheGround(spots, ms, '#E2BC7A', (i) => mummy(i, trim));

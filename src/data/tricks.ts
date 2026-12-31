@@ -8,7 +8,6 @@ import {
   BREATH,
   BUBBLES,
   BUTTERFLY,
-  CANDY,
   CARROT,
   FEATHER,
   FISH,
@@ -29,6 +28,7 @@ import {
   flyingBroom,
   jets,
   loopyStraw,
+  mummies,
   petals,
   puffs,
   rain,
@@ -38,7 +38,7 @@ import {
   skateboard,
   smoke,
   snowboard,
-  undead,
+  zombieHands,
 } from '../art/tricks';
 import type { ScreenEffect } from '../components/WholeScreen';
 import type { TrickSound } from '../sounds';
@@ -277,12 +277,40 @@ export const TRICKS: Record<string, Trick> = {
     }),
   },
   pharaoh: {
-    ms: 2600,
-    she: 'bounce',
-    it: 'twirl',
+    ms: 5000,
+    she: 'summon',
+    it: 'conjure',
     up: true,
-    sound: 'magic',
-    fx: (c) => ({ front: rain([CANDY(c), CANDY('#EE7FA4'), CANDY('#F6C65B')], 18, { over: 650, size: 1.9 }) }),
+    sound: 'mummies',
+    fx: (c) => ({
+      // The outermost are only there on wide screens.
+      behind: mummies(
+        [
+          [40, 640, 0.9, 950],
+          [562, 640, 0.9, 1150],
+          [-150, 640, 0.9, 1500],
+          [752, 640, 0.9, 1600],
+        ],
+        5000,
+        c,
+      ),
+      over: [500, 1200, 1900, 2600]
+        .map((wait) => burst([SHINE, ANKH('#F6C65B')], ...TIP, 130, { n: 9, wait, ms: 800, size: 1.1 }))
+        .join(''),
+      front:
+        rise([SHINE, ANKH('#F6C65B')], 12, { over: 2400, wait: 400, size: 1.2 }) +
+        mummies(
+          [
+            [150, 748, 0.8, 700],
+            [456, 752, 0.8, 900],
+            [302, 782, 0.84, 1350],
+            [-60, 756, 0.84, 1750],
+            [664, 756, 0.84, 1900],
+          ],
+          5000,
+          c,
+        ),
+    }),
   },
   anubis: {
     ms: 2600,
@@ -302,7 +330,7 @@ export const TRICKS: Record<string, Trick> = {
     sound: 'undead',
     fx: () => ({
       // The outermost are only there on wide screens.
-      behind: undead(
+      behind: zombieHands(
         [
           [96, 634, 0.86, 1050],
           [506, 634, 0.86, 1250],
@@ -316,7 +344,7 @@ export const TRICKS: Record<string, Trick> = {
       over: [500, 1200, 1900, 2600].map((wait) => burst([GLOW, SHINE], ...TIP, 120, { n: 9, wait, ms: 800 })).join(''),
       front:
         rise([GLOW], 14, { over: 2400, wait: 400, size: 1.3 }) +
-        undead(
+        zombieHands(
           [
             [190, 716, 1.02, 700],
             [420, 722, 1.02, 900],

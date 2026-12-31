@@ -899,18 +899,29 @@
 .it-swish .prop {
   animation: swish var(--t) ease-in-out both;
 }
-@keyframes twirl-it {
-  0%,
-  8% {
+/* Twice round over her head, and then held high to wave them up. */
+@keyframes conjure {
+  0% {
     transform: none;
   }
-  80%,
+  16%,
+  34%,
+  52%,
+  70% {
+    transform: rotate(710deg) scale(1.15);
+  }
+  25%,
+  43%,
+  61% {
+    transform: rotate(734deg) scale(1.2);
+  }
+  84%,
   100% {
-    transform: rotate(1440deg);
+    transform: rotate(720deg);
   }
 }
-.it-twirl .prop {
-  animation: twirl-it var(--t) ease-in-out both;
+.it-conjure .prop {
+  animation: conjure var(--t) ease-in-out both;
 }
 @keyframes shake {
   0%,

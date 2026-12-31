@@ -143,6 +143,28 @@ const TRICK_SOUNDS = {
     ['sawtooth', 104, 74, 3.4, 0.9, 0.25],
     ['hiss', 300, 90, 4.1, 0.6, 1.4],
   ],
+  mummies: [
+    ['hiss', 80, 150, 0.1, 1.5, 1.6],
+    // A snake charmer's tune, over drums.
+    ...again(
+      every(0.2, 17, 0.55),
+      (at, i) =>
+        [
+          [
+            'square',
+            293.7 * 2 ** ([0, 1, 4, 5, 4, 1, 0, 1, 4, 5, 7, 8, 7, 5, 4, 1, 0][i] / 12),
+            0,
+            at,
+            i === 16 ? 0.8 : 0.22,
+            0.2,
+          ],
+        ] as Voice[],
+    ),
+    ...again(every(0.4, 9, 0.55), (at) => [['sine', 150, 60, at, 0.2, 1]] as Voice[]),
+    // Sand falling off each of them.
+    ...again([0.95, 1.15, 1.2, 1.4, 1.6, 2], (at) => [['hiss', 3400, 1200, at, 0.3, 0.6]] as Voice[]),
+    ['hiss', 2600, 500, 4.1, 0.7, 0.9],
+  ],
   slurp: again(every(0.13, 9, 0.9), (at, i) => [['sine', 320 + i * 40, 520 + i * 60, at, 0.1, 0.7]]),
   creak: [
     ['sawtooth', 130, 240, 0.1, 0.5, 0.2],
