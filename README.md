@@ -101,6 +101,8 @@ whatever is in her hand.
 - `src/instruments.ts`, `src/music.ts` — the instruments, and what plays the tunes on them
 - `src/recordings` — every place's tune played on real instruments.
   `tools/music/render.py` makes them from the scores in `tools/music/scores.py`
+- `src/data/tricks.ts` — what each extra does when she is tapped: her move, the extra's, the sound, and what
+  flies out. The moves are in `src/tricks.css`, the pictures in `src/art/tricks.ts` and the sounds in `src/sounds.ts`
 - `src/Showcase.tsx` — dev-only contact sheets of every item, and every hat on every hairstyle, at `/?showcase`
 
 ## Playing without internet

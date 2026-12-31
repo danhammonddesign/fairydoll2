@@ -11,6 +11,7 @@ import { Menu, MenuItem } from './components/Menu';
 import { SceneSvg } from './components/SceneSvg';
 import { Sparkles } from './components/Sparkles';
 import { Tile } from './components/Tile';
+import { trickOf, type Trick } from './data/tricks';
 import {
   CATEGORIES,
   CLOSET_SIZE,
@@ -40,7 +41,7 @@ import {
 import { PALETTE, RAINBOW, against } from './art/palette';
 import { GRAIN } from './art/grain';
 import { BUTTON_ICONS, TAB_ICONS } from './art/icons';
-import { play, setPlace, setSound, soundsOn, type SoundKind } from './sounds';
+import { play, playTrick, setPlace, setSound, soundsOn, type SoundKind } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
 /** Effects drawn over the doll, at the same size as her. */
@@ -82,6 +83,9 @@ export default function App() {
   const [burst, setBurst] = useState<{ id: number; at: CategoryId } | null>(null);
   /** Set while she jumps for joy; a new number starts it again. */
   const [party, setParty] = useState<number | null>(null);
+  /** Her trick, while she's doing it. Anything new on her puts a stop to it. */
+  const [show, setShow] = useState<{ outfit: Outfit; trick: Trick } | null>(null);
+  const trick = !party && show?.outfit === outfit ? show.trick : undefined;
   /** Bumped by Surprise and Undo, so the tray also moves to the new pick. */
   const [rolls, setRolls] = useState(0);
   const closet = useCloset();
@@ -92,6 +96,7 @@ export default function App() {
   const optionsRef = useRef<HTMLDivElement>(null);
   const partyTimer = useRef<number | undefined>(undefined);
   const cheerTimer = useRef<number | undefined>(undefined);
+  const trickTimer = useRef<number | undefined>(undefined);
 
   const category = CATEGORIES.find((c) => c.id === active)!;
   const chosenId = selectedId(outfit, active);
@@ -213,6 +218,16 @@ export default function App() {
     partyTimer.current = window.setTimeout(() => setParty(null), PARTY_MS);
   }
 
+  /** She was tapped: whatever extra she has on does its trick. More taps wait for the end of it. */
+  function perform() {
+    if (trick || party) return;
+    const next = trickOf(outfit.accessory);
+    playTrick(next.sound);
+    setShow({ outfit, trick: next });
+    window.clearTimeout(trickTimer.current);
+    trickTimer.current = window.setTimeout(() => setShow(null), next.ms);
+  }
+
   /** What tapping each option would give, for the pictures on the buttons. */
   const previews = useMemo(
     () => category.items.map((item) => applyItem(outfit, active, item.id)),
@@ -275,11 +290,19 @@ export default function App() {
             key={`doll${party ?? ''}`}
             outfit={outfit}
             happy={!!party}
+            trick={trick}
             className="alive overflow-visible h-full w-full p-3 roomy:p-6 tablet:p-6 drop-shadow-xl"
           />
           {party && <Confetti key={`front${party}`} className={OVER_DOLL} />}
           {burst && <Sparkles key={`burst${burst.id}`} at={burst.at} className={OVER_DOLL} />}
         </div>
+
+        {/* Just her part of the stage, so that taps on the sky do nothing. */}
+        <button
+          aria-label="Tap her for a trick"
+          onClick={perform}
+          className="absolute inset-y-0 left-1/2 aspect-[2/3] h-full max-w-full -translate-x-1/2 rounded-3xl"
+        />
 
         <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRAIN }} aria-hidden />
 

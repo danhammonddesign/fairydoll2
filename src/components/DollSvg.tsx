@@ -1,4 +1,4 @@
-import { memo, useMemo } from 'react';
+import { memo, useMemo, type CSSProperties } from 'react';
 import {
   BACK,
   BODY,
@@ -21,8 +21,10 @@ import { arms, cheer } from '../art/garments';
 import { both, limb } from '../art/ink';
 import { HAIR_STYLES, locks, tuck, type HairStyle } from '../art/hair';
 import { dollOf, findItem, paintOf } from '../data';
+import type { Trick } from '../data/tricks';
 import type { Item, Outfit, WearableId } from '../types';
 import { Art } from './Art';
+import '../tricks.css';
 
 interface Props {
   outfit: Outfit;
@@ -30,12 +32,16 @@ interface Props {
   className?: string;
   /** Jumping for joy with her hands in the air. */
   happy?: boolean;
+  /** What she's in the middle of doing. */
+  trick?: Trick;
 }
 
 const bareArms = (skin: string) => arms(['bare', skin], limb('M 252 396 C 230 424 214 442 206 466', skin));
 
+type Fx = Partial<Record<'behind' | 'under' | 'over' | 'front', string>>;
+
 /** The whole doll as a stack of drawings, back to front. */
-function layers(outfit: Outfit, happy = false): string[] {
+function layers(outfit: Outfit, happy: boolean, handsUp: boolean, fx: Fx = {}): string[] {
   const doll = dollOf(outfit);
   const { skin, hair, naturalHair: own } = doll;
   const style: HairStyle = HAIR_STYLES[doll.hairStyle];
@@ -50,12 +56,17 @@ function layers(outfit: Outfit, happy = false): string[] {
     ? dress?.hem === 'leggings' && dress.legs?.(colorOf('dress'))
     : pants?.legs?.(colorOf('pants'));
   const stockings = wearingDress && !barefoot && dress?.legs?.(colorOf('dress'));
-  const hand = happy ? 'up' : ((wearingDress ? dress : shirt)?.hand ?? 'bare');
+  const hand = handsUp ? 'up' : ((wearingDress ? dress : shirt)?.hand ?? 'bare');
 
   const bottom = leggings ? undefined : wearingDress ? dress : outfit.pants !== 'none' ? pants : undefined;
 
   const art = (cat: WearableId, part: 'draw' | 'back' | 'front' = 'draw') =>
     worn(cat)?.[part]?.({ color: colorOf(cat), skin, hand, shoes: !barefoot }) ?? '';
+  /** Her extra, named so that tricks can move it. */
+  const extra = (part: 'draw' | 'back' | 'front', name: string) => {
+    const drawing = art('accessory', part);
+    return drawing && `<g class="${name}">${drawing}</g>`;
+  };
 
   const foot = barefoot ? bareleg(skin, leggings || undefined) : art('shoes');
   const hat = worn('hat');
@@ -93,34 +104,57 @@ function layers(outfit: Outfit, happy = false): string[] {
   return [
     SHADOW,
     HEAD(art('hat', 'back') + tuck(style.back(hair, hat?.fit, own), hat?.fit)),
-    BACK(art('accessory', 'back')),
+    BACK(extra('back', 'back')),
+    fx.under ? `<g class="fx">${fx.under}</g>` : '',
     // Shoes go on before the clothes, so that hems drape over them.
     FEET(
       (barefoot ? '' : legs(leggings || stockings || [skin])) +
         both(foot + (bottom && bottom.hem !== 'short' ? hemShade(foot, bottom.hem === 'slouch') : '')),
     ),
     // Her big head hides her shoulders, but not hands thrown in the air.
-    ...(happy
-      ? [BODY(neck(skin)), ...head, BODY(cheer(clothes) + art('accessory'))]
-      : [BODY(neck(skin) + clothes + art('accessory')), ...head]),
-    BODY(art('accessory', 'front')),
+    ...(handsUp
+      ? [BODY(neck(skin)), ...head, BODY(cheer(clothes) + extra('draw', 'its'))]
+      : [BODY(neck(skin) + clothes + extra('draw', 'its')), ...head]),
+    BODY(extra('front', 'front')),
+    fx.over ? `<g class="fx">${fx.over}</g>` : '',
   ];
 }
 
-export const DollSvg = memo(function DollSvg({ outfit, viewBox = STAGE, className, happy }: Props) {
-  const drawing = useMemo(() => layers(outfit, happy), [outfit, happy]);
+export const DollSvg = memo(function DollSvg({ outfit, viewBox = STAGE, className = '', happy = false, trick }: Props) {
+  const fx = useMemo(
+    () => trick?.fx?.(paintOf(outfit, 'accessory') ?? findItem('accessory', outfit.accessory)!.color),
+    [outfit, trick],
+  );
+  const drawing = useMemo(() => layers(outfit, happy || !!trick, happy || !!trick?.up, fx), [outfit, happy, trick, fx]);
+  const timing = trick && ({ '--t': `${trick.ms}ms`, '--beat': `${trick.beat ?? trick.ms}ms` } as CSSProperties);
   return (
-    <svg viewBox={viewBox} className={className} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <svg
+      viewBox={viewBox}
+      className={trick ? `${className} trick it-${trick.it}` : className}
+      style={timing}
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid meet"
+    >
       <g strokeLinejoin="round" strokeLinecap="round">
+        {fx?.behind && (
+          <g className="fx">
+            <Art svg={fx.behind} />
+          </g>
+        )}
         {/* Her shadow stays on the ground when she jumps. */}
-        <g className={happy ? 'cheer-shadow' : undefined}>
+        <g className={happy ? 'cheer-shadow' : trick ? 'trick-shadow' : undefined}>
           <Art svg={drawing[0]} />
         </g>
-        <g className={happy ? 'cheer' : undefined}>
+        <g className={happy ? 'cheer' : trick ? `she-${trick.she}` : undefined}>
           {drawing.slice(1).map((svg, i) => (
             <Art key={i} svg={svg} />
           ))}
         </g>
+        {fx?.front && (
+          <g className="fx">
+            <Art svg={fx.front} />
+          </g>
+        )}
       </g>
     </svg>
   );

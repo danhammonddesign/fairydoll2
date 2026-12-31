@@ -445,7 +445,7 @@ const held = (ctx: DrawCtx, art: string, turn: number) => {
   const up = ctx.hand === 'up';
   return (
     `<g class="arm-right">` +
-    at(x + 2, y - 4, 1.25, art, up ? 14 : turn) +
+    at(x + 2, y - 4, 1.25, `<g class="prop">${art}</g>`, up ? 14 : turn) +
     (ctx.skin && P(circ(x, y, 14), ctx.skin)) +
     '</g>'
   );

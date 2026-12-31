@@ -1,0 +1,281 @@
+import { C, INK, RAINBOW, dk, lt } from './palette';
+import { F, L, P, at, circ } from './ink';
+import { BAT, BOLT, FLAKE, FLAME, HEART, MOON, SMILE, STAR, checks } from './motifs';
+
+// What flies, falls and bursts out when she does a trick; see data/tricks.ts. All of
+// it is placed on the stage, where her soles are at y 641 and her mouth at (300, 424).
+
+/** Evenly scattered but the same every time, from 0 to 1. */
+const scatter = (i: number, step: number) => (i * step) % 1;
+const pick = <T>(from: T[], i: number) => from[i % from.length];
+
+type Way = 'burst' | 'drift' | 'pop';
+interface Flight {
+  /** Where it starts. */
+  x: number;
+  y: number;
+  /** How far it goes. */
+  dx?: number;
+  dy?: number;
+  size?: number;
+  spin?: number;
+  /** When it sets off, and how long it takes, in ms. */
+  wait?: number;
+  ms?: number;
+}
+/** One small picture on its way. It can't be seen before or after. */
+export const bit = (way: Way, art: string, f: Flight) =>
+  `<g transform="translate(${f.x.toFixed(0)} ${f.y.toFixed(0)})"><g class="bit-${way}" style="--x:${(f.dx ?? 0).toFixed(0)}px;--y:${(f.dy ?? 0).toFixed(0)}px;--spin:${(f.spin ?? 0).toFixed(0)}deg;animation-delay:${(f.wait ?? 0).toFixed(0)}ms;animation-duration:${(f.ms ?? 1000).toFixed(0)}ms">${at(0, 0, f.size ?? 1.6, art)}</g></g>`;
+
+const many = (n: number, one: (i: number) => string) => Array.from({ length: n }, (_, i) => one(i)).join('');
+
+/** Out in all directions from one spot. */
+export const burst = (art: string[], x: number, y: number, r = 130, { n = 10, wait = 0, ms = 900, size = 1.6 } = {}) =>
+  many(n, (i) => {
+    const turn = ((i + 0.5) / n) * Math.PI * 2;
+    const reach = r * (i % 2 ? 0.68 : 1);
+    return bit('burst', pick(art, i), {
+      x,
+      y,
+      dx: Math.cos(turn) * reach,
+      dy: Math.sin(turn) * reach,
+      spin: i % 2 ? 60 : -60,
+      size: size * (i % 2 ? 0.8 : 1),
+      wait,
+      ms,
+    });
+  });
+
+/** A spark that climbs from (x, y) and goes off at (X, Y). */
+export const firework = (art: string[], x: number, y: number, X: number, Y: number, wait: number, r = 105) =>
+  bit('drift', at(0, 0, 1, P(STAR(9), '#FFF3B8', '', 3)), { x, y, dx: X - x, dy: Y - y, spin: 200, wait, ms: 420 }) +
+  bit('pop', L(circ(0, 0, 11), '#FFF3B8', 2.4), { x: X, y: Y, size: 4.5, wait: wait + 330, ms: 420 }) +
+  burst(art, X, Y, r, { wait: wait + 360, ms: 1050 });
+
+/** Down past her, all across the stage. */
+export const rain = (art: string[], n = 16, { ms = 1900, over = 750, size = 1.6 } = {}) =>
+  many(n, (i) =>
+    bit('drift', pick(art, i), {
+      x: 40 + scatter(i, 0.618) * 520,
+      y: -20,
+      dx: scatter(i, 0.381) * 90 - 45,
+      dy: 560 + scatter(i, 0.754) * 90,
+      spin: scatter(i, 0.569) * 400 - 200,
+      size: size * (0.75 + scatter(i, 0.3) * 0.5),
+      wait: (i / n) * over,
+      ms,
+    }),
+  );
+
+/** Floating up around her, to both sides so that they don't cover her face. */
+export const rise = (art: string[], n = 12, { ms = 1500, over = 900, size = 1.6, wait = 0 } = {}) =>
+  many(n, (i) =>
+    bit('drift', pick(art, i), {
+      x: 300 + (i % 2 ? 1 : -1) * (110 + scatter(i, 0.618) * 150),
+      y: 600 - scatter(i, 0.754) * 130,
+      dx: (i % 2 ? 1 : -1) * scatter(i, 0.381) * 40,
+      dy: -260 - scatter(i, 0.569) * 130,
+      spin: scatter(i, 0.437) * 80 - 40,
+      size: size * (0.75 + scatter(i, 0.3) * 0.5),
+      wait: wait + (i / n) * over,
+      ms,
+    }),
+  );
+
+/** Blown across from her hand on the right to the left. */
+export const blow = (art: string[], n = 16, { x = 430, y = 370, ms = 1300, over = 1300, size = 1.7 } = {}) =>
+  many(n, (i) =>
+    bit('drift', pick(art, i), {
+      x,
+      y: y + scatter(i, 0.437) * 40,
+      dx: -330 - scatter(i, 0.618) * 160,
+      dy: -190 + scatter(i, 0.381) * 400,
+      spin: -500 * scatter(i, 0.569),
+      size,
+      wait: (i / n) * over,
+      ms,
+    }),
+  );
+
+const cloud = (ink: number) =>
+  P(
+    'M -16 9 C -27 6 -24 -9 -13 -8 C -10 -19 8 -19 11 -8 C 23 -11 27 6 16 9 C 10 16 -10 16 -16 9 Z',
+    '#FFFDF6',
+    '',
+    ink,
+  );
+const puff = cloud(2.4);
+/** Dust or snow kicked up on both sides of her feet. */
+export const puffs = (wait: number, x = 300, y = 632) =>
+  many(6, (i) =>
+    bit('burst', puff, {
+      x: x + (i % 2 ? 60 : -60),
+      y,
+      dx: (i % 2 ? 1 : -1) * (40 + i * 22),
+      dy: -14 - (i % 3) * 22,
+      size: 1.7 - i * 0.14,
+      wait: wait + i * 25,
+      ms: 700,
+    }),
+  );
+/** A cloud of smoke big enough to hide her. */
+export const smoke = (wait: number) =>
+  many(16, (i) =>
+    bit('pop', cloud(0.8), {
+      x: 300 + (scatter(i, 0.618) - 0.5) * 360,
+      y: 190 + (i / 15) * 410,
+      size: 4.6 + scatter(i, 0.381) * 2,
+      wait: wait + scatter(i, 0.754) * 90,
+      ms: 750,
+    }),
+  );
+
+/** Speed lines and the like that draw themselves. */
+export const drawn = (d: string, color: string, w: number, wait = 0, ms = 1400) =>
+  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="${w > 16 ? 'butt' : 'round'}" pathLength="1" class="bit-draw" style="animation-delay:${wait}ms;animation-duration:${ms}ms"/>`;
+/** A rainbow from one side of her to the other, over her head. */
+export const rainbow = (bands: string[], wait = 0, ms = 2400) => {
+  const bow = (r: number) => `M ${300 - r} 610 V 330 A ${r} ${r} 0 0 1 ${300 + r} 330 V 610`;
+  return (
+    drawn(bow(233), INK, 88, wait, ms) +
+    [0, 1, 2, 3, 4].map((i) => drawn(bow(265 - i * 16), bands[i], 17, wait, ms)).join('')
+  );
+};
+/** Rings of sound, or of power. */
+export const rings = (x: number, y: number, color: string, wait = 0, n = 3, size = 9) =>
+  many(n, (i) => bit('pop', L(circ(0, 0, 11), color, 1.8), { x, y, size, wait: wait + i * 260, ms: 800 }));
+
+// ----------------------------------------------------------------- pictures
+
+const tint = (art: string, ...colors: string[]) => colors.map((c) => P(art, c, '', 2.6));
+export const HEARTS = tint(HEART, C.pink, '#EE7FA4', '#D9504A');
+export const STARS = tint(STAR(11), '#F9D65C', '#FFF3B8', C.pink, '#A9D3E6');
+export const FLAKES = [
+  FLAKE(INK, 5.4) + FLAKE('#FFFFFF'),
+  FLAKE(INK, 5.4) + FLAKE('#BFE3F2'),
+  P(circ(0, 0, 5), '#FFFFFF', '', 2.4),
+];
+/** The moon, big enough to stand in front of. */
+export const bigMoon = P(
+  circ(0, 0, 200),
+  '#F9E7A6',
+  F(circ(-70, -110, 34) + circ(90, -120, 24) + circ(130, -20, 30) + circ(-140, 10, 26), '#EBD48A'),
+);
+const fire = (ink: number) =>
+  ['#F2792F', '#D8483A', '#F9B63C'].map((c) => P(FLAME, c, '', ink) + at(1, 4, 0.5, F(FLAME, '#FFF3B8')));
+export const FLAMES = fire(2.6);
+/** Dragon's breath, drawn bigger. */
+export const BREATH = fire(1.4);
+export const MOONS = [P(MOON, '#F6E7B8', '', 2.4), ...tint(STAR(11), '#CDB1DF', '#F9D65C')];
+const bubble = (c: string) =>
+  P(circ(0, 0, 11), c, F(circ(-4, -4, 3), '#FFFFFF') + L('M 3 7 Q 7 5 7 1', '#FFFFFF', 2), 2.2);
+export const BUBBLES = [bubble('#BFE8F0'), bubble('#DDF4F8'), bubble('#F6D3E2')];
+export const BANDS = tint(STAR(11), ...RAINBOW.slice(0, 5));
+export const BATS = tint(BAT, '#5B4C57', '#8E6CB8').map((b) => b + F(circ(-2.5, 4, 1.6) + circ(2.5, 4, 1.6), C.cream));
+export const BOLTS = tint(BOLT, '#F9D65C', '#FFF3B8');
+const PETAL = 'M 0 11 C -11 3 -9 -9 0 -11 C 9 -9 11 3 0 11 Z';
+export const petals = (...colors: string[]) => tint(PETAL, ...colors);
+export const LEAF = (c: string) =>
+  P('M 0 13 C -13 5 -10 -8 0 -14 C 10 -8 13 5 0 13 Z', c, '', 2.4) + L('M 0 9 V -7', dk(c, 0.3), 2);
+export const FEATHER = (c: string) =>
+  P('M -2 14 C -12 4 -8 -10 3 -15 C 10 -6 9 6 1 13 Z', c, '', 2.4) + L('M -3 18 L 3 -8', dk(c, 0.35), 2);
+export const NOTE = (c: string) =>
+  L('M -5 9 V -11 L 9 -14 V 6', INK, 6.5) +
+  P(circ(-8, 9, 5, 4) + circ(6, 6, 5, 4), c, '', 2.4) +
+  L('M -5 9 V -11 L 9 -14 V 6', c, 2.4);
+export const CANDY = (c: string) =>
+  P('M -9 0 L -20 -8 V 8 Z M 9 0 L 20 -8 V 8 Z', lt(c, 0.45), '', 2.4) +
+  P(circ(0, 0, 10), c, L('M -8 -9 Q 2 0 -4 12 M 1 -12 Q 10 0 4 12', '#FFFFFF', 3), 2.4);
+export const CARROT =
+  P('M -3 -11 C -12 -16 -8 -24 -4 -23 C -4 -30 4 -30 4 -23 C 8 -24 12 -16 3 -11 Z', '#7CC36A', '', 2.4) +
+  P('M -8 -11 H 8 C 10 -2 4 14 0 20 C -4 14 -10 -2 -8 -11 Z', '#F59A45', L('M -8 -3 H -2 M 7 4 H 1', INK, 1.8), 2.4);
+export const FISH = (c: string) =>
+  P('M 14 0 C 6 -13 -8 -11 -13 -2 L -24 -10 V 10 L -13 2 C -8 11 6 13 14 0 Z', c, '', 2.4) + F(circ(6, -2, 2), INK);
+export const BUTTERFLY = (c: string) =>
+  P(
+    'M 0 0 C -4 -16 -20 -16 -18 -5 C -17 1 -8 2 0 1 C -10 4 -12 14 -5 13 C -1 12 0 6 0 1 C 0 6 1 12 5 13 C 12 14 10 4 0 1 C 8 2 17 1 18 -5 C 20 -16 4 -16 0 0 Z',
+    c,
+    '',
+    2.4,
+  ) + L('M 0 -4 V 8', INK, 3);
+export const SHINE = P(STAR(13, 0.28, 4), '#FFFFFF', '', 2.2);
+export const CRUMB = (c: string) => P('M -5 -3 L 3 -6 L 6 2 L -2 6 Z', c, '', 2.2);
+
+/** The bat Count Dracula turns into. */
+export const bigBat =
+  P(BAT, '#4A4042', '', 1) +
+  F(circ(-2.6, 3.6, 1.7) + circ(2.6, 3.6, 1.7), '#FFF3B8') +
+  F('M -2 8 l 1 3 l 1 -3 Z M 0 8 l 1 3 l 1 -3 Z', '#FFFFFF');
+
+/** Fire from a jetpack nozzle at (0, 0), pointing down. */
+const jet = P(
+  'M -20 -10 C -44 40 -22 96 0 142 C 22 96 44 40 20 -10 Z',
+  '#F2792F',
+  F('M -14 -10 C -30 34 -14 72 0 104 C 14 72 30 34 14 -10 Z', '#F9B63C') +
+    F('M -8 -10 C -16 20 -8 40 0 60 C 8 40 16 20 8 -10 Z', '#FFF3B8'),
+);
+export const jets = [149, 451]
+  .map((x) => `<g transform="translate(${x} 584)"><g class="jet"><g class="flicker">${jet}</g></g></g>`)
+  .join('');
+
+/** A broom on its side, for sitting on. */
+export const flyingBroom = (c: string) =>
+  `<g class="ride-on" style="transform-origin:400px 540px">${
+    L('M 150 566 L 560 540', INK, 23) +
+    L('M 150 566 L 560 540', '#A9714B', 13) +
+    P(
+      'M 172 545 L 176 586 C 130 598 90 618 44 622 L 56 604 L 34 596 L 50 580 L 30 566 L 50 556 L 40 538 C 86 540 130 548 172 545 Z',
+      c,
+      L('M 160 556 L 62 552 M 160 567 L 52 578 M 162 576 L 66 604', dk(c, 0.4), 4),
+    ) +
+    P('M 166 540 L 184 538 L 190 586 L 170 588 Z', C.coral)
+  }</g>`;
+
+/** Under her soles: a board from the side, and flat on, for flipping. */
+export const skateboard = (c: string) => {
+  const wheels = P(circ(-74, 16, 14) + circ(74, 16, 14), '#F9D65C');
+  const side =
+    L('M -132 -18 Q -118 -4 -98 -4 H 98 Q 118 -4 132 -18', INK, 21) +
+    L('M -132 -18 Q -118 -4 -98 -4 H 98 Q 118 -4 132 -18', c, 11) +
+    wheels +
+    F(circ(-74, 16, 4) + circ(74, 16, 4), INK);
+  const flat = 'M -104 -29 H 104 A 29 29 0 0 1 104 29 H -104 A 29 29 0 0 1 -104 -29 Z';
+  const under =
+    P(flat, c, checks(-140, -30, 5, 6, 11, C.cream) + checks(85, -30, 5, 6, 11, C.cream)) +
+    P(
+      'M -66 -34 h 18 v 14 h -18 Z M -66 20 h 18 v 14 h -18 Z M 48 -34 h 18 v 14 h -18 Z M 48 20 h 18 v 14 h -18 Z',
+      '#F9D65C',
+    ) +
+    at(0, 0, 1.7, SMILE());
+  const face = (which: string, art: string) => `<g class="face-${which}">${art}</g>`;
+  return `<g transform="translate(300 652)"><g class="ride-on"><g class="kickflip">${
+    face('side', side) +
+    face('under', under) +
+    face('top', P(flat, '#5B4C57', F('M -140 8 H 140 V 30 H -140 Z', INK, 0.25)))
+  }</g></g></g>`;
+};
+export const snowboard = (c: string) => {
+  const d = 'M -158 -26 Q -138 -4 -108 -4 H 108 Q 138 -4 158 -26';
+  return `<g transform="translate(300 652)"><g class="ride-on">${
+    L(d, INK, 24) + L(d, c, 14) + L('M -90 -4 H -58 M 58 -4 H 90', '#EE7FA4', 14) + L('M -28 -4 H 28', '#8E6CB8', 14)
+  }</g></g>`;
+};
+
+/** Up from the goblet at (x, y), round a loop, and into her mouth. */
+export const loopyStraw = (x: number, y: number, juice: string) => {
+  const d = `M ${x} ${y} C ${x + 6} ${y - 60} ${x - 50} ${y - 70} ${x - 48} ${y - 34} C ${x - 46} ${y - 8} ${x - 6} ${y - 24} ${x - 34} ${y - 56} C ${x - 54} ${y - 78} 330 372 304 426`;
+  return (
+    drawn(d, INK, 15, 0, 2600) +
+    drawn(d, '#FFFFFF', 8, 0, 2600) +
+    `<path d="${d}" fill="none" stroke="${juice}" stroke-width="6" stroke-dasharray="26 16" class="sip"/>`
+  );
+};
+/** A zigzag from the clouds to her roses. */
+export const lightning = (x: number, y: number, wait: number) =>
+  bit('pop', P(`M 14 ${-y} L -26 ${-y * 0.52} H 4 L -22 0 L 34 ${-y * 0.62} H 4 L 44 ${-y} Z`, '#FFF3B8'), {
+    x,
+    y,
+    size: 1,
+    wait,
+    ms: 420,
+  });

@@ -38,6 +38,142 @@ const SOUNDS = {
 
 const VOLUME = 0.16;
 
+/** One voice of a trick's sound. Pitches slide from the first to the second. `hiss` is noise at that pitch. */
+type Voice = [wave: OscillatorType | 'hiss', from: number, to: number, start: number, length: number, loud?: number];
+const again = (times: number[], one: (at: number, i: number) => Voice[]) => times.flatMap(one);
+const every = (gap: number, n: number, start = 0) => Array.from({ length: n }, (_, i) => start + i * gap);
+
+const TRICK_SOUNDS = {
+  giggle: again(every(0.13, 5, 0.1), (at, i) => [
+    ['triangle', 880 + (i % 2) * 180, 990 + (i % 2) * 180, at, 0.11, 0.6],
+  ]),
+  magic: again(every(0.09, 12, 0.1), (at, i) => [
+    ['sine', 660 * 1.1225 ** [0, 2, 4, 7, 9][i % 5] * (i > 4 ? 2 : 1), 0, at, 0.5, 0.5],
+  ]),
+  fireworks: again([0.35, 0.75, 1.15, 1.5], (at) => [
+    ['sine', 420, 1500, at, 0.36, 0.35],
+    ['hiss', 1400, 260, at + 0.36, 0.5, 0.8],
+    ['triangle', 2093, 0, at + 0.4, 0.3, 0.3],
+    ['triangle', 2637, 0, at + 0.47, 0.35, 0.3],
+  ]),
+  flutter: again(every(0.3, 9), (at, i) => [
+    ['hiss', 700, 280, at, 0.22, 0.45],
+    ['sine', [784, 988, 1175, 1568][i % 4], 0, at + 0.05, 0.4, 0.3],
+  ]),
+  buzz: again(every(0.5, 5, 0.1), (at, i) => [['sawtooth', 210 + (i % 2) * 40, 250 - (i % 2) * 40, at, 0.52, 0.16]]),
+  rattle: again(every(0.09, 26), (at, i) => [['square', [830, 990, 740, 1110][i % 4], 600, at, 0.045, 0.2]]),
+  meow: [
+    ['triangle', 560, 900, 0.1, 0.22, 0.9],
+    ['triangle', 900, 480, 0.3, 0.45, 0.9],
+    ['triangle', 640, 980, 1.1, 0.16, 0.7],
+    ['triangle', 980, 620, 1.25, 0.3, 0.7],
+  ],
+  bark: again([0.1, 0.38, 1.1, 1.38], (at) => [
+    ['sawtooth', 520, 190, at, 0.13, 0.4],
+    ['hiss', 900, 400, at, 0.09, 0.6],
+  ]),
+  howl: [
+    ['triangle', 300, 620, 0.4, 0.5, 0.8],
+    ['triangle', 620, 640, 0.85, 0.8, 0.9],
+    ['triangle', 640, 320, 1.55, 0.7, 0.8],
+  ],
+  slither: again(every(0.3, 7), (at, i) => [['hiss', i % 2 ? 2600 : 3600, 2200, at, 0.24, 0.35]]),
+  growl: [
+    ['sawtooth', 95, 80, 0.1, 0.9, 0.3],
+    ['sawtooth', 210, 420, 1.0, 0.25, 0.35],
+    ['hiss', 500, 160, 1.42, 0.5, 0.9],
+  ],
+  roar: [
+    ['sawtooth', 180, 90, 0.35, 1.3, 0.4],
+    ['hiss', 500, 1500, 0.4, 0.7, 1],
+    ['hiss', 1500, 300, 1.0, 0.9, 1],
+  ],
+  boing: again([0.1, 0.68, 1.25, 1.82], (at, i) => [['sine', i % 2 ? 260 : 220, i % 2 ? 760 : 640, at, 0.28, 0.9]]),
+  whoosh: [
+    ['hiss', 260, 1300, 0.1, 0.9, 1],
+    ['hiss', 1300, 400, 0.9, 1, 0.6],
+    ['hiss', 400, 1200, 1.8, 0.7, 0.7],
+  ],
+  jet: [
+    ['hiss', 160, 700, 0, 1.2, 1.6],
+    ['hiss', 700, 500, 1, 1.2, 1.4],
+    ['hiss', 500, 140, 2, 1.2, 1.3],
+    ['sawtooth', 60, 130, 0, 1.4, 0.25],
+  ],
+  skate: [
+    ['hiss', 480, 620, 0.45, 1, 0.7],
+    ['square', 170, 90, 0.42, 0.06, 0.6],
+    ['square', 210, 100, 1.52, 0.06, 0.8],
+    ['hiss', 900, 1800, 1.55, 0.5, 0.35],
+    ['square', 150, 70, 2.14, 0.08, 0.9],
+    ['triangle', 784, 0, 2.2, 0.16],
+    ['triangle', 1047, 0, 2.3, 0.18],
+    ['triangle', 1319, 0, 2.4, 0.4],
+  ],
+  snow: [
+    ['hiss', 2200, 3200, 0.45, 0.5, 0.6],
+    ['hiss', 3200, 2000, 0.95, 0.5, 0.6],
+    ['hiss', 700, 1900, 1.5, 0.8, 0.5],
+    ['hiss', 1600, 300, 2.34, 0.5, 1],
+    ['triangle', 1047, 0, 2.4, 0.18],
+    ['triangle', 1568, 0, 2.52, 0.4],
+  ],
+  clunk: again([0.67, 1.35], (at) => [
+    ['sine', 150, 50, at, 0.35, 2],
+    ['triangle', 523, 0, at + 0.05, 0.9, 0.5],
+    ['triangle', 784, 0, at + 0.1, 0.9, 0.4],
+  ]),
+  chomp: again([0.95, 1.2, 1.6], (at) => [
+    ['hiss', 1800, 500, at, 0.09, 1.1],
+    ['square', 240, 110, at, 0.07, 0.4],
+  ]),
+  slurp: again(every(0.13, 9, 0.9), (at, i) => [['sine', 320 + i * 40, 520 + i * 60, at, 0.1, 0.7]]),
+  creak: [
+    ['sawtooth', 130, 240, 0.1, 0.5, 0.2],
+    ['hiss', 700, 1600, 0.7, 0.4, 0.8],
+    ...again(every(0.16, 7, 0.8), (at) => [['hiss', 1000, 400, at, 0.1, 0.6]] as Voice[]),
+  ],
+  pop: again([0.3, 0.8, 1.3], (at, i) => [
+    ['sine', 320 + i * 90, 1000 + i * 150, at, 0.12, 1.1],
+    ['triangle', 1175, 0, at + 0.08, 0.3, 0.4],
+  ]),
+  maraca: again(every(0.11, 23), (at, i) => [['hiss', 5200, 4200, at, 0.06, i % 4 ? 0.4 : 0.9]]),
+  balloon: [
+    ['sine', 420, 900, 0.1, 0.48, 0.4],
+    ['hiss', 2400, 500, 0.62, 0.14, 2],
+    ['square', 300, 80, 0.62, 0.06, 0.7],
+    ...again(every(0.09, 6, 0.75), (at, i) => [['triangle', 784 * 1.1225 ** (i * 2), 0, at, 0.3, 0.5]] as Voice[]),
+    ['sine', 200, 640, 2.15, 0.5, 0.5],
+  ],
+  thunder: [
+    ['hiss', 2600, 300, 0.25, 0.3, 1.4],
+    ['hiss', 240, 70, 0.4, 1.7, 2],
+    ...again(every(0.07, 9, 0.35), (at, i) => [['sawtooth', i % 2 ? 320 : 480, 200, at, 0.05, 0.25]] as Voice[]),
+  ],
+  windup: [
+    ...again(every(0.09, 13), (at) => [['square', 1500, 700, at, 0.03, 0.25]] as Voice[]),
+    ...again(
+      every(0.144, 12, 1.33),
+      (at, i) =>
+        [
+          ['sine', [1319, 1175, 1319, 1568, 1319, 1047, 1175, 988, 1175, 1319, 1047, 1047][i], 0, at, 0.4, 0.7],
+          ['square', 900, 700, at, 0.02, 0.15],
+        ] as Voice[],
+    ),
+    ['sine', 1047, 0, 3.1, 0.6, 0.6],
+  ],
+  bubbles: again(every(0.17, 14), (at, i) => [
+    ['sine', 300 + ((i * 137) % 400), 700 + ((i * 211) % 700), at, 0.12, 0.6],
+  ]),
+  poof: [
+    ['hiss', 900, 200, 0.15, 0.5, 1.2],
+    ...again(every(0.22, 9, 0.5), (at) => [['hiss', 800, 350, at, 0.13, 0.5]] as Voice[]),
+    ['hiss', 900, 200, 2.55, 0.5, 1.2],
+    ['triangle', 784, 0, 2.75, 0.5, 0.6],
+  ],
+} satisfies Record<string, Voice[]>;
+export type TrickSound = keyof typeof TRICK_SOUNDS;
+
 /** What can be switched on and off. */
 export type SoundKind = 'music' | 'effects';
 const KEYS: Record<SoundKind, string> = { music: 'dress-up-dolls:music', effects: 'dress-up-dolls:effects' };
@@ -121,6 +257,50 @@ export function play(name: keyof typeof SOUNDS) {
       tone.connect(volume).connect(audio.destination);
       tone.start(now + start);
       tone.stop(now + start + length + 0.02);
+    }
+  } catch {
+    // Sound is a nicety; never let it break a tap.
+  }
+}
+
+let noise: AudioBuffer | undefined;
+/** The sound of a trick. Call from a tap, like `play`. */
+export function playTrick(name: TrickSound) {
+  if (!on.effects) return;
+  try {
+    const audio = wake();
+    if (!noise) {
+      noise = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+      const wave = noise.getChannelData(0);
+      for (let i = 0; i < wave.length; i++) wave[i] = Math.random() * 2 - 1;
+    }
+    const now = audio.currentTime + 0.01;
+    for (const [wave, from, to, start, length, loud = 1] of TRICK_SOUNDS[name] as Voice[]) {
+      const at = now + start;
+      const volume = audio.createGain();
+      const slide = (pitch: AudioParam) => {
+        pitch.setValueAtTime(from, at);
+        if (to) pitch.exponentialRampToValueAtTime(to, at + length);
+      };
+      let voice: AudioScheduledSourceNode;
+      if (wave === 'hiss') {
+        const source = new AudioBufferSourceNode(audio, { buffer: noise, loop: true });
+        const band = new BiquadFilterNode(audio, { type: 'bandpass', Q: 1.1 });
+        slide(band.frequency);
+        source.connect(band).connect(volume);
+        voice = source;
+      } else {
+        const tone = new OscillatorNode(audio, { type: wave });
+        slide(tone.frequency);
+        tone.connect(volume);
+        voice = tone;
+      }
+      volume.gain.setValueAtTime(0.0001, at);
+      volume.gain.exponentialRampToValueAtTime(VOLUME * loud, at + Math.min(0.03, length / 4));
+      volume.gain.exponentialRampToValueAtTime(0.0001, at + length);
+      volume.connect(audio.destination);
+      voice.start(at);
+      voice.stop(at + length + 0.02);
     }
   } catch {
     // Sound is a nicety; never let it break a tap.
