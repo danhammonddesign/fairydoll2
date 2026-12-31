@@ -57,6 +57,8 @@ export interface Trick {
   /** With her hands in the air. */
   up?: boolean;
   sound: TrickSound;
+  /** Ivy grows all over the screen, and back again; see Overgrowth.tsx. */
+  overgrown?: boolean;
   /** What it lets fly. `under` and `over` go along with her; `behind` and `front` don't. */
   fx?: (color: string) => Partial<Record<'behind' | 'under' | 'over' | 'front', string>>;
 }
@@ -363,20 +365,14 @@ export const TRICKS: Record<string, Trick> = {
     }),
   },
   ivy: {
-    ms: 2700,
+    ms: 6000,
     she: 'bounce',
-    it: 'snap',
+    it: 'sprout',
     up: true,
-    sound: 'chomp',
+    sound: 'ivy',
+    overgrown: true,
     fx: () => ({
-      front:
-        bit('drift', BUTTERFLY('#A9D3E6'), { x: 60, y: 250, dx: 365, dy: 90, size: 1.8, ms: 1000 }) +
-        burst([IVY('#8CC063'), LEAF('#C9695A'), LEAF('#8CC063')], 430, 350, 190, {
-          n: 14,
-          wait: 950,
-          ms: 1300,
-          size: 1.7,
-        }),
+      front: burst([IVY('#8CC063'), LEAF('#C9695A'), LEAF('#8CC063')], 430, 350, 170, { n: 12, wait: 5000, ms: 950 }),
     }),
   },
   bride: {

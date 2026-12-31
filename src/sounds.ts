@@ -145,6 +145,26 @@ const TRICK_SOUNDS = {
     ...again(every(0.09, 6, 0.75), (at, i) => [['triangle', 784 * 1.1225 ** (i * 2), 0, at, 0.3, 0.5]] as Voice[]),
     ['sine', 200, 640, 2.15, 0.5, 0.5],
   ],
+  ivy: [
+    // Up as it grows, and down again as it goes back.
+    ...again(
+      every(0.12, 19, 0.5),
+      (at, i) =>
+        [
+          ['triangle', 196 * 1.1225 ** [0, 2, 4, 7, 9][i % 5] * 2 ** Math.floor(i / 5), 0, at, 0.35, 0.4],
+          ['hiss', 1800 + i * 90, 1200, at, 0.09, 0.35],
+        ] as Voice[],
+    ),
+    ...again(
+      every(0.11, 19, 3.65),
+      (at, i) =>
+        [
+          ['triangle', 196 * 1.1225 ** [0, 2, 4, 7, 9][(18 - i) % 5] * 2 ** Math.floor((18 - i) / 5), 0, at, 0.3, 0.4],
+          ['hiss', 1200, 1800 + (18 - i) * 90, at, 0.09, 0.35],
+        ] as Voice[],
+    ),
+    ['sine', 300, 110, 5.55, 0.25, 1.2],
+  ],
   thunder: [
     ['hiss', 2600, 300, 0.25, 0.3, 1.4],
     ['hiss', 240, 70, 0.4, 1.7, 2],

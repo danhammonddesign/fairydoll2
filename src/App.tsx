@@ -7,6 +7,7 @@ import { Dots } from './components/Dots';
 import { Icon } from './components/Icon';
 import { ItemSvg } from './components/ItemSvg';
 import { KeepFirst } from './components/KeepFirst';
+import { Overgrowth } from './components/Overgrowth';
 import { Menu, MenuItem } from './components/Menu';
 import { SceneSvg } from './components/SceneSvg';
 import { Sparkles } from './components/Sparkles';
@@ -71,6 +72,8 @@ function ownColor(part: DollPart, doll: DollLook): string {
     return `linear-gradient(90deg, ${doll.naturalHair} 50%, ${against(doll.naturalHair)} 50%)`;
   return doll.hairStyle === 'rainbow' ? `conic-gradient(${[...RAINBOW, RAINBOW[0]].join()})` : doll.naturalHair;
 }
+
+const bigDoll = () => document.querySelector('main svg.alive');
 
 export default function App() {
   /** What she's wearing, and the looks before it for Undo. */
@@ -415,6 +418,10 @@ export default function App() {
           )}
         </div>
       </section>
+
+      {trick?.overgrown && (
+        <Overgrowth color={paintOf(outfit, 'accessory') ?? '#6FAE4E'} ms={trick.ms} doll={bigDoll} />
+      )}
 
       {waiting && (
         <KeepFirst

@@ -1020,36 +1020,51 @@
 .it-burst .prop {
   animation: burst-it var(--t) ease-in-out both;
 }
-/* It watches something fly up, and then: snap. */
-@keyframes snap {
+/* It swells as the ivy comes out, and gulps it all back in. */
+@keyframes sprout {
   0%,
   100% {
     transform: none;
   }
-  14% {
-    transform: rotate(-30deg) scale(1.3);
+  5% {
+    transform: scale(0.8, 0.75);
   }
-  28% {
-    transform: rotate(-12deg) scale(1.4);
-  }
-  34% {
-    transform: rotate(-22deg) scale(2, 1.7);
-  }
+  9%,
+  19%,
+  29%,
   39% {
-    transform: scale(1.7, 1.2);
+    transform: rotate(-9deg) scale(1.6);
   }
-  46%,
-  58%,
-  70% {
-    transform: scale(1.5, 1.62);
+  14%,
+  24%,
+  34%,
+  44% {
+    transform: rotate(9deg) scale(1.7);
   }
   52%,
-  64% {
-    transform: scale(1.68, 1.4);
+  58% {
+    transform: scale(1.5);
+  }
+  63%,
+  71%,
+  79%,
+  87% {
+    transform: scale(1.75, 1.4);
+  }
+  67%,
+  75%,
+  83% {
+    transform: scale(1.45, 1.7);
+  }
+  92% {
+    transform: scale(2);
+  }
+  96% {
+    transform: scale(0.9);
   }
 }
-.it-snap .prop {
-  animation: snap var(--t) ease-in-out both;
+.it-sprout .prop {
+  animation: sprout var(--t) ease-in-out both;
 }
 
 /* Fire, for as long as the jetpack is on. */
