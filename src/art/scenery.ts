@@ -56,6 +56,24 @@ export const stars = (list: number[][], c: string, r = 10) =>
     )
     .join('');
 
+/** A world far away, lit from its left: `inside` is painted on it. */
+export const world = (r: number, c: string, inside = '') =>
+  P(
+    circ(0, 0, r),
+    c,
+    inside +
+      `<path d="M ${-r} ${-r} H ${r} V ${r} H ${-r} Z ${circ(-r * 0.26, -r * 0.22, r)}" fill="#1B1740" fill-rule="evenodd" fill-opacity="0.26"/>`,
+    3.4,
+  );
+/** A world with a ring round it, half of it passing behind. */
+export const ringed = (r: number, c: string, ring: string, inside = '') => {
+  const half = (over: number) => `M ${-r * 1.75} 0 A ${r * 1.75} ${r * 0.44} 0 0 ${over} ${r * 1.75} 0`;
+  const band = (d: string) => L(d, INK, r * 0.38) + L(d, ring, r * 0.38 - 7);
+  return band(half(1)) + world(r, c, inside) + band(half(0));
+};
+/** A small moon's craters: [x, y, size]. */
+export const craters = (list: number[][], c: string) => list.map(([x, y, q]) => ellipse(x, y, q, q * 0.84, c)).join('');
+
 export const shootingStar = (x: number, y: number, c: string, secs: number, delay = 0) =>
   at(
     x,

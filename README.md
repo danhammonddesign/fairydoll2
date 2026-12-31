@@ -29,7 +29,7 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | 💇‍♀️ Hair | 22 hairstyles for any doll, and dots above them for 14 hair colours + her own |
 | 👀 Eyes | 16 kinds, each with its own pupils and lashes — sparkle, cat, snake, hearts, X's, angel… — and dots above them for 19 colours + her own |
 | 👸 Costumes | All 36, each putting on the whole matching set in one tap |
-| 🏰 Places | 23 moving backgrounds, each with its own music — castle, rolling waves, snowfall, Japan, Hong Kong, the pyramids, a toy box, a cemetery, an erupting volcano… |
+| 🏰 Places | 24 moving backgrounds, each with its own music — castle, outer space, rolling waves, snowfall, Japan, Hong Kong, the pyramids, a toy box, a cemetery, an erupting volcano… |
 | 👑 Hats | 36 + "no hat" — one per costume |
 | 👗 Dresses | 36 + "no dress" |
 | 👚 Shirts | 38 + "no shirt" |

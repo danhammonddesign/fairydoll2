@@ -515,6 +515,27 @@ export const TUNES: Record<string, Tune> = {
     ],
   },
   /** Floating. */
+  /** Weightless: slow bells and soft voices, with a little rising twinkle like far-off signals. */
+  space: {
+    speed: 72,
+    level: 1.15,
+    echo: 0.95,
+    parts: [
+      {
+        by: 'electricPiano',
+        vol: 0.2,
+        notes: `B5:3 F#5 | A5:2 G5:2 | E5:3 G5 | F#5:4 | B5:3 D6 | C#6:2 A5:2 | G5 A5 B5 E6 | D6:4`,
+      },
+      { by: 'harp', vol: 0.18, step: 0.5, notes: comp('Gmaj7 D Em7 Bm Gmaj7 A Em7 D', '0 1 2 3 4 3 2 1', 'G2') },
+      { by: 'choir', vol: 0.04, notes: comp('Gmaj7 D Em7 Bm Gmaj7 A Em7 D', '0+1+2:4', 'F3') },
+      {
+        by: 'celesta',
+        vol: 0.07,
+        step: 0.25,
+        notes: '-:3 D6 F#6 A6 F#6 | -:4 | -:2 B5 E6 G6 B6 -:1 | -:4',
+      },
+    ],
+  },
   moon: {
     speed: 64,
     level: 1.3,
