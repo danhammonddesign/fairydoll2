@@ -1,4 +1,7 @@
 import type { Instrument, Weather } from '../instruments';
+import castle from '../recordings/castle.mp3';
+import cemetery from '../recordings/cemetery.mp3';
+import toybox from '../recordings/toybox.mp3';
 
 // A tune for every place, written out as text.
 //
@@ -23,6 +26,8 @@ export interface Tune {
   echo?: number;
   /** Evens the places out, so that none is louder than the others. */
   level?: number;
+  /** The tune on real instruments, made by tools/music, and how many beats it goes on for. */
+  recording?: { file: string; beats: number };
 }
 
 const STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -92,6 +97,7 @@ export const TUNES: Record<string, Tune> = {
   /** The old Minuet in G by Petzold, for dancing at court. */
   castle: {
     speed: 112,
+    recording: { file: castle, beats: 96 },
     level: 1.33,
     echo: 0.45,
     parts: [
@@ -387,6 +393,7 @@ export const TUNES: Record<string, Tune> = {
   /** The Dance of the Sugar Plum Fairy opens, from Tchaikovsky's Nutcracker, then the soldiers march. */
   toybox: {
     speed: 84,
+    recording: { file: toybox, beats: 64 },
     echo: 0.4,
     level: 1,
     parts: [
@@ -444,6 +451,7 @@ export const TUNES: Record<string, Tune> = {
   /** Wind, an organ, a bell far away, and somebody going "ooo". */
   cemetery: {
     speed: 60,
+    recording: { file: cemetery, beats: 64 },
     weather: 'wind',
     level: 0.81,
     echo: 0.9,

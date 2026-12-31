@@ -7,7 +7,7 @@ import { defineConfig, type Plugin } from 'vite';
 
 /**
  * Writes sw.js after a build, listing every file the game needs so it can be
- * played without internet. The version changes whenever any file does.
+ * played without internet, and the recorded music apart from them. The version changes whenever any file does.
  */
 function offline(): Plugin {
   return {
@@ -20,10 +20,12 @@ function offline(): Plugin {
         .sort();
       const hash = createHash('sha256');
       for (const f of files) hash.update(f).update(readFileSync(path.join(dir!, f)));
-      const urls = files.map((f) => (f === 'index.html' ? './' : `./${f}`));
+      const music = files.filter((f) => f.endsWith('.mp3')).map((f) => `./${f}`);
+      const urls = files.filter((f) => !f.endsWith('.mp3')).map((f) => (f === 'index.html' ? './' : `./${f}`));
       const worker = readFileSync(path.resolve(__dirname, 'src/service-worker.js'), 'utf8')
         .replace("'__VERSION__'", JSON.stringify(hash.digest('hex').slice(0, 12)))
-        .replace("['__FILES__']", JSON.stringify(urls));
+        .replace("['__FILES__']", JSON.stringify(urls))
+        .replace("['__MUSIC__']", JSON.stringify(music));
       writeFileSync(path.join(dir!, 'sw.js'), worker);
     },
   };

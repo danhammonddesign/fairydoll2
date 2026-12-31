@@ -1,8 +1,7 @@
 import { playTune } from './music';
 
-// Little chimes, and the switches for them and the music. Both are made on the spot with
-// Web Audio, so there are no files to load. Off until the player switches them on from
-// the speaker button; the choice is remembered.
+// Little chimes, made on the spot with Web Audio, and the switches for them and the
+// music. Off until the player switches them on in the menu; the choice is remembered.
 
 type Note = [hz: number, start: number, length: number];
 

@@ -2,6 +2,8 @@ import { TUNES, pitch, type Tune } from './data/tunes';
 import { BAND, hall, weather, type Instrument } from './instruments';
 
 // Plays the tune that goes with a place, over and over, fading from one to the next.
+// Some have a recording made with real instruments; the rest are played live by the band
+// in instruments.ts, and so are the others if their recording can't be fetched.
 
 interface Note {
   by: Instrument;
@@ -94,6 +96,50 @@ const FADE = 1.2;
 /** How far ahead notes are handed over, and how often. */
 const AHEAD = 0.9;
 const EVERY = 300;
+/** Seconds to wait for a recording before playing the tune without it. */
+const PATIENCE = 6;
+
+/** Play a tune on the instruments made here. Gives back a way to stop it. */
+function live(audio: AudioContext, out: AudioNode, tune: Tune): () => void {
+  const band = perform(audio, out, tune, audio.currentTime + 0.12);
+  const hand = () => band.until(audio.currentTime + AHEAD, audio.currentTime);
+  hand();
+  const timer = window.setInterval(hand, EVERY);
+  return () => {
+    window.clearInterval(timer);
+    band.stop();
+  };
+}
+
+/** Only the last one is kept: unpacked, a minute of music takes up 20 MB. */
+let unpacked: { file: string; sound: AudioBuffer } | undefined;
+async function load(audio: AudioContext, file: string): Promise<AudioBuffer> {
+  if (unpacked?.file === file) return unpacked.sound;
+  const answer = await fetch(file);
+  if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
+  const sound = await audio.decodeAudioData(await answer.arrayBuffer());
+  unpacked = { file, sound };
+  return sound;
+}
+
+/** Play a recording round and round. Its end carries on into its start, so there's no gap. */
+function recorded(audio: AudioContext, out: AudioNode, tune: Tune, sound: AudioBuffer): () => void {
+  const long = (tune.recording!.beats * 60) / tune.speed;
+  // Stay clear of the very end, where some browsers add a moment of silence.
+  const loopStart = Math.max(0, (sound.duration - long) / 2);
+  const source = new AudioBufferSourceNode(audio, { buffer: sound, loop: true, loopStart, loopEnd: loopStart + long });
+  source.connect(out);
+  source.start();
+  const outside = new GainNode(audio, { gain: tune.level ?? 1 });
+  outside.connect(out);
+  const calm = tune.weather && weather(audio, outside, tune.weather, audio.currentTime);
+  return () => {
+    calm?.();
+    outside.disconnect();
+    source.stop();
+    source.disconnect();
+  };
+}
 
 let playing: { place: string; end: (fade: number) => void } | null = null;
 
@@ -105,19 +151,32 @@ export function playTune(audio: AudioContext, place: string | null) {
   const tune = place && TUNES[place];
   if (!tune) return;
 
-  const start = audio.currentTime + 0.12;
   const volume = new GainNode(audio, { gain: 0 });
-  volume.gain.setValueAtTime(0, start);
-  volume.gain.linearRampToValueAtTime(VOLUME, start + FADE);
   volume.connect(audio.destination);
-  const band = perform(audio, volume, tune, start);
-  const hand = () => band.until(audio.currentTime + AHEAD, audio.currentTime);
-  hand();
-  const timer = window.setInterval(hand, EVERY);
+  let stop: (() => void) | undefined;
+  let over = false;
+  const begin = (start: () => () => void) => {
+    if (stop || over) return;
+    const now = audio.currentTime;
+    volume.gain.setValueAtTime(0, now);
+    volume.gain.linearRampToValueAtTime(VOLUME, now + FADE);
+    stop = start();
+  };
+  const withoutIt = () => begin(() => live(audio, volume, tune));
+  let wait: number | undefined;
+  if (tune.recording) {
+    wait = window.setTimeout(withoutIt, PATIENCE * 1000);
+    load(audio, tune.recording.file)
+      .then((sound) => begin(() => recorded(audio, volume, tune, sound)))
+      .catch(withoutIt);
+  } else {
+    withoutIt();
+  }
   playing = {
     place,
     end(fade) {
-      window.clearInterval(timer);
+      over = true;
+      window.clearTimeout(wait);
       const now = audio.currentTime;
       const level = volume.gain.value;
       volume.gain.cancelScheduledValues(now);
@@ -125,7 +184,7 @@ export function playTune(audio: AudioContext, place: string | null) {
       volume.gain.setTargetAtTime(0, now, fade / 4);
       window.setTimeout(
         () => {
-          band.stop();
+          stop?.();
           volume.disconnect();
         },
         fade * 1000 + 100,

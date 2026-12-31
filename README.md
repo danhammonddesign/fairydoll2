@@ -99,15 +99,26 @@ whatever is in her hand.
 - `src/sounds.ts` — the chimes and the sound switch, made with Web Audio rather than sound files
 - `src/data/tunes.ts` — a tune for every place, written out as text
 - `src/instruments.ts`, `src/music.ts` — the instruments, and what plays the tunes on them
+- `src/recordings` — tunes played on real instruments: the castle, the cemetery and the toy box so far.
+  `tools/music/render.py` makes them from the scores in `tools/music/scores.py`
 - `src/Showcase.tsx` — dev-only contact sheets of every item, and every hat on every hairstyle, at `/?showcase`
 
 ## Playing without internet
 
 After one visit online, `src/service-worker.js` keeps a copy of the whole game on
 the device, so it opens with no connection. With a connection it always opens the
-newest version. The build fills in the list of files (`offline` in
+newest version. Recorded music is kept the first time it's heard; without it the game
+plays a simpler version of the tune itself. The build fills in the list of files (`offline` in
 `vite.config.ts`). It can also be added to a phone's or tablet's home screen,
 where it opens full screen with its own icon.
+
+## Whose instruments
+
+The recorded tunes are played on two free collections by Versilian Studios, the
+[Versilian Community Sample Library](https://github.com/sgossner/VCSL) and
+[VS Chamber Orchestra: Community Edition](https://github.com/sgossner/VSCO-2-CE), both
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/). The tunes are long out of copyright
+or were written for the game.
 
 ## Putting it online
 

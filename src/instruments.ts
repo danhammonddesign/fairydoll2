@@ -1,5 +1,5 @@
-// The band: every instrument is made on the spot with Web Audio, so there are no
-// sound files to load. The tunes they play are in data/tunes.ts.
+// The band: every instrument here is made on the spot with Web Audio, so it needs no
+// sound files. The tunes they play are in data/tunes.ts.
 
 /** What a note needs: where to play it, when, how high, how long and how loud. */
 type Play = (ctx: BaseAudioContext, out: AudioNode, t: number, hz: number, secs: number, vol: number) => void;
