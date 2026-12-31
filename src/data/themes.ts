@@ -50,6 +50,7 @@ const CHARACTERS: Theme[] = [
   { id: 'dragon', name: 'Chinese Dragon' },
   { id: 'ivy', name: 'Ivy Monster' },
   { id: 'bride', name: 'Franken Bride' },
+  { id: 'kimono', name: 'Kimono' },
 ];
 
 export const PRINCESSES: Princess[] = [

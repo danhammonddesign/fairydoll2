@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
 import {
+  bow,
   CLOUD,
   ROSE,
   IVY,
@@ -495,6 +496,24 @@ export const PANTS: Item[] = [
           3,
         ),
       ) + band('#5B4C57', at(300, 463, 0.85, ROSE('#A83A52'))),
+  },
+  {
+    id: 'kimono',
+    name: 'Hakama',
+    theme: 'kimono',
+    color: '#7A4E8F',
+    draw: ({ color }) =>
+      skirt(
+        'round',
+        color,
+        L(
+          'M 270 452 L 240 545 M 286 452 L 272 548 M 300 452 V 552 M 314 452 L 328 548 M 330 452 L 360 545',
+          dk(color, 0.4),
+          4,
+        ),
+      ) +
+      band('#FFF6EA') +
+      at(300, 464, 0.52, bow('#FFF6EA')),
   },
   {
     id: 'jesterskirt',

@@ -1,6 +1,7 @@
 import { C, INK, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse } from '../art/ink';
 import {
+  blossom,
   IVY,
   BAT,
   BOLT,
@@ -461,6 +462,19 @@ export const MAKEUP: Item[] = [
       paint: F('M 0 0 H 600 V 600 H 0 Z', '#CFE3BE', 0.88),
       scars: SCARS,
       under: shade(color, dk(color, 0.3), 0.6),
+    }),
+  },
+  {
+    id: 'kimono',
+    name: 'Blossom Face',
+    theme: 'kimono',
+    frame: '162 208 276 180',
+    color: '#EE7F9B',
+    face: (color) => ({
+      lip: '#D0333F',
+      blush: '#F39BAE',
+      under: shade(lt(color, 0.25), '#D0333F', 0.55),
+      over: at(388, 334, 0.85, blossom(color), 12) + at(410, 318, 0.5, blossom('#FFF1F4'), 40),
     }),
   },
   ...PRINCESSES.map((p): Item => {

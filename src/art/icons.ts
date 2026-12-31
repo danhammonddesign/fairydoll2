@@ -6,6 +6,7 @@ import {
   COBRA,
   CALAVERA,
   POMPOM,
+  blossom,
   TRIO,
   BAT,
   PLANET,
@@ -297,6 +298,7 @@ export const THEME_ICONS: Record<string, string> = {
     P(circ(35, 46, 9) + circ(65, 46, 9), '#FFF8EE', F(circ(37, 47, 4.5) + circ(63, 47, 4.5), INK), 4.5) +
     P('M 30 68 C 36 58 64 58 70 68 C 68 82 32 82 30 68 Z', '#F2B53F', F(circ(43, 69, 3) + circ(57, 69, 3), INK), 4.5),
   ivy: at(50, 38, 2.1, TRIO('#6FAE4E')),
+  kimono: at(50, 54, 2.25, blossom()),
   bride:
     p('M 20 92 C 8 60 18 6 50 6 C 82 6 92 60 80 92 Z', C.black) +
     F(

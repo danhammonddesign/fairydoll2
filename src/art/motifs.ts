@@ -278,3 +278,30 @@ export const emblem = (kind: MotifKind, c: string): string => {
       return F(WAVE, c);
   }
 };
+const BLOSSOM = 'M 0 -2 C -9 -8 -8 -17 -3 -18 L 0 -15 L 3 -18 C 8 -17 9 -8 0 -2 Z';
+/** Cherry blossom. */
+export const blossom = (c = '#F9BFD0') =>
+  [0, 72, 144, 216, 288].map((a) => at(0, 0, 1, P(BLOSSOM, c, '', 2.6), a)).join('') + F(circ(0, 0, 3.6), '#D9577F');
+/** Rolling waves in rows of arches, as on a Japanese print. */
+export const seigaiha = (x: number, y: number, cols: number, rows: number, c: string) =>
+  L(
+    [...Array(cols * rows)]
+      .map((_, i) => {
+        const cx = x + (i % cols) * 28 + (Math.floor(i / cols) % 2) * 14;
+        const cy = y + Math.floor(i / cols) * 12;
+        return `M ${cx - 14} ${cy} a 14 14 0 0 1 28 0 M ${cx - 7} ${cy} a 7 7 0 0 1 14 0`;
+      })
+      .join(' '),
+    c,
+    2.6,
+  );
+/** A folding fan, opening upwards from 0,0. */
+export const FAN = (c: string, art = '') =>
+  P(
+    'M 0 6 L -46 -34 C -30 -62 30 -62 46 -34 Z',
+    c,
+    F('M -30 -20 C -18 -36 18 -36 30 -20 L 0 6 Z', dk(c, 0.3)) +
+      L('M 0 6 L -46 -34 M 0 6 L -28 -50 M 0 6 L -9 -56 M 0 6 L 9 -56 M 0 6 L 28 -50 M 0 6 L 46 -34', dk(c, 0.3), 2) +
+      art,
+    3.6,
+  ) + P(circ(0, 3, 4), C.gold, '', 2.8);

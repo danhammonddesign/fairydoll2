@@ -1,5 +1,8 @@
-// Little chimes made on the spot with Web Audio, so there are no files to load.
-// Off until the player taps the speaker; the choice is remembered.
+import { playTune } from './music';
+
+// Little chimes, and the switch for them and the music. Both are made on the spot with
+// Web Audio, so there are no files to load. Off until the player taps the speaker;
+// the choice is remembered.
 
 type Note = [hz: number, start: number, length: number];
 
@@ -26,8 +29,39 @@ try {
 
 export const soundOn = () => on;
 
+/** Where she is standing, for the music. */
+let place = '';
+/** Browsers only allow sound that a person started, so call this from a tap. */
+function wake(): AudioContext {
+  audio ??= new AudioContext();
+  if (audio.state !== 'running' && !document.hidden) void audio.resume();
+  return audio;
+}
+/** Play the music that goes with a place, once sound is on. */
+export function setPlace(id: string) {
+  place = id;
+  // Before the first tap there is nothing to play it on yet.
+  if (on && audio) playTune(audio, place);
+}
+// The first tap after opening the game starts the music, if sound was left on.
+window.addEventListener('click', () => {
+  if (!on) return;
+  try {
+    playTune(wake(), place);
+  } catch {
+    // Sound is a nicety; never let it break a tap.
+  }
+});
+// Quiet when the game is put away, and carry on when it comes back.
+document.addEventListener('visibilitychange', () => {
+  if (!audio) return;
+  if (document.hidden) void audio.suspend();
+  else if (on) void audio.resume();
+});
+
 export function setSound(value: boolean) {
   on = value;
+  if (!on && audio) playTune(audio, null);
   try {
     localStorage.setItem(KEY, on ? 'on' : 'off');
   } catch {
@@ -39,8 +73,7 @@ export function setSound(value: boolean) {
 export function play(name: keyof typeof SOUNDS) {
   if (!on) return;
   try {
-    audio ??= new AudioContext();
-    if (audio.state !== 'running') void audio.resume();
+    const audio = wake();
     const now = audio.currentTime + 0.01;
     for (const [hz, start, length] of SOUNDS[name]) {
       const tone = audio.createOscillator();

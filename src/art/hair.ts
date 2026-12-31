@@ -155,6 +155,27 @@ const beehive = (h: string, _skin: string, _own: string, hat?: HatFit) => {
     )
   );
 };
+/** Smooth rolls at the sides and a big one on top, for pinning flowers in. */
+const rolled = (h: string, hat?: HatFit) =>
+  covers(hat)
+    ? lowBuns(h)
+    : both(
+        P(
+          'M 178 170 C 128 176 96 222 98 268 C 100 312 134 336 172 330 L 200 250 Z',
+          h,
+          F('M 100 290 C 130 320 160 320 190 300 V 344 H 100 Z', dk(h, 0.22)),
+        ) + L('M 168 196 C 136 206 118 238 120 270 M 172 226 C 154 236 142 256 144 282', lineOn(h, 0.5), 3.5),
+      ) +
+      P(
+        'M 214 140 C 186 92 222 44 300 44 C 378 44 414 92 386 140 Z',
+        h,
+        F('M 350 40 C 396 66 410 100 380 146 H 420 V 40 Z', dk(h, 0.18)),
+      ) +
+      L(
+        'M 234 118 C 222 90 250 66 284 62 M 366 118 C 378 90 350 66 316 62 M 262 112 C 262 94 280 82 300 82 C 320 82 338 94 338 112',
+        lineOn(h, 0.5),
+        3.5,
+      );
 const ragged = (h: string) =>
   P(
     'M 152 272 C 136 150 212 112 300 112 C 388 112 464 150 448 260 L 430 236 L 414 266 L 392 232 L 372 248 L 350 228 L 324 264 L 306 232 L 280 250 L 258 228 L 236 270 L 214 234 L 190 262 L 174 238 Z',
@@ -451,6 +472,12 @@ export const HAIR_STYLES = {
     back: (h) => underHair(h),
     front: beehive,
     open: true,
+  },
+  kimonoBun: {
+    name: 'Kimono Bun',
+    frame: '88 34 424 316',
+    back: (h, hat) => rolled(h, hat) + underHair(h),
+    front: bangs,
   },
   messy: {
     name: 'Messy',

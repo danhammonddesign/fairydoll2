@@ -73,6 +73,19 @@ import {
   shyGhost,
   bonyHand,
   mist,
+  harbourTowers,
+  firework,
+  junk,
+  ferry,
+  lantern,
+  hongKongSign,
+  panda,
+  dimSum,
+  pyramid,
+  camel,
+  sphinx,
+  templeCat,
+  sandDrift,
 } from '../art/scenery';
 
 /**
@@ -648,6 +661,118 @@ export const SCENES: Scene[] = [
         falling(16, () => petal, 11)
       );
     },
+  },
+  {
+    id: 'hongkong',
+    name: 'Hong Kong',
+    draw: () => {
+      const [far, near, dark] = ['#4A66A0', '#34508A', '#263C6E'];
+      return (
+        sky('#2F4A86') +
+        ellipse(300, 470, 620, 330, '#5A6FB4', 0.6) +
+        ellipse(300, 520, 480, 240, '#C77FB0', 0.35) +
+        stars(
+          [
+            [40, 130, 0, 0.6],
+            [250, 70, 0, 0.6],
+            [470, 60, 10, 0.7],
+            [-90, 80],
+            [690, 60],
+            [590, 170, 0, 0.6],
+          ],
+          '#FBEFC6',
+        ) +
+        firework(306, -10, 1.15, '#FF9EC4', 1.7) +
+        firework(112, 108, 1, '#7FE0DA', 2.1) +
+        firework(500, 116, 1.05, '#F9C55E', 1.9) +
+        wide(F('M 0 610 V 330 C 90 260 170 230 260 250 C 360 180 470 210 600 300 V 610 Z', '#3A5490')) +
+        wide(
+          block(140, 44, 250, far) +
+            windows(150, 270, 1, 6, 20, 40, near, '#FBD98A') +
+            block(246, 60, 210, far) +
+            windows(258, 230, 2, 7, 22, 40, near, '#FBD98A') +
+            block(316, 46, 270, far) +
+            windows(328, 290, 1, 6, 20, 40, near, '#FBD98A'),
+        ) +
+        harbourTowers +
+        wide(
+          block(-8, 60, 300, near) +
+            windows(8, 322, 2, 5, 22, 38, dark, '#FF9EC4') +
+            block(56, 58, 236, dark) +
+            windows(70, 258, 2, 6, 22, 40, near, '#FBD98A') +
+            block(476, 60, 270, dark) +
+            windows(490, 292, 2, 6, 22, 40, near, '#7FE0DA') +
+            block(540, 66, 208, near) +
+            windows(554, 230, 2, 7, 24, 40, dark, '#FBD98A'),
+        ) +
+        waves(514, '#2C4C82', 7, '#6F92C9') +
+        drift(560, at(560, 536, 0.92, move('bob', ferry, 1.7, 0, '--h:6px')), 24, 1020, -420) +
+        waves(548, '#284574', 5, '#5C82BC') +
+        drift(64, at(64, 574, 1.02, move('bob', junk, 2, 0, '--h:8px')), 30, -420, 1020) +
+        waves(586, '#223B66', 4, '#5C82BC') +
+        hongKongSign(16, 392, 1.02) +
+        ground('#8A7FA6') +
+        both(
+          L('M -400 44 Q -230 104 -60 34 Q 50 100 176 0', INK, 4) +
+            [
+              [-230, 74, 0.9],
+              [-10, 55, 0.86],
+              [52, 65, 1],
+              [116, 45, 0.86],
+            ]
+              .map(([x, y, s]) => lantern(x, y, s))
+              .join(''),
+        ) +
+        panda(48, 664, 0.98) +
+        dimSum(554, 660, 1.08)
+      );
+    },
+  },
+  {
+    id: 'egypt',
+    name: 'Egypt',
+    draw: () =>
+      sky('#A5D8DC') +
+      ellipse(300, 470, 900, 330, '#FBE6BE', 0.75) +
+      sun(150, 86, 48, '#F2A04E') +
+      clouds(
+        [
+          [470, 60, 1.1, 95],
+          [-140, 150, 1.2, 84],
+          [800, 130, 1, 90],
+        ],
+        '#FFFDF6',
+      ) +
+      gull(236, 40, 1.2, 26) +
+      gull(560, 150, 1, 32) +
+      pyramid(-190, 250, 360, '#E6B673', '#C08A52') +
+      pyramid(800, 270, 340, '#E6B673', '#C08A52') +
+      pyramid(300, 6, 604) +
+      // The gold point on top, catching the sun.
+      F('M 300 6 L 268 41 H 310 Z', '#F9D65C') +
+      F('M 300 6 L 310 41 L 332 40 Z', '#E0A93A') +
+      stars([[300, 6, 0, 1.5]], '#FFF8E0') +
+      pyramid(30, 306, 304, '#F1C98A', '#CF9A5E') +
+      pyramid(586, 262, 348, '#F1C98A', '#CF9A5E') +
+      wide(F('M 0 610 V 560 C 110 520 200 566 300 556 C 420 540 500 530 600 566 V 610 Z', '#E9BE80')) +
+      drift(150, `<g transform="translate(150 612)">${move('bob', camel(), 0.7, 0, '--h:5px')}</g>`, 34, -420, 1020) +
+      drift(
+        20,
+        `<g transform="translate(20 612) scale(0.8)">${move('bob', camel('#C98C54'), 0.6, 0.3, '--h:5px')}</g>`,
+        34,
+        -550,
+        890,
+      ) +
+      ground('#F0CB8E') +
+      sandDrift([
+        [80, 676, 0.9, 13],
+        [430, 690, 1, 16],
+        [-200, 640, 1, 15],
+        [760, 660, 1, 18],
+      ]) +
+      palm(4, 640, 0.98) +
+      templeCat(76, 620, 1.7) +
+      sphinx(548, 662, 1.05),
   },
   {
     id: 'village',

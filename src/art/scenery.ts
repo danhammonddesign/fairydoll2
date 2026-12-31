@@ -1,6 +1,6 @@
 import { C, INK, RAINBOW, dk, lt } from './palette';
 import { F, L, P, at, circ, dots, ellipse, idFor, spread } from './ink';
-import { BOLT, FLAME, HEART, SHELL, STAR, shellLines } from './motifs';
+import { TEMPLE_CAT, blossom, BOLT, FLAME, HEART, SHELL, STAR, shellLines } from './motifs';
 
 // Things to put in a place: skies, trees, castles, fish. Things far away are flat
 // colour, and things close to the doll have an ink outline like hers.
@@ -788,9 +788,6 @@ export const ramenSign = (x: number, y: number, s: number) =>
         '--dim:0.45',
       ),
   );
-const BLOSSOM = 'M 0 -2 C -9 -8 -8 -17 -3 -18 L 0 -15 L 3 -18 C 8 -17 9 -8 0 -2 Z';
-export const blossom = (c = '#F9BFD0') =>
-  [0, 72, 144, 216, 288].map((a) => at(0, 0, 1, P(BLOSSOM, c, '', 2.6), a)).join('') + F(circ(0, 0, 3.6), '#D9577F');
 export const petal = F('M 0 -7 C 8 -4 7 6 0 8 C -7 6 -8 -4 0 -7 Z', '#F9BFD0');
 /** A branch of cherry blossom reaching in from the right. */
 export const cherryBranch = (x: number, y: number, s: number) =>
@@ -1074,6 +1071,353 @@ export const mist = (list: number[][], c = '#DCE8EA') =>
         secs,
         -560,
         1160,
+      ),
+    )
+    .join('');
+
+// ---------------------------------------------------------------- Hong Kong
+
+/** The glass tower with a zigzag up its side. Stands on 0. */
+const zigzagTower =
+  L('M -8 -404 V -452 M 10 -398 V -440', '#CFE3F2', 5) +
+  F('M -38 0 V -330 L 0 -410 L 38 -376 V 0 Z', '#4F86B8') +
+  F('M 0 -410 L 38 -376 V 0 H 0 Z', '#3E6F9F') +
+  L(
+    'M -38 -330 L 0 -250 L 38 -330 M -38 -170 L 0 -250 L 38 -170 M -38 -170 L 0 -90 L 38 -170 M 0 -410 V 0 M -38 -330 L 0 -410 L 38 -376',
+    '#DCEBF5',
+    4,
+  );
+/** The very tall one with a crown on top. */
+const crownTower =
+  F(
+    'M -36 0 V -430 C -36 -468 -26 -486 -20 -500 L -13 -482 L -7 -506 L 0 -486 L 7 -506 L 13 -482 L 20 -500 C 26 -486 36 -468 36 -430 V 0 Z',
+    '#8E9FD0',
+  ) +
+  F('M 14 -478 L 20 -500 C 26 -486 36 -468 36 -430 V 0 H 14 Z', '#7686BB') +
+  L([...Array(11)].map((_, i) => `M -34 ${-430 + i * 40} H 34`).join(' '), '#F9E3A6', 4);
+export const harbourTowers = at(206, 540, 1, zigzagTower) + at(400, 540, 1, crownTower);
+/** A burst of light that swells and fades. */
+export const firework = (x: number, y: number, s: number, c: string, secs: number) =>
+  at(
+    x,
+    y,
+    s,
+    move(
+      'swell',
+      move(
+        'twinkle',
+        [...Array(10)]
+          .map((_, i) => {
+            const a = (i * Math.PI) / 5;
+            const p = (r: number) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+            return (
+              L(`M ${p(14)} L ${p(34)}`, i % 2 ? c : '#FFF1C9', 4.5) +
+              F(circ(+p(46).split(' ')[0], +p(46).split(' ')[1], 4), c)
+            );
+          })
+          .join(''),
+        secs,
+        x / 90,
+        '--dim:0',
+      ),
+      secs,
+      x / 90,
+      '--k:0.45',
+    ),
+  );
+/** An old sailing boat with red sails, heading right. Floats at 0. */
+export const junk =
+  L('M -30 -8 V -92 M 14 -8 V -128 M 50 -8 V -84', '#6B4636', 5) +
+  [
+    'M -52 -22 C -62 -50 -56 -76 -32 -96 C -22 -72 -14 -46 -16 -22 Z',
+    'M -14 -22 C -28 -62 -20 -104 12 -134 C 34 -100 42 -58 38 -22 Z',
+    'M 40 -22 C 34 -46 38 -70 52 -88 C 68 -68 76 -44 74 -22 Z',
+  ]
+    .map((d) =>
+      P(
+        d,
+        '#D9574C',
+        L('M -70 -40 L 90 -46 M -70 -62 L 90 -70 M -70 -84 L 90 -94 M -70 -106 L 90 -118', '#A93A36', 3.5),
+        4,
+      ),
+    )
+    .join('') +
+  P(
+    'M -74 -26 L -60 -18 H 66 L 92 -30 C 88 -6 72 12 52 14 H -46 C -62 10 -72 -6 -74 -26 Z',
+    '#8A5A3C',
+    F('M -80 -4 H 96 V 20 H -80 Z', '#6B4636'),
+    4,
+  );
+/** The little green and white ferry. */
+export const ferry =
+  P(
+    'M -46 -56 H 46 V -36 H -46 Z',
+    '#FFFDF6',
+    F(
+      'M -40 -51 h 11 v 9 h -11 Z M -22 -51 h 11 v 9 h -11 Z M -4 -51 h 11 v 9 h -11 Z M 14 -51 h 11 v 9 h -11 Z M 31 -51 h 9 v 9 h -9 Z',
+      '#F9DC8C',
+    ),
+    4,
+  ) +
+  P(
+    'M -62 -38 H 62 V -16 H -62 Z',
+    '#FFFDF6',
+    F([...Array(7)].map((_, i) => `M ${-56 + i * 17} -33 h 10 v 10 h -10 Z`).join(' '), '#F9DC8C'),
+    4,
+  ) +
+  P('M -10 -78 H 8 V -56 H -10 Z', '#FFFDF6', F('M -14 -82 H 14 V -70 H -14 Z', '#3F8F68'), 4) +
+  P('M -76 -18 H 76 C 72 2 64 12 56 14 H -56 C -64 12 -72 2 -76 -18 Z', '#3F8F68', '', 4);
+/** A round red paper lantern hanging from 0,0. */
+export const lantern = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    move(
+      'rock',
+      L('M 0 0 V 14', INK, 3.5) +
+        ellipse(0, 34, 34, 32, '#FBD27A', 0.28) +
+        P(
+          circ(0, 34, 22, 18),
+          '#E2503F',
+          L('M -10 14 C -18 28 -18 40 -10 54 M 10 14 C 18 28 18 40 10 54 M 0 14 V 54', '#F6A45A', 3),
+          3.8,
+        ) +
+        P('M -9 12 H 9 V 18 H -9 Z M -9 50 H 9 V 56 H -9 Z', C.gold, '', 3) +
+        L('M 0 58 V 76 M -4 58 V 72 M 4 58 V 72', C.gold, 2.6),
+      2.4 + s,
+      x / 80,
+      '--r:6deg',
+    ),
+  );
+/** A neon sign reading "Hong Kong" from top to bottom. */
+export const hongKongSign = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    P('M -27 -62 H 27 V 62 H -27 Z', '#3B2A55', '', 4) +
+      L('M -21 -56 H 21 V 56 H -21 Z', '#57D3D8', 3) +
+      move(
+        'twinkle',
+        at(
+          0,
+          -28,
+          0.9,
+          L(
+            'M 11 -21 L -9 -17 M -18 -10 H 18 M 0 -18 V 2 M -2 -9 C -6 -2 -12 2 -18 4 M 2 -9 C 6 -2 12 2 18 4 M -9 6 H 9 V 21 H -9 Z M -9 13.5 H 9',
+            '#FF9EC4',
+            3.8,
+          ),
+        ) +
+          at(
+            0,
+            27,
+            0.9,
+            L(
+              'M -17 -17 L -12 -13 M -19 -5 L -14 -1 M -19 18 L -12 5 M -6 -12 H 17 M 0 -19 V -3 M 11 -19 V -3 M -8 -3 H 19 M -1 -3 L -8 6 M 12 -3 L 19 6 M -2 6 H 11 V 13 H -2 M -2 6 V 18 Q -2 21 2 21 H 16 V 16',
+              '#FF9EC4',
+              3.6,
+            ),
+          ),
+        1.3,
+        0,
+        '--dim:0.65',
+      ),
+  );
+/** Sitting down with a stick of bamboo. */
+export const panda = (x: number, y: number, s: number) => {
+  const black = '#3A3440';
+  return at(
+    x,
+    y,
+    s,
+    P(circ(-24, -104, 12) + circ(24, -104, 12), black) +
+      P(
+        'M -36 -6 C -46 -44 -32 -64 0 -64 C 32 -64 46 -44 36 -6 Q 0 6 -36 -6 Z',
+        '#FFFDF6',
+        F('M -50 -70 H 50 V -40 Q 0 -30 -50 -40 Z', black),
+      ) +
+      P(
+        circ(-25, -8, 15, 12) + circ(25, -8, 15, 12),
+        black,
+        ellipse(-26, -6, 7, 5, '#8D8290') + ellipse(26, -6, 7, 5, '#8D8290'),
+      ) +
+      P(
+        'M -38 -78 C -40 -116 40 -116 38 -78 C 36 -48 -36 -48 -38 -78 Z',
+        '#FFFDF6',
+        F('M 20 -116 H 50 V -46 H 16 C 30 -66 32 -94 20 -116 Z', INK, 0.08),
+      ) +
+      at(-15, -80, 1, F(circ(0, 0, 9, 11), black), 24) +
+      at(15, -80, 1, F(circ(0, 0, 9, 11), black), -24) +
+      F(circ(-13, -81, 3.4) + circ(13, -81, 3.4), '#FFFFFF') +
+      F('M -5 -70 H 5 L 0 -64 Z', black) +
+      L('M -5 -60 Q 0 -56 5 -60', INK, 3) +
+      ellipse(-26, -66, 5, 3.4, C.pink) +
+      ellipse(26, -66, 5, 3.4, C.pink) +
+      at(
+        10,
+        -34,
+        1,
+        move(
+          'rock',
+          L('M -6 18 L 22 -44', INK, 12) +
+            L('M -6 18 L 22 -44', '#7FB069', 6.5) +
+            L('M 2 0 L 7 3 M 12 -22 L 17 -19', '#5B8A4A', 3) +
+            P(
+              'M 20 -38 C 30 -56 42 -58 48 -56 C 46 -44 34 -36 20 -38 Z M 16 -34 C 6 -46 6 -58 10 -62 C 20 -56 22 -44 16 -34 Z',
+              '#7FB069',
+              '',
+              3,
+            ),
+          1.6,
+          0,
+          '--r:5deg',
+        ),
+      ) +
+      P(circ(8, -34, 11), black),
+  );
+};
+/** A stack of bamboo baskets with hot buns on top. */
+export const dimSum = (x: number, y: number, s: number) => {
+  const bun = (a: number, b: number) =>
+    P(
+      `M ${a - 15} ${b} C ${a - 17} ${b - 17} ${a - 6} ${b - 24} ${a} ${b - 25} C ${a + 6} ${b - 24} ${a + 17} ${b - 17} ${a + 15} ${b} Z`,
+      '#FFFDF6',
+      L(`M ${a} ${b - 23} L ${a - 5} ${b - 15} M ${a} ${b - 23} L ${a + 5} ${b - 15}`, '#D8C7B4', 2.6) +
+        F(circ(a - 5, b - 8, 2) + circ(a + 5, b - 8, 2), INK) +
+        ellipse(a - 10, b - 5, 3, 2, C.pink) +
+        ellipse(a + 10, b - 5, 3, 2, C.pink),
+      3.6,
+    ) + L(`M ${a - 2} ${b - 5} q 2 2 4 0`, INK, 2);
+  const basket = (b: number) =>
+    P(
+      `M -46 ${b} V ${b - 26} H 46 V ${b} Q 0 ${b + 9} -46 ${b} Z`,
+      '#E0B172',
+      F(`M 22 ${b - 30} H 50 V ${b + 10} H 22 Z`, INK, 0.12) +
+        L(`M -48 ${b - 18} H 48 M -48 ${b - 6} Q 0 ${b + 3} 48 ${b - 6}`, '#A87843', 3),
+    );
+  const steam = (a: number, wait: number) =>
+    at(
+      a,
+      -86,
+      1,
+      move(
+        'bob',
+        move('twinkle', L('M 0 0 c -10 -12 10 -20 0 -34', '#FFFFFF', 5), 1.4, wait, '--dim:0.25'),
+        1.8,
+        wait,
+        '--h:12px',
+      ),
+    );
+  return at(
+    x,
+    y,
+    s,
+    steam(-24, 0) +
+      steam(0, 0.6) +
+      steam(24, 1.2) +
+      bun(-24, -52) +
+      bun(24, -52) +
+      bun(0, -50) +
+      basket(-27) +
+      basket(-2),
+  );
+};
+
+// -------------------------------------------------------------------- Egypt
+
+/** Seen from one corner: a sunny side and a shady one. Its point is at 0,0. */
+export const pyramid = (x: number, y: number, h: number, light = '#EBC07E', dark = '#C9935A') => {
+  const w = h * 0.92;
+  const rows = Math.round(h / 34);
+  const line = [...Array(rows - 1)]
+    .map((_, i) => {
+      const k = (i + 1) / rows;
+      return `M ${(-w * k).toFixed(0)} ${(h * k).toFixed(0)} L ${(w * 0.3 * k).toFixed(0)} ${(h * k).toFixed(0)} L ${(w * k).toFixed(0)} ${(h * k * 0.985).toFixed(0)}`;
+    })
+    .join(' ');
+  return at(
+    x,
+    y,
+    1,
+    F(`M 0 0 L ${-w} ${h} H ${w} Z`, light) + F(`M 0 0 L ${w * 0.3} ${h} H ${w} Z`, dark) + L(line, dk(dark, 0.1), 2.6),
+  );
+};
+/** Walking right, with a rug on its back. Stands on 0. */
+export const camel = (c = '#D79C5E') =>
+  L('M -34 -46 L -38 -2 M -20 -46 L -16 -2 M 22 -46 L 18 -2 M 36 -46 L 42 -2', INK, 15) +
+  L('M -34 -46 L -38 -2 M -20 -46 L -16 -2 M 22 -46 L 18 -2 M 36 -46 L 42 -2', c, 7.5) +
+  L('M -48 -62 C -60 -52 -58 -40 -56 -34', INK, 5) +
+  P(
+    'M -50 -52 C -56 -76 -42 -84 -28 -84 C -22 -112 10 -114 18 -84 C 34 -80 44 -74 52 -66 C 60 -74 56 -96 64 -112 C 72 -128 98 -122 106 -110 C 110 -102 102 -96 92 -97 C 82 -96 80 -86 78 -72 C 74 -46 54 -36 32 -38 H -34 C -44 -38 -48 -44 -50 -52 Z',
+    c,
+    F('M -60 -50 Q 0 -40 80 -60 V -30 H -60 Z', dk(c, 0.18)),
+    4,
+  ) +
+  P(
+    'M -26 -88 C -18 -112 8 -114 16 -88 L 20 -60 H -28 Z',
+    '#D9574C',
+    F('M -32 -72 H 26 V -66 H -32 Z', C.gold) + F('M -32 -84 H 26 V -78 H -32 Z', '#3FA9A4'),
+    4,
+  ) +
+  P('M 68 -118 L 62 -130 L 76 -124 Z', c, '', 3.4) +
+  L('M 86 -112 q 4 -4 8 0', INK, 3.4) +
+  L('M 74 -96 L 88 -92', '#D9574C', 4.5);
+/** The sphinx, sitting up and smiling. */
+export const sphinx = (x: number, y: number, s: number) => {
+  const c = '#E3B26C';
+  return at(
+    x,
+    y,
+    s,
+    P(
+      'M -44 0 C -50 -44 -34 -74 0 -74 C 34 -74 50 -44 44 0 Z',
+      c,
+      F('M 18 -80 H 56 V 4 H 22 C 32 -26 30 -56 18 -80 Z', INK, 0.12),
+    ) +
+      P(
+        'M -50 0 V -16 Q -50 -26 -36 -26 Q -22 -26 -22 -16 V 0 Z M 22 0 V -16 Q 22 -26 36 -26 Q 50 -26 50 -16 V 0 Z',
+        c,
+        L('M -41 0 V -10 M -31 0 V -10 M 31 0 V -10 M 41 0 V -10', dk(c, 0.45), 3),
+      ) +
+      P(
+        'M -26 -142 C -10 -150 10 -150 26 -142 C 42 -132 46 -108 56 -64 L 34 -56 H -34 L -56 -64 C -46 -108 -42 -132 -26 -142 Z',
+        '#3F8FA8',
+        L(
+          'M -60 -72 L -20 -84 M -60 -90 L -20 -98 M -56 -108 L -20 -112 M -50 -126 L -16 -128 M 60 -72 L 20 -84 M 60 -90 L 20 -98 M 56 -108 L 20 -112 M 50 -126 L 16 -128',
+          '#F2C35B',
+          8,
+        ),
+      ) +
+      P('M -29 -112 C -30 -138 30 -138 29 -112 C 28 -76 -28 -76 -29 -112 Z', c) +
+      P('M -30 -122 Q 0 -134 30 -122 L 28 -114 Q 0 -126 -28 -114 Z', '#F2C35B', '', 3.4) +
+      P('M -5 -130 C -9 -144 9 -144 5 -130 Z', '#D9574C', '', 3) +
+      L('M -17 -107 q 5 -6 10 0 M 7 -107 q 5 -6 10 0', INK, 3.6) +
+      L('M -5 -92 Q 0 -87 5 -92', INK, 3) +
+      ellipse(-20, -97, 5, 3, C.coral, 0.7) +
+      ellipse(20, -97, 5, 3, C.coral, 0.7),
+  );
+};
+export const templeCat = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    P('M -20 18 H 20 V 27 H -20 Z', '#D9A95B', '', 2.2) +
+      P(TEMPLE_CAT, '#3A3440', F('M -10 -8 H 6 L 4 -4 H -8 Z', C.gold), 2.2) +
+      F(circ(-3, -13.5, 1.3), C.gold),
+  );
+/** Sand blown along the ground: [x, y, size, seconds]. */
+export const sandDrift = (list: number[][]) =>
+  list
+    .map(([x, y, s, secs]) =>
+      drift(
+        x,
+        at(x, y, s, L('M -60 0 q 20 -8 40 0 t 40 0 t 40 0 M -20 10 q 16 -6 32 0 t 32 0', '#FFF1D0', 3.4)),
+        secs,
+        -420,
+        1020,
       ),
     )
     .join('');

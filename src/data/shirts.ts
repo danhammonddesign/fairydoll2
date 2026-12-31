@@ -1,6 +1,8 @@
 import { C, INK, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  seigaiha,
+  blossom,
   CLOUD,
   ROSE,
   POMPOM,
@@ -33,6 +35,7 @@ import {
   emblem,
 } from '../art/motifs';
 import {
+  crossed,
   shingles,
   ruff,
   bellL,
@@ -489,6 +492,19 @@ export const SHIRTS: Item[] = [
       at(270, 456, 0.85, STITCH(INK, 3), 14) +
       collar('#5B4C57') +
       at(300, 404, 1.15, ROSE('#A83A52')),
+  },
+  {
+    id: 'kimono',
+    name: 'Happi Coat',
+    theme: 'kimono',
+    color: '#3E6FA8',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#FFF6EA') +
+      loose(color, seigaiha(206, 476, 8, 4, lt(color, 0.5)) + at(0, 0, 1, crossed('#FFF6EA', '#D9574C')), {
+        band: '#D9574C',
+      }) +
+      at(338, 428, 0.72, blossom('#FFF1F4')),
   },
   {
     id: 'dogbone',

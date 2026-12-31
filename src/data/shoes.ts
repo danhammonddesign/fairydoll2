@@ -259,6 +259,29 @@ export const SHOES: Item[] = [
       at(262, 562, 1.05, ROSE('#5B4C57')),
   },
   {
+    id: 'kimono',
+    name: 'Geta Sandals',
+    theme: 'kimono',
+    color: '#D9574C',
+    draw: ({ color }) =>
+      // White socks with a split toe, on wooden soles with two teeth.
+      P(
+        'M 138 612 H 172 V 636 Q 172 641 167 641 H 143 Q 138 641 138 636 Z M 226 612 H 262 V 636 Q 262 641 257 641 H 231 Q 226 641 226 636 Z',
+        '#8A5A3C',
+      ) +
+      P(
+        'M 238 506 H 290 V 604 H 126 C 118 580 146 564 182 558 C 218 552 238 544 238 520 Z',
+        '#FFFDF6',
+        F('M 272 490 H 300 V 610 H 262 Z', INK, 0.1) + L('M 158 604 C 152 590 156 580 164 574', '#C9BBAE', 4),
+      ) +
+      P('M 158 600 C 158 578 170 564 188 556 L 254 600 H 232 L 190 574 C 180 580 176 590 176 602 Z', color) +
+      P(
+        'M 118 600 H 288 Q 296 600 296 608 V 612 Q 296 620 288 620 H 118 Q 110 620 110 612 V 608 Q 110 600 118 600 Z',
+        '#C98F5E',
+        F('M 100 612 H 300 V 624 H 100 Z', dk('#C98F5E', 0.18)),
+      ),
+  },
+  {
     id: 'heels-pinkP',
     name: 'Pink Shoes',
     theme: 'pinkP',

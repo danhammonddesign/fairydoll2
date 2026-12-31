@@ -2,6 +2,7 @@ import { C, INK, RAINBOW, against, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, dots, ellipse, flip, spread } from '../art/ink';
 import { NILE } from '../art/garments';
 import {
+  blossom,
   IVY,
   FLYTRAP,
   POMPOM,
@@ -917,6 +918,41 @@ export const HATS: Item[] = [
           at(250, 128, 1.5, ROSE('#A83A52'), -8),
       ) +
       at(300, 122, 1.9, ROSE('#5B4C57')),
+  },
+  {
+    id: 'kimono',
+    name: 'Flower Pins',
+    theme: 'kimono',
+    frame: '136 44 364 262',
+    color: '#EE7F9B',
+    fit: 'crown',
+    hair: { style: 'kimonoBun', color: C.black },
+    draw: ({ color }) => {
+      const strand = (x: number, y: number, n: number) =>
+        L(`M ${x} ${y} V ${y + n * 21}`, INK, 3) +
+        [...Array(n)].map((_, i) => at(x, y + 16 + i * 21, 0.62, blossom(i % 2 ? '#FFF1F4' : color))).join('');
+      return (
+        // Two gold sticks through the roll on top.
+        both(
+          L('M 236 122 L 178 78', INK, 11) +
+            L('M 236 122 L 178 78', C.gold, 5) +
+            P(circ(174, 75, 11), '#D9574C', '', 3.6),
+        ) +
+        P(
+          'M 246 128 C 252 96 348 96 354 128 Q 300 114 246 128 Z',
+          C.gold,
+          L('M 268 128 V 108 M 284 124 V 104 M 300 122 V 102 M 316 124 V 104 M 332 128 V 108', dk(C.gold, 0.35), 3),
+        ) +
+        strand(414, 178, 4) +
+        strand(434, 182, 5) +
+        strand(454, 178, 4) +
+        at(182, 158, 1.5, blossom('#FFF1F4'), -12) +
+        at(206, 134, 1.15, blossom(color), 14) +
+        at(452, 166, 1.7, blossom('#FFF1F4'), 10) +
+        at(382, 128, 1.45, blossom('#FFD98C'), -8) +
+        at(418, 152, 2.35, blossom(color))
+      );
+    },
   },
   {
     id: 'crown-pinkP',

@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, against, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
 import {
+  blossom,
   CLOUD,
   IVY,
   ROSE,
@@ -33,6 +34,7 @@ import {
   checks,
 } from '../art/motifs';
 import {
+  kimono,
   collar,
   shingles,
   jesterSkirt,
@@ -723,6 +725,28 @@ export const DRESSES: Item[] = [
       at(352, 500, 1, STITCH(INK, 3), 18) +
       at(300, 430, 1.25, ROSE('#5B4C57')) +
       both(at(277, 432, 0.7, IVY('#7E9A78', 3.4), 70)),
+  },
+  {
+    id: 'kimono',
+    name: 'Flower Kimono',
+    theme: 'kimono',
+    color: '#EE7F9B',
+    hand: 'overLong',
+    legs: () => ['#FFF6EA'],
+    draw: ({ color, skin }) =>
+      kimono(skin, color, {
+        trim: '#7A4E8F',
+        obi: '#F2C35B',
+        bead: P(circ(0, 0, 6.5), '#D9574C', '', 3),
+        print:
+          at(226, 512, 1.25, blossom('#FFF1F4')) +
+          at(250, 484, 0.75, blossom('#FFD98C'), 20) +
+          at(316, 494, 1.15, blossom('#FFF1F4'), 30) +
+          at(352, 518, 1.3, blossom('#FFD98C'), 10) +
+          at(348, 476, 0.8, blossom('#FFF1F4'), 50) +
+          at(296, 520, 0.8, blossom('#FFD98C')),
+        sleevePrint: at(182, 520, 1.05, blossom('#FFF1F4'), 12) + at(212, 506, 0.6, blossom('#FFD98C')),
+      }),
   },
   {
     id: 'gown-pinkP',

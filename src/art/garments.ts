@@ -85,17 +85,74 @@ export const bellS = (skin: string, c: string, trim?: string, inside = '') =>
       ),
   );
 /** Long bell sleeves hanging over a draped dress, leaving its front clear. */
+const overSleeve = (skin: string, c: string, cuff = dk(c, 0.17)) =>
+  hand(192, 503, skin) +
+  P(
+    'M 274 377 C 240 384 182 438 154 478 C 148 494 166 503 188 503 C 212 503 228 497 235 486 L 268 402 Z',
+    c,
+    F('M 130 468 C 168 492 210 492 250 466 V 520 H 130 Z', cuff),
+  ) +
+  L('M 230 424 C 218 444 210 460 205 474', dk(c, 0.42), 3);
 export const overL = (skin: string, c: string, cuff?: string) =>
-  arms(
-    ['long', skin, c, cuff || dk(c, 0.17)],
-    hand(192, 503, skin) +
+  arms(['long', skin, c, cuff || dk(c, 0.17)], overSleeve(skin, c, cuff));
+interface KimonoOptions {
+  /** Drawn on the cloth of the skirt, and on the left sleeve. */
+  print?: string;
+  sleevePrint?: string;
+  trim: string;
+  obi: string;
+  bead?: string;
+}
+/** The two edges of the neck. Her left side always goes over her right. */
+export const crossed = (over: string, under = '#FFF6EA') => {
+  const [a, b] = ['M 266 370 L 306 412', 'M 334 370 L 262 428'];
+  return L(a, INK, 19) + L(a, under, 12) + L(b, INK, 19) + L(b, over, 12);
+};
+/** Long, with sleeves that hang down to the hem, tied with a wide sash. */
+export const kimono = (
+  skin: string,
+  c: string,
+  { print = '', sleevePrint = '', trim, obi, bead = '' }: KimonoOptions,
+) => {
+  const edge = 'M 284 456 C 278 490 272 516 262 556';
+  return (
+    drape(
+      P(flare(HEMS.round, 372, 512, 0.1), '#FFF6EA') +
+        at(
+          0,
+          -11,
+          1,
+          P(
+            flare(HEMS.round, 372, 512, 0.1),
+            c,
+            sheen +
+              F('M 160 504 Q 300 546 440 504 V 560 H 160 Z', trim) +
+              print +
+              L(edge, INK, 14) +
+              L(edge, trim, 8) +
+              at(0, 11, 1, crossed(trim)),
+          ),
+        ) +
+        P(
+          'M 252 412 Q 300 426 348 412 L 358 452 Q 300 468 242 452 Z',
+          obi,
+          F('M 330 400 H 370 V 470 H 336 Z', dk(obi, 0.18)) +
+            L('M 240 421 Q 300 436 360 421 M 236 444 Q 300 460 364 444', dk(obi, 0.22), 3),
+        ) +
+        L('M 249 432 Q 300 447 351 432', INK, 9.5) +
+        L('M 249 432 Q 300 447 351 432', '#FFF6EA', 4) +
+        at(300, 440, 1, bead),
+    ) +
+    arms(
+      ['long', skin, c, trim],
       P(
-        'M 274 377 C 240 384 182 438 154 478 C 148 494 166 503 188 503 C 212 503 228 497 235 486 L 268 402 Z',
+        'M 236 424 L 156 470 L 144 552 Q 176 570 212 558 L 246 466 Z',
         c,
-        F('M 130 468 C 168 492 210 492 250 466 V 520 H 130 Z', cuff || dk(c, 0.17)),
-      ) +
-      L('M 230 424 C 218 444 210 460 205 474', dk(c, 0.42), 3),
+        sleevePrint + F('M 130 536 Q 176 560 226 544 V 580 H 130 Z', trim),
+      ) + overSleeve(skin, c, trim),
+    )
   );
+};
 export const overS = (skin: string, c: string, trim?: string) =>
   arms(
     ['short', skin, c, trim || dk(c, 0.17)],

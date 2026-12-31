@@ -38,7 +38,7 @@ import {
 import { PALETTE, RAINBOW, against } from './art/palette';
 import { GRAIN } from './art/grain';
 import { BUTTON_ICONS, TAB_ICONS } from './art/icons';
-import { play, setSound, soundOn } from './sounds';
+import { play, setPlace, setSound, soundOn } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
 /** The round buttons in the top corners. */
@@ -102,6 +102,7 @@ export default function App() {
   const bare = sameLook(outfit, takeAllOff(outfit));
 
   useEffect(() => saveOutfit(outfit), [outfit]);
+  useEffect(() => setPlace(outfit.scene), [outfit.scene]);
 
   // Open each tab at the thing she's wearing instead of back at the start.
   useLayoutEffect(() => {

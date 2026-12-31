@@ -1,6 +1,8 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  FAN,
+  blossom,
   IVY,
   FLYTRAP,
   CALAVERA,
@@ -924,6 +926,24 @@ export const ACCESSORIES: Item[] = [
           at(0, -42, 1.25, ROSE(ctx.color)) +
           at(0, -8, 0.36, bow(C.cream)),
         26,
+      ),
+  },
+  {
+    id: 'kimono',
+    name: 'Folding Fan',
+    theme: 'kimono',
+    frame: '334 462 92 82',
+    color: '#D9574C',
+    front: (ctx) =>
+      held(
+        ctx,
+        FAN(
+          ctx.color,
+          at(-20, -40, 0.55, blossom('#FFF1F4')) +
+            at(4, -46, 0.7, blossom('#FFD98C')) +
+            at(26, -38, 0.5, blossom('#FFF1F4')),
+        ) + L('M 0 8 C 4 18 -4 24 2 34', INK, 5),
+        14,
       ),
   },
   ...PRINCESSES.map((p): Item => {
