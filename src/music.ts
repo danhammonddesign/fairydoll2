@@ -2,8 +2,8 @@ import { TUNES, pitch, type Tune } from './data/tunes';
 import { BAND, hall, weather, type Instrument } from './instruments';
 
 // Plays the tune that goes with a place, over and over, fading from one to the next.
-// Some have a recording made with real instruments; the rest are played live by the band
-// in instruments.ts, and so are the others if their recording can't be fetched.
+// Each has a recording made with real instruments. If it can't be fetched, the band in
+// instruments.ts plays a simpler version live.
 
 interface Note {
   by: Instrument;
@@ -111,6 +111,8 @@ function live(audio: AudioContext, out: AudioNode, tune: Tune): () => void {
   };
 }
 
+/** Where each place's recording ends up. */
+const FILES = import.meta.glob<string>('./recordings/*.mp3', { eager: true, query: '?url', import: 'default' });
 /** Only the last one is kept: unpacked, a minute of music takes up 20 MB. */
 let unpacked: { file: string; sound: AudioBuffer } | undefined;
 async function load(audio: AudioContext, file: string): Promise<AudioBuffer> {
@@ -124,7 +126,7 @@ async function load(audio: AudioContext, file: string): Promise<AudioBuffer> {
 
 /** Play a recording round and round. Its end carries on into its start, so there's no gap. */
 function recorded(audio: AudioContext, out: AudioNode, tune: Tune, sound: AudioBuffer): () => void {
-  const long = (tune.recording!.beats * 60) / tune.speed;
+  const long = (tune.recorded! * 60) / tune.speed;
   // Stay clear of the very end, where some browsers add a moment of silence.
   const loopStart = Math.max(0, (sound.duration - long) / 2);
   const source = new AudioBufferSourceNode(audio, { buffer: sound, loop: true, loopStart, loopEnd: loopStart + long });
@@ -164,9 +166,10 @@ export function playTune(audio: AudioContext, place: string | null) {
   };
   const withoutIt = () => begin(() => live(audio, volume, tune));
   let wait: number | undefined;
-  if (tune.recording) {
+  const file = tune.recorded && FILES[`./recordings/${place}.mp3`];
+  if (file) {
     wait = window.setTimeout(withoutIt, PATIENCE * 1000);
-    load(audio, tune.recording.file)
+    load(audio, file)
       .then((sound) => begin(() => recorded(audio, volume, tune, sound)))
       .catch(withoutIt);
   } else {

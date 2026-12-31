@@ -99,7 +99,7 @@ whatever is in her hand.
 - `src/sounds.ts` — the chimes and the sound switch, made with Web Audio rather than sound files
 - `src/data/tunes.ts` — a tune for every place, written out as text
 - `src/instruments.ts`, `src/music.ts` — the instruments, and what plays the tunes on them
-- `src/recordings` — tunes played on real instruments: the castle, the cemetery and the toy box so far.
+- `src/recordings` — every place's tune played on real instruments.
   `tools/music/render.py` makes them from the scores in `tools/music/scores.py`
 - `src/Showcase.tsx` — dev-only contact sheets of every item, and every hat on every hairstyle, at `/?showcase`
 

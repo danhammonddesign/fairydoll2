@@ -1,7 +1,4 @@
 import type { Instrument, Weather } from '../instruments';
-import castle from '../recordings/castle.mp3';
-import cemetery from '../recordings/cemetery.mp3';
-import toybox from '../recordings/toybox.mp3';
 
 // A tune for every place, written out as text.
 //
@@ -26,8 +23,8 @@ export interface Tune {
   echo?: number;
   /** Evens the places out, so that none is louder than the others. */
   level?: number;
-  /** The tune on real instruments, made by tools/music, and how many beats it goes on for. */
-  recording?: { file: string; beats: number };
+  /** How many beats its recording goes on for: the tune on real instruments, made by tools/music. */
+  recorded?: number;
 }
 
 const STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -81,6 +78,7 @@ export const TUNES: Record<string, Tune> = {
   /** A music box, half asleep. */
   plain: {
     speed: 96,
+    recorded: 96,
     level: 0.7,
     echo: 0.5,
     parts: [
@@ -97,7 +95,7 @@ export const TUNES: Record<string, Tune> = {
   /** The old Minuet in G by Petzold, for dancing at court. */
   castle: {
     speed: 112,
-    recording: { file: castle, beats: 96 },
+    recorded: 96,
     level: 1.33,
     echo: 0.45,
     parts: [
@@ -120,6 +118,7 @@ export const TUNES: Record<string, Tune> = {
   },
   beach: {
     speed: 108,
+    recorded: 96,
     weather: 'waves',
     level: 1.03,
     echo: 0.25,
@@ -137,6 +136,7 @@ export const TUNES: Record<string, Tune> = {
   },
   forest: {
     speed: 74,
+    recorded: 64,
     weather: 'wind',
     level: 0.52,
     echo: 0.7,
@@ -155,6 +155,7 @@ export const TUNES: Record<string, Tune> = {
   /** Hop, hop. */
   garden: {
     speed: 126,
+    recorded: 96,
     level: 0.75,
     echo: 0.25,
     parts: [
@@ -172,6 +173,7 @@ export const TUNES: Record<string, Tune> = {
   },
   sea: {
     speed: 66,
+    recorded: 64,
     weather: 'waves',
     level: 1.48,
     echo: 0.8,
@@ -189,6 +191,7 @@ export const TUNES: Record<string, Tune> = {
   /** A waltz for snowflakes. */
   snow: {
     speed: 108,
+    recorded: 96,
     level: 0.92,
     echo: 0.55,
     parts: [
@@ -206,6 +209,7 @@ export const TUNES: Record<string, Tune> = {
   /** Late, slow and jazzy. */
   night: {
     speed: 84,
+    recorded: 64,
     level: 1.08,
     echo: 0.4,
     parts: [
@@ -223,6 +227,7 @@ export const TUNES: Record<string, Tune> = {
   },
   rainbow: {
     speed: 120,
+    recorded: 96,
     level: 0.74,
     echo: 0.3,
     parts: [
@@ -240,6 +245,7 @@ export const TUNES: Record<string, Tune> = {
   /** Oom-pah, for a wobbly jelly. */
   candy: {
     speed: 132,
+    recorded: 96,
     level: 1.47,
     echo: 0.2,
     parts: [
@@ -257,6 +263,7 @@ export const TUNES: Record<string, Tune> = {
   /** Brahms' Lullaby. */
   bedroom: {
     speed: 78,
+    recorded: 96,
     level: 0.71,
     echo: 0.45,
     parts: [
@@ -274,6 +281,7 @@ export const TUNES: Record<string, Tune> = {
   /** Curtain up! */
   theatre: {
     speed: 138,
+    recorded: 96,
     level: 0.92,
     echo: 0.3,
     parts: [
@@ -291,6 +299,7 @@ export const TUNES: Record<string, Tune> = {
   },
   city: {
     speed: 116,
+    recorded: 96,
     level: 0.9,
     echo: 0.2,
     parts: [
@@ -310,6 +319,7 @@ export const TUNES: Record<string, Tune> = {
   /** Sakura Sakura, the old song about cherry blossom, on a koto. */
   japan: {
     speed: 74,
+    recorded: 56,
     level: 1.03,
     echo: 0.6,
     parts: [
@@ -339,6 +349,7 @@ export const TUNES: Record<string, Tune> = {
   /** Jasmine Flower, the old Chinese folk song, on a guzheng. */
   hongkong: {
     speed: 88,
+    recorded: 112,
     level: 1.61,
     echo: 0.45,
     parts: [
@@ -369,6 +380,7 @@ export const TUNES: Record<string, Tune> = {
   /** An oud and a reed flute, walking pace for a camel. */
   egypt: {
     speed: 98,
+    recorded: 96,
     echo: 0.45,
     level: 1.3,
     parts: [
@@ -393,7 +405,7 @@ export const TUNES: Record<string, Tune> = {
   /** The Dance of the Sugar Plum Fairy opens, from Tchaikovsky's Nutcracker, then the soldiers march. */
   toybox: {
     speed: 84,
-    recording: { file: toybox, beats: 64 },
+    recorded: 64,
     echo: 0.4,
     level: 1,
     parts: [
@@ -433,6 +445,7 @@ export const TUNES: Record<string, Tune> = {
   /** On tiptoe, looking over your shoulder. */
   village: {
     speed: 112,
+    recorded: 96,
     level: 1.47,
     echo: 0.45,
     parts: [
@@ -451,7 +464,7 @@ export const TUNES: Record<string, Tune> = {
   /** Wind, an organ, a bell far away, and somebody going "ooo". */
   cemetery: {
     speed: 60,
-    recording: { file: cemetery, beats: 64 },
+    recorded: 64,
     weather: 'wind',
     level: 0.81,
     echo: 0.9,
@@ -474,6 +487,7 @@ export const TUNES: Record<string, Tune> = {
   /** Chasing a ball. */
   park: {
     speed: 132,
+    recorded: 96,
     level: 0.87,
     echo: 0.15,
     parts: [
@@ -491,6 +505,7 @@ export const TUNES: Record<string, Tune> = {
   },
   hills: {
     speed: 90,
+    recorded: 96,
     level: 1.14,
     echo: 0.7,
     parts: [
@@ -506,6 +521,7 @@ export const TUNES: Record<string, Tune> = {
   },
   volcano: {
     speed: 118,
+    recorded: 96,
     weather: 'rumble',
     level: 1.46,
     echo: 0.35,
@@ -526,6 +542,7 @@ export const TUNES: Record<string, Tune> = {
   /** Weightless: slow bells and soft voices, with a little rising twinkle like far-off signals. */
   space: {
     speed: 72,
+    recorded: 64,
     level: 1.15,
     echo: 0.95,
     parts: [
@@ -546,6 +563,7 @@ export const TUNES: Record<string, Tune> = {
   },
   moon: {
     speed: 64,
+    recorded: 64,
     level: 1.3,
     echo: 0.85,
     parts: [
