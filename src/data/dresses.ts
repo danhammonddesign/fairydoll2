@@ -1,6 +1,8 @@
 import { C, INK, RAINBOW, against, bandsFor, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, drape, flare, spread } from '../art/ink';
 import {
+  braid,
+  rosettes,
   blossom,
   CLOUD,
   IVY,
@@ -34,6 +36,7 @@ import {
   checks,
 } from '../art/motifs';
 import {
+  epaulettes,
   kimono,
   collar,
   shingles,
@@ -747,6 +750,99 @@ export const DRESSES: Item[] = [
           at(296, 520, 0.8, blossom('#FFD98C')),
         sleevePrint: at(182, 520, 1.05, blossom('#FFF1F4'), 12) + at(212, 506, 0.6, blossom('#FFD98C')),
       }),
+  },
+  {
+    id: 'nutcracker',
+    name: 'Soldier Dress',
+    theme: 'nutcracker',
+    color: '#D0433F',
+    hand: 'overLong',
+    legs: () => ['#FFFDF6'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'round',
+        long: true,
+        sash: '#FFFDF6',
+        sleeve: color,
+        trim: '#3A4E86',
+        seams: true,
+        inside:
+          F('M 160 494 Q 300 536 440 494 V 560 H 160 Z', '#3A4E86') +
+          L('M 160 492 Q 300 534 440 492', C.gold, 7) +
+          braid([438, 458, 478], C.gold, 32),
+      }) +
+      P('M 288 401 H 312 V 425 H 288 Z', C.gold, F('M 295 408 H 305 V 418 H 295 Z', dk(C.gold, 0.4)), 3.6) +
+      epaulettes() +
+      collar('#3A4E86') +
+      L('M 262 392 Q 300 410 338 392', C.gold, 4),
+  },
+  {
+    id: 'lizard',
+    name: 'Lizard Dress',
+    theme: 'lizard',
+    color: '#7CC36A',
+    hand: 'overLong',
+    legs: () => ['#F2A23C'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'round',
+        long: true,
+        sash: '#F2A23C',
+        sleeve: color,
+        trim: '#F2A23C',
+        seams: true,
+        inside:
+          F(
+            circ(236, 484, 9) +
+              circ(222, 514, 7) +
+              circ(250, 452, 6) +
+              circ(366, 484, 9) +
+              circ(382, 512, 7) +
+              circ(350, 452, 6),
+            '#F2A23C',
+          ) +
+          P(
+            'M 276 370 H 324 C 330 420 340 480 346 545 H 254 C 260 480 270 420 276 370 Z',
+            '#F8F0B4',
+            L(
+              'M 240 440 Q 300 452 360 440 M 240 462 Q 300 474 360 462 M 240 484 Q 300 496 360 484 M 240 506 Q 300 518 360 506',
+              '#D8C878',
+              4,
+            ),
+          ),
+      }) + collar('#F2A23C'),
+  },
+  {
+    id: 'leopard',
+    name: 'Leopard Dress',
+    theme: 'leopard',
+    color: '#EEF2F8',
+    hand: 'overLong',
+    legs: () => ['#69758C'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'scallop',
+        long: true,
+        sash: '#8CC4E4',
+        sleeve: color,
+        trim: '#69758C',
+        inside: rosettes('#69758C', [
+          [300, 446, 0, 0.95],
+          [262, 456, 70],
+          [338, 456, 200],
+          [240, 488, 130],
+          [282, 486, 20],
+          [322, 490, 260],
+          [362, 488, 80],
+          [222, 518, 10],
+          [262, 518, 220],
+          [302, 522, 110],
+          [342, 518, 40],
+          [380, 516, 170],
+        ]),
+      }) +
+      fur('#FFFDF6') +
+      at(300, 412, 1.05, FLAKE('#5FA8D3')),
   },
   {
     id: 'gown-pinkP',

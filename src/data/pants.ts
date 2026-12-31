@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, drape, spread } from '../art/ink';
 import {
+  rosettes,
   bow,
   CLOUD,
   ROSE,
@@ -514,6 +515,67 @@ export const PANTS: Item[] = [
       ) +
       band('#FFF6EA') +
       at(300, 464, 0.52, bow('#FFF6EA')),
+  },
+  {
+    id: 'nutcracker',
+    name: 'Parade Pants',
+    theme: 'nutcracker',
+    color: '#D0433F',
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
+      baggy(
+        color,
+        both(L('M 246 456 C 232 482 218 510 210 560', INK, 15) + L('M 246 456 C 232 482 218 510 210 560', C.gold, 8)),
+        {
+          shoes,
+          cuff: '#3A4E86',
+        },
+      ) + band('#FFFDF6', P('M 288 449 H 312 V 471 H 288 Z', C.gold, '', 3.6)),
+  },
+  {
+    id: 'lizard',
+    name: 'Lizard Legs',
+    theme: 'lizard',
+    frame: '205 436 190 110',
+    color: '#7CC36A',
+    legs: (color) => [color],
+    draw: ({ color }) =>
+      snug(
+        color,
+        both(
+          F(
+            circ(258, 478, 7) +
+              circ(276, 492, 5) +
+              circ(256, 504, 6) +
+              circ(274, 516, 5) +
+              circ(284, 472, 5) +
+              circ(260, 526, 5),
+            '#F2A23C',
+          ),
+        ),
+      ) + band('#F2A23C'),
+  },
+  {
+    id: 'leopard',
+    name: 'Spotty Flares',
+    theme: 'leopard',
+    color: '#EEF2F8',
+    hem: 'slouch',
+    draw: ({ color, shoes }) =>
+      baggy(
+        color,
+        rosettes('#69758C', [
+          [262, 482, 0, 0.85],
+          [234, 494, 80, 0.9],
+          [264, 512, 200, 0.85],
+          [232, 526, 140, 0.9],
+          [338, 482, 60, 0.85],
+          [366, 494, 260, 0.9],
+          [336, 512, 100, 0.85],
+          [368, 526, 20, 0.9],
+        ]),
+        { shoes, cuff: '#8CC4E4' },
+      ) + band('#8CC4E4', at(300, 461, 0.8, FLAKE('#FFFDF6'))),
   },
   {
     id: 'jesterskirt',

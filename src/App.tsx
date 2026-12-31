@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Closet } from './components/Closet';
 import { useCloset } from './useCloset';
 import { Confetti } from './components/Confetti';
@@ -6,7 +6,9 @@ import { DollSvg } from './components/DollSvg';
 import { Dots } from './components/Dots';
 import { Icon } from './components/Icon';
 import { ItemSvg } from './components/ItemSvg';
+import { KeepFirst } from './components/KeepFirst';
 import { SceneSvg } from './components/SceneSvg';
+import { SoundMenu } from './components/SoundMenu';
 import { Sparkles } from './components/Sparkles';
 import { Tile } from './components/Tile';
 import {
@@ -38,7 +40,7 @@ import {
 import { PALETTE, RAINBOW, against } from './art/palette';
 import { GRAIN } from './art/grain';
 import { BUTTON_ICONS, TAB_ICONS } from './art/icons';
-import { play, setPlace, setSound, soundOn } from './sounds';
+import { play, setPlace, setSound, soundsOn, type SoundKind } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
 /** The round buttons in the top corners. */
@@ -87,7 +89,10 @@ export default function App() {
   /** Bumped by Surprise and Undo, so the tray also moves to the new pick. */
   const [rolls, setRolls] = useState(0);
   const closet = useCloset();
-  const [loud, setLoud] = useState(soundOn);
+  const [sounds, setSounds] = useState(soundsOn);
+  const [soundMenu, setSoundMenu] = useState(false);
+  /** The saved look she tapped while the doll she was dressing isn't saved. */
+  const [waiting, setWaiting] = useState<Outfit | null>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
   const partyTimer = useRef<number | undefined>(undefined);
   const cheerTimer = useRef<number | undefined>(undefined);
@@ -100,6 +105,7 @@ export default function App() {
   const doll = dollOf(outfit);
   const part = PART_OF[active];
   const bare = sameLook(outfit, takeAllOff(outfit));
+  const loud = sounds.music || sounds.effects;
 
   useEffect(() => saveOutfit(outfit), [outfit]);
   useEffect(() => setPlace(outfit.scene), [outfit.scene]);
@@ -173,11 +179,30 @@ export default function App() {
     }
   }
 
-  function toggleSound() {
-    setSound(!loud);
-    setLoud(!loud);
-    play('tada');
+  /** Swap to a look from the closet. */
+  function putOn(look: Outfit) {
+    change(wearLook(outfit, look), 'costume', 'sparkle');
+    setWaiting(null);
   }
+
+  /** The same, but first ask about a doll that would be lost. One with nothing changed has nothing to lose. */
+  function pickLook(look: Outfit) {
+    const untouched = takeAllOff({ ...outfit, paints: {}, hairdos: {}, eyeStyles: {} });
+    if (sameLook(outfit, untouched) || closet.looks.some((saved) => sameLook(saved, outfit))) {
+      putOn(look);
+    } else {
+      play('tap');
+      setWaiting(look);
+    }
+  }
+
+  function flipSound(kind: SoundKind) {
+    setSound(kind, !sounds[kind]);
+    setSounds(soundsOn());
+    play(kind === 'effects' ? 'tada' : 'tap');
+  }
+
+  const closeSoundMenu = useCallback(() => setSoundMenu(false), []);
 
   function flash(text: string, icon: keyof typeof BUTTON_ICONS) {
     setCheer({ text, icon });
@@ -229,9 +254,20 @@ export default function App() {
           >
             <Icon art={BUTTON_ICONS.reset} className={CORNER_ICON} />
           </button>
-          <button onClick={toggleSound} aria-label="Sound" aria-pressed={loud} className={CORNER_PLAIN}>
-            <Icon art={loud ? BUTTON_ICONS.soundOn : BUTTON_ICONS.soundOff} className={CORNER_ICON} />
-          </button>
+          <div className="relative grid">
+            <button
+              onClick={() => {
+                play('tap');
+                setSoundMenu(!soundMenu);
+              }}
+              aria-label="Sound"
+              aria-expanded={soundMenu}
+              className={CORNER_PLAIN}
+            >
+              <Icon art={loud ? BUTTON_ICONS.soundOn : BUTTON_ICONS.soundOff} className={CORNER_ICON} />
+            </button>
+            {soundMenu && <SoundMenu on={sounds} onSwitch={flipSound} onClose={closeSoundMenu} />}
+          </div>
         </div>
 
         <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex gap-2 side:gap-1 roomy:gap-2">
@@ -339,7 +375,7 @@ export default function App() {
               looks={closet.looks}
               outfit={outfit}
               onKeep={keepLook}
-              onWear={(look) => change(wearLook(outfit, look), 'costume', 'sparkle')}
+              onWear={pickLook}
               onThrowAway={(index) => {
                 play('takeOff');
                 closet.throwAway(index);
@@ -378,6 +414,20 @@ export default function App() {
           )}
         </div>
       </section>
+
+      {waiting && (
+        <KeepFirst
+          outfit={outfit}
+          full={closet.looks.length >= CLOSET_SIZE}
+          onSave={() => {
+            closet.keep(lookFrom(outfit));
+            putOn(waiting);
+            flash('Saved!', 'closet');
+          }}
+          onSwitch={() => putOn(waiting)}
+          onCancel={() => setWaiting(null)}
+        />
+      )}
     </div>
   );
 }

@@ -6,7 +6,7 @@ piece with a tap.
 
 ## Costumes
 
-The wardrobe is built around **33 costumes**, and every category has a matching
+The wardrobe is built around **36 costumes**, and every category has a matching
 piece for each one — so a witch hat, witch dress and witch boots are all there
 to be found together.
 
@@ -14,7 +14,7 @@ to be found together.
 🦄 Unicorn · 🩰 Ballerina · 🦸‍♀️ Superhero · 🐰 Bunny · 🐍 Pharaoh · ☥ Anubis ·
 🚀 Astronaut · 🛹 Skater Girl · 🏂 Snowboarder · 🦇 Gothic Girl ·
 🧟‍♀️ Zombie · 💀 Skeleton · 🧛‍♀️ Vampire · 🎩 Dracula · 🐺 Werewolf · 🌺 Sugar Skull · 🤡 Goth Clown · 🐉 Chinese Dragon ·
-🌿 Ivy Monster · ⚡ Franken Bride · 🌸 Kimono
+🌿 Ivy Monster · ⚡ Franken Bride · 🌸 Kimono · 🥁 Nutcracker · 🦎 Lizard · 🐆 Snow Leopard
 
 The princesses are a family of six that share one silhouette and differ by
 palette and emblem:
@@ -28,21 +28,21 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | 👧 Doll | 20 characters — a zombie, a skeleton, a vampire and Dracula among them — and dots above them for 33 skin colours, from bubblegum to midnight to cocoa, + her own |
 | 💇‍♀️ Hair | 22 hairstyles for any doll, and dots above them for 14 hair colours + her own |
 | 👀 Eyes | 16 kinds, each with its own pupils and lashes — sparkle, cat, snake, hearts, X's, angel… — and dots above them for 19 colours + her own |
-| 👸 Costumes | All 33, each putting on the whole matching set in one tap |
-| 🏰 Places | 22 moving backgrounds, each with its own music — castle, rolling waves, snowfall, Japan, Hong Kong, the pyramids, a cemetery, an erupting volcano… |
-| 👑 Hats | 33 + "no hat" — one per costume |
-| 👗 Dresses | 33 + "no dress" |
-| 👚 Shirts | 35 + "no shirt" |
-| 👖 Pants | 38 + "no pants" — skirts, tutus, leggings, shorts, flares and baggies |
-| 👟 Shoes | 33 + bare feet |
-| 🧚 Extras | 47 + "nothing" — a dozen pairs of wings, tails, capes, wands, bags |
-| 💄 Makeup | 34 + natural — whiskers, masks, gems, themed lids and lips |
+| 👸 Costumes | All 36, each putting on the whole matching set in one tap |
+| 🏰 Places | 23 moving backgrounds, each with its own music — castle, rolling waves, snowfall, Japan, Hong Kong, the pyramids, a toy box, a cemetery, an erupting volcano… |
+| 👑 Hats | 36 + "no hat" — one per costume |
+| 👗 Dresses | 36 + "no dress" |
+| 👚 Shirts | 38 + "no shirt" |
+| 👖 Pants | 41 + "no pants" — skirts, tutus, leggings, shorts, flares and baggies |
+| 👟 Shoes | 36 + bare feet |
+| 🧚 Extras | 50 + "nothing" — a dozen pairs of wings, tails, capes, wands, bags |
+| 💄 Makeup | 37 + natural — whiskers, masks, gems, themed lids and lips |
 
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
 away the dress — the way a real dress-up box works. The **dice** dresses the same doll
 in a random costume, and the **disk** saves her look, place and all, in the closet,
 which sets her jumping with her hands in the air and confetti flying.
-The **speaker** turns on soft chimes and the music that goes with each place; sound starts off.
+The **speaker** opens a little menu with one switch for the music that goes with each place and one for the soft chimes; both start off.
 The **eraser** takes everything off, leaving the doll, her colours, her hair and the place as they are.
 The **closet**, next to the disk, keeps up to 300 looks to put back on or throw away.
 
@@ -86,7 +86,7 @@ whatever is in her hand.
 - `src/art/` — palette, drawing helpers, small motifs, body and hair, and
   `garments.ts`: the shared sleeves, skirts, bodices and shoes every costume
   is assembled from
-- `src/data/themes.ts` — the 33 costumes and their palettes
+- `src/data/themes.ts` — the 36 costumes and their palettes
 - `src/data/` — one file per wardrobe category
 - `src/data/looks.ts` — the hair and eye colours
 - `src/data/index.ts` — what tapping an option does, and saving between visits

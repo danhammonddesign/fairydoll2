@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, dk, lt, against } from '../art/palette';
 import { F, L, P, at, circ } from '../art/ink';
 import {
+  rosettes,
   IVY,
   POMPOM,
   ROSE,
@@ -21,7 +22,18 @@ import {
   FLAME,
   FLOWER,
 } from '../art/motifs';
-import { NILE, sandal, wolfPaw, sneaker, platform, stomper, bunnyShoe, sock } from '../art/garments';
+import {
+  geckoFoot,
+  snowPaw,
+  NILE,
+  sandal,
+  wolfPaw,
+  sneaker,
+  platform,
+  stomper,
+  bunnyShoe,
+  sock,
+} from '../art/garments';
 import type { Item } from '../types';
 
 // Drawn at the feet's size, soles at y 641. Only the left shoe is drawn; the right
@@ -279,6 +291,38 @@ export const SHOES: Item[] = [
         'M 118 600 H 288 Q 296 600 296 608 V 612 Q 296 620 288 620 H 118 Q 110 620 110 612 V 608 Q 110 600 118 600 Z',
         '#C98F5E',
         F('M 100 612 H 300 V 624 H 100 Z', dk('#C98F5E', 0.18)),
+      ),
+  },
+  {
+    id: 'nutcracker',
+    name: 'March Boots',
+    theme: 'nutcracker',
+    color: '#3A3440',
+    draw: ({ color }) =>
+      platform(color, { sole: '#D0433F', strap: C.gold, badge: P(circ(0, 0, 6), '#D0433F', '', 2.6) }),
+  },
+  {
+    id: 'lizard',
+    name: 'Gecko Feet',
+    theme: 'lizard',
+    color: '#7CC36A',
+    draw: ({ color }) => geckoFoot(color, '#F2A23C'),
+  },
+  {
+    id: 'leopard',
+    name: 'Leopard Paws',
+    theme: 'leopard',
+    color: '#EEF2F8',
+    draw: ({ color }) =>
+      snowPaw(
+        color,
+        rosettes('#69758C', [
+          [176, 560, 0, 1.2],
+          [216, 556, 90, 1.1],
+          [146, 588, 200, 1.1],
+          [192, 590, 40, 1.1],
+          [238, 588, 150, 1.2],
+        ]),
       ),
   },
   {

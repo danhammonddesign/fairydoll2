@@ -7,6 +7,9 @@ import {
   CALAVERA,
   POMPOM,
   blossom,
+  NUTCRACKER,
+  GECKO,
+  rosettes,
   TRIO,
   BAT,
   PLANET,
@@ -200,6 +203,21 @@ export const BUTTON_ICONS = {
         ),
       -42,
     ),
+  music:
+    L('M 34 78 V 22 L 82 12 V 68', INK, 19) +
+    p('M 34 22 L 82 12 V 28 L 34 38 Z', C.pink) +
+    L('M 34 78 V 26 M 82 68 V 16', C.pink, 8) +
+    p(circ(24, 79, 14, 11), C.pink) +
+    p(circ(72, 69, 14, 11), C.pink),
+  // A little bell, ringing.
+  effects:
+    p(
+      'M 50 10 C 26 12 24 36 22 58 L 14 72 H 86 L 78 58 C 76 36 74 12 50 10 Z',
+      C.gold,
+      F('M 58 0 H 100 V 80 H 66 C 70 50 66 24 58 0 Z', dk(C.gold, 0.15)),
+    ) +
+    p('M 39 76 H 61 Q 60 90 50 90 Q 40 90 39 76 Z', C.coral) +
+    L('M 12 24 Q 4 36 7 50 M 88 24 Q 96 36 93 50', INK, 7),
   soundOn: speaker + L(waves, INK, 8),
   soundOff: speaker + L('M 64 36 L 92 64 M 92 36 L 64 64', INK, 17) + L('M 64 36 L 92 64 M 92 36 L 64 64', C.coral, 7),
   dice:
@@ -299,6 +317,19 @@ export const THEME_ICONS: Record<string, string> = {
     P('M 30 68 C 36 58 64 58 70 68 C 68 82 32 82 30 68 Z', '#F2B53F', F(circ(43, 69, 3) + circ(57, 69, 3), INK), 4.5),
   ivy: at(50, 38, 2.1, TRIO('#6FAE4E')),
   kimono: at(50, 54, 2.25, blossom()),
+  nutcracker: at(50, 51, 1.12, NUTCRACKER()),
+  lizard: at(48, 52, 1.7, GECKO('#7CC36A')),
+  leopard:
+    P(circ(22, 26, 14) + circ(78, 26, 14), '#DDE4EE', F(circ(23, 28, 6.5) + circ(77, 28, 6.5), '#F2B8C6'), 5) +
+    p('M 50 18 C 20 18 10 44 16 62 C 22 84 38 90 50 90 C 62 90 78 84 84 62 C 90 44 80 18 50 18 Z', '#EEF2F8') +
+    rosettes('#69758C', [
+      [50, 30, 0, 0.8],
+      [30, 40, 80, 0.7],
+      [70, 40, 200, 0.7],
+    ]) +
+    F(circ(36, 57, 4.5) + circ(64, 57, 4.5), INK) +
+    F('M 43 65 H 57 L 50 73 Z', '#F08FA5') +
+    L('M 40 77 Q 45 82 50 77 Q 55 82 60 77', INK, 4),
   bride:
     p('M 20 92 C 8 60 18 6 50 6 C 82 6 92 60 80 92 Z', C.black) +
     F(

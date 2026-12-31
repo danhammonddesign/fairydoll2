@@ -384,6 +384,45 @@ export const TUNES: Record<string, Tune> = {
       { by: 'sleighBells', vol: 0.02, notes: '- x' },
     ],
   },
+  /** The Dance of the Sugar Plum Fairy opens, from Tchaikovsky's Nutcracker, then the soldiers march. */
+  toybox: {
+    speed: 84,
+    echo: 0.4,
+    level: 1,
+    parts: [
+      {
+        by: 'celesta',
+        vol: 0.16,
+        step: 0.25,
+        notes: `-:1.5 G6 E6 | G6:.5 F#6:.5 D#6:.5 E6:.5 | D6 D6 D6:.5 C#6 C#6 C#6:.5 | C6 C6 C6:.5 B5 E6 C6 E6 |
+          B5:1.5 G6 E6 | G6:.5 F#6:.5 D#6:.5 E6:.5 | D6 D6 D6:.5 C#6 C#6 C#6:.5 | C6 C6 C6:.5 B5 E6 C6 E6 |
+          B5:.5 G5 G5 B5:.5 D6:.5 | E6:.5 D6 C6 B5:1 | C6:.5 A5 A5 C6:.5 E6:.5 | D6:.5 C6 B5 A5:1 |
+          B5:.5 G5 G5 B5:.5 D6:.5 | E6:.5 F#6 G6 E6:1 | F#6:.5 E6 D#6 F#6:.5 A5:.5 | B5:2`,
+      },
+      {
+        by: 'pizzicato',
+        vol: 0.2,
+        notes: comp(
+          'Em Em Em B7 G A7 Am Em Em Em Em B7 G A7 Am Em G G C G Am Am D7 D7 G G C Em B7 B7 Em B7',
+          '0:.5 1+2:.5',
+          'E3',
+        ),
+      },
+      {
+        by: 'brass',
+        vol: 0.09,
+        notes:
+          '-:16 | D4:.5 D4:.25 D4:.25 G4 | C4 D4 | E4:.5 E4:.25 E4:.25 A4 | F#4 D4 | D4:.5 D4:.25 D4:.25 G4 | C4 E4 | D#4 F#4 | E4 D#4',
+      },
+      {
+        by: 'brush',
+        vol: 0.12,
+        notes:
+          '-:16 | x:.5 x:.25 x:.25 x x:.5 x:.25 x:.25 x x:.5 x:.25 x:.25 x x:.5 x:.25 x:.25 x x:.5 x:.25 x:.25 x x:.5 x:.25 x:.25 x x:.5 x:.25 x:.25 x x x',
+      },
+      { by: 'sleighBells', vol: 0.03, notes: 'x' },
+    ],
+  },
   /** On tiptoe, looking over your shoulder. */
   village: {
     speed: 112,

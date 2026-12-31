@@ -1,4 +1,4 @@
-import { C, INK, RAINBOW, dk } from '../art/palette';
+import { C, INK, RAINBOW, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse, spread } from '../art/ink';
 import { FLAKE, FLAME, HEART, MOON, SKULL, STAR } from '../art/motifs';
 import {
@@ -86,6 +86,12 @@ import {
   sphinx,
   templeCat,
   sandDrift,
+  nutcracker,
+  jackInTheBox,
+  teddy,
+  giraffe,
+  toyTrain,
+  toyBlock,
 } from '../art/scenery';
 
 /**
@@ -773,6 +779,112 @@ export const SCENES: Scene[] = [
       palm(4, 640, 0.98) +
       templeCat(76, 620, 1.7) +
       sphinx(548, 662, 1.05),
+  },
+  {
+    id: 'toybox',
+    name: 'Toy Box',
+    draw: () => {
+      const wood = '#B9794E';
+      return (
+        sky('#3F7D70') +
+        wide([...Array(6)].map((_, i) => F(`M ${i * 100 + 25} -900 h 50 v 1510 h -50 Z`, '#478A7B')).join('')) +
+        // The lid, standing open behind everything.
+        P('M 66 340 V 36 Q 66 -24 126 -24 H 474 Q 534 -24 534 36 V 340 Z', dk(wood, 0.3)) +
+        P('M 92 340 V 52 Q 92 2 142 2 H 458 Q 508 2 508 52 V 340 Z', '#8E3B46', '', 4) +
+        stars(
+          [
+            [150, 40, 0, 0.8],
+            [450, 40, 0, 0.8],
+            [250, 26, 0, 0.6],
+            [350, 26, 0, 0.6],
+            [116, 130, 0, 0.7],
+            [484, 130, 0, 0.7],
+          ],
+          C.gold,
+        ) +
+        // Everyone popping up out of the box.
+        giraffe(560, 372, 1.24) +
+        jackInTheBox(152, 270, 1.06) +
+        move('bob', teddy(440, 118, 1.02, 230), 1.5, 0.4, '--h:10px') +
+        at(
+          44,
+          336,
+          1,
+          move(
+            'rock',
+            P(
+              'M -12 40 L -8 -60 C -30 -74 -36 -96 -36 -104 H 36 C 36 -96 30 -74 8 -60 L 12 40 Z',
+              C.gold,
+              F('M 4 -110 H 40 V 50 H 6 Z', dk(C.gold, 0.2)),
+            ) +
+              P('M -42 -114 H 42 V -100 H -42 Z', lt(C.gold, 0.35)) +
+              P('M 8 -36 C 34 -36 44 -24 60 -36 V 2 C 44 14 34 2 8 4 Z', '#D0433F', F(circ(34, -16, 6), C.gold)),
+            2,
+            0,
+            '--r:4deg',
+          ),
+        ) +
+        P('M 6 330 H 594 V 612 H 6 Z', wood, L('M 6 400 H 594 M 6 470 H 594 M 6 540 H 594', dk(wood, 0.25), 4)) +
+        P('M -8 316 H 608 V 352 H -8 Z', lt(wood, 0.18)) +
+        P('M 6 352 H 48 V 612 H 6 Z M 552 352 H 594 V 612 H 552 Z', dk(wood, 0.18)) +
+        // Shelves of toys for wider screens.
+        both(
+          P('M -420 300 H -60 V 322 H -420 Z', lt(wood, 0.1)) +
+            toyBlock(-110, 300, '#D0433F', at(0, 0, 1, F(STAR(13, 0.5), C.gold))) +
+            toyBlock(-164, 300, '#F2B53F', F(circ(0, 0, 11), '#3FA58E')) +
+            toyBlock(-137, 249, '#5F9FD8', at(0, 0, 0.9, F(HEART, '#D0433F'))) +
+            teddy(-270, 214, 0.86, 100, '#A97A9E'),
+        ) +
+        // Fairy lights along a green garland.
+        L(
+          'M -400 -10 Q -250 60 -100 -10 Q 50 60 200 -34 Q 300 -60 400 -34 Q 550 60 700 -10 Q 850 60 1000 -10',
+          '#2C5C48',
+          20,
+        ) +
+        L(
+          'M -400 -10 Q -250 60 -100 -10 Q 50 60 200 -34 Q 300 -60 400 -34 Q 550 60 700 -10 Q 850 60 1000 -10',
+          '#5B9A6B',
+          9,
+        ) +
+        [
+          [-340, 14],
+          [-250, 26],
+          [-160, 14],
+          [-40, 16],
+          [28, 27],
+          [96, 16],
+          [160, -14],
+          [230, -42],
+          [300, -46],
+          [370, -42],
+          [440, -14],
+          [504, 16],
+          [572, 27],
+          [640, 16],
+          [760, 14],
+          [850, 26],
+          [940, 14],
+        ]
+          .map(([x, y], i) =>
+            move(
+              'twinkle',
+              P(circ(x, y + 12, 8.5, 10), ['#F6C945', '#EF7F96', '#7FC4E8', '#FFFDF6'][i % 4], '', 3.4),
+              0.8,
+              (i % 3) * 0.55,
+              '--dim:0.45',
+            ),
+          )
+          .join('') +
+        ground('#D9A877') +
+        L('M -1300 636 H 1900', '#8A5A3C', 5) +
+        L([...Array(56)].map((_, i) => `M ${-600 + i * 32} 628 v 15`).join(' '), '#8A5A3C', 6) +
+        drift(130, at(130, 636, 0.82, toyTrain), 19, -420, 1020) +
+        nutcracker(-190, 668, 1, '#3A4E86', '#FFFDF6', 0.5) +
+        nutcracker(790, 668, 1, '#D0433F', '#FFFDF6', 0.2) +
+        nutcracker(42, 670, 0.98, '#D0433F', '#3A4E86') +
+        nutcracker(558, 670, 0.98, '#3A4E86', '#D0433F', 0.35)
+      );
+    },
   },
   {
     id: 'village',

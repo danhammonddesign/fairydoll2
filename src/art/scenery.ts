@@ -1,6 +1,6 @@
 import { C, INK, RAINBOW, dk, lt } from './palette';
 import { F, L, P, at, circ, dots, ellipse, idFor, spread } from './ink';
-import { TEMPLE_CAT, blossom, BOLT, FLAME, HEART, SHELL, STAR, shellLines } from './motifs';
+import { bow, braid, pair, TEMPLE_CAT, blossom, BOLT, FLAME, HEART, SHELL, STAR, shellLines } from './motifs';
 
 // Things to put in a place: skies, trees, castles, fish. Things far away are flat
 // colour, and things close to the doll have an ink outline like hers.
@@ -390,12 +390,10 @@ export const bunny =
   ) +
   L('M 30 -32 v 1', INK, 5.5) +
   ellipse(35, -23, 4, 2.5, C.pink);
-/** A drawing and its mirror image about x = 0. */
-const both0 = (art: string) => art + `<g transform="scale(-1 1)">${art}</g>`;
 export const butterfly = (c: string) =>
   move(
     'flit',
-    both0(
+    pair(
       P(
         'M 2 -2 C 10 -30 38 -30 34 -10 C 32 2 14 4 2 2 C 16 4 26 12 20 22 C 12 30 4 14 2 2 Z',
         c,
@@ -1421,3 +1419,195 @@ export const sandDrift = (list: number[][]) =>
       ),
     )
     .join('');
+
+// ------------------------------------------------------------------ Toy box
+
+/** A wooden soldier whose mouth goes up and down. Stands on 0, about 300 tall. */
+export const nutcracker = (x: number, y: number, s: number, coat: string, trousers: string, wait = 0) =>
+  at(
+    x,
+    y,
+    s,
+    P('M -34 -22 H -4 V -2 H -42 Q -42 -20 -34 -22 Z M 34 -22 H 4 V -2 H 42 Q 42 -20 34 -22 Z', '#3A3440') +
+      P(
+        'M -32 -96 H -3 V -18 H -32 Z M 32 -96 H 3 V -18 H 32 Z',
+        trousers,
+        F('M -34 -44 H 34 V -14 H -34 Z', '#3A3440') + F('M -34 -48 H 34 V -42 H -34 Z', C.gold),
+      ) +
+      // Arms by its sides.
+      pair(
+        P(
+          'M -36 -180 C -52 -178 -56 -160 -56 -140 V -100 H -40 V -170 Z',
+          coat,
+          F('M -60 -118 H -36 V -108 H -60 Z', C.gold),
+        ) + P(circ(-48, -94, 9), '#F6CFB4', '', 3.8),
+      ) +
+      P(
+        'M -38 -184 H 38 L 42 -84 H -42 Z',
+        coat,
+        F('M -46 -108 H 46 V -94 H -46 Z', '#FFFDF6') + F('M 20 -190 H 50 V -80 H 24 Z', INK, 0.12),
+      ) +
+      at(-300, -560, 1, braid([398, 416, 434], C.gold, 20)) +
+      P('M -8 -108 H 8 V -94 H -8 Z', C.gold, '', 3) +
+      pair(P('M -52 -176 Q -50 -190 -28 -188 V -178 L -34 -168 L -40 -176 L -46 -166 Z', C.gold, '', 3.4)) +
+      // White hair, beard and all.
+      P(
+        'M -36 -250 C -48 -232 -46 -200 -34 -192 L -22 -182 L -12 -190 L 0 -178 L 12 -190 L 22 -182 L 34 -192 C 46 -200 48 -232 36 -250 Z',
+        '#FFFDF6',
+      ) +
+      P(
+        'M -28 -252 H 28 V -218 Q 28 -196 0 -196 Q -28 -196 -28 -218 Z',
+        '#F6CFB4',
+        F(circ(-18, -222, 7) + circ(18, -222, 7), '#E8604F', 0.7),
+      ) +
+      F(circ(-11, -235, 4) + circ(11, -235, 4), INK) +
+      L('M -18 -244 q 7 -5 13 0 M 5 -244 q 6 -5 13 0', INK, 3.4) +
+      F(circ(0, -227, 4.5), '#E8806A') +
+      F('M -11 -215 H 11 V -198 H -11 Z', '#7A2F2C') +
+      move(
+        'bob',
+        P('M -12 -208 H 12 V -196 Q 0 -188 -12 -196 Z', '#F6CFB4', F('M -9 -208 H 9 V -202 H -9 Z', '#FFFFFF'), 3),
+        0.6,
+        wait,
+        '--h:7px',
+      ) +
+      P('M -11 -217 H 11 V -211 H -11 Z', '#FFFFFF', L('M -4 -218 V -210 M 4 -218 V -210', INK, 1.6), 2.4) +
+      P(
+        'M 0 -222 C -8 -228 -20 -224 -25 -214 C -14 -211 -5 -213 0 -218 C 5 -213 14 -211 25 -214 C 20 -224 8 -228 0 -222 Z',
+        '#FFFDF6',
+        '',
+        3,
+      ) +
+      P(
+        'M -32 -256 L -36 -318 Q 0 -330 36 -318 L 32 -256 Z',
+        '#3A3440',
+        F('M -40 -326 H 40 V -306 Q 0 -318 -40 -306 Z', C.gold),
+      ) +
+      P('M -38 -256 Q 0 -270 38 -256 V -246 Q 0 -260 -38 -246 Z', coat) +
+      at(0, -286, 1.1, F(STAR(12, 0.5), C.gold)) +
+      P('M -7 -322 C -18 -330 -16 -350 0 -352 C 16 -350 18 -330 7 -322 Z', coat === '#D0433F' ? '#FFFDF6' : '#D0433F'),
+  );
+/** A clown on a spring. Its spring starts at 0. */
+export const jackInTheBox = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    move(
+      'rock',
+      L('M -16 0 L 16 -10 L -16 -20 L 16 -30 L -16 -40 L 16 -50 L -14 -60 L 12 -70', INK, 11) +
+        L('M -16 0 L 16 -10 L -16 -20 L 16 -30 L -16 -40 L 16 -50 L -14 -60 L 12 -70', '#C6CEDA', 5) +
+        P('M 0 -150 C -14 -188 -48 -192 -58 -166 C -48 -166 -40 -158 -34 -136 Z', '#7A62C0') +
+        P('M 0 -150 C 14 -188 48 -192 58 -166 C 48 -166 40 -158 34 -136 Z', '#F2B53F') +
+        P(circ(-58, -164, 8) + circ(58, -164, 8), C.gold) +
+        P(circ(0, -110, 36), '#FFE3D0', F(circ(-20, -98, 8) + circ(20, -98, 8), '#F29A9A')) +
+        P('M -38 -122 C -36 -154 36 -154 38 -122 Q 0 -138 -38 -122 Z', '#D0433F') +
+        F(circ(-12, -112, 4.6) + circ(12, -112, 4.6), INK) +
+        P(circ(0, -102, 6.5), '#D0433F', '', 3) +
+        L('M -12 -91 Q 0 -80 12 -91', INK, 4) +
+        P('M -34 -74 q 8 -10 17 0 q 8 -10 17 0 q 8 -10 17 0 q 8 -10 17 0 L 22 -58 H -22 Z', '#3FA58E'),
+      1.5,
+      0,
+      '--r:8deg',
+    ),
+  );
+/** Teddy, waving. Its neck is at 0, and `down` is how far below that it ends. */
+export const teddy = (x: number, y: number, s: number, down: number, c = '#C98F5E') =>
+  at(
+    x,
+    y,
+    s,
+    at(
+      38,
+      24,
+      1,
+      move(
+        'rock',
+        P('M -14 10 C -8 -18 10 -44 28 -42 C 44 -36 34 -8 14 16 Z', c, F(circ(26, -29, 7), lt(c, 0.5))),
+        0.8,
+        0,
+        '--r:14deg',
+      ),
+    ) +
+      P(
+        `M -46 ${down} V 90 C -56 40 -40 20 0 20 C 40 20 56 40 46 90 V ${down} Z`,
+        c,
+        ellipse(0, 78, 26, 34, lt(c, 0.5)),
+      ) +
+      P(circ(-32, -38, 16) + circ(32, -38, 16), c, F(circ(-32, -38, 7.5) + circ(32, -38, 7.5), lt(c, 0.5))) +
+      P('M -44 -6 C -44 -52 44 -52 44 -6 C 42 30 -42 30 -44 -6 Z', c, ellipse(0, 10, 18, 13, lt(c, 0.55))) +
+      F(circ(-17, -10, 4.8) + circ(17, -10, 4.8), INK) +
+      P('M -7 1 H 7 L 0 9 Z', INK, '', 2) +
+      L('M 0 9 V 13 M -7 13 Q 0 20 7 13', INK, 3.4) +
+      at(0, 32, 0.5, bow('#D0433F')),
+  );
+/** A long-necked giraffe peering over the side, looking left. */
+export const giraffe = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    move(
+      'rock',
+      L('M -10 -188 L -12 -206 M 10 -188 L 14 -206', INK, 9) +
+        P(circ(-12, -208, 7) + circ(14, -208, 7), '#8A5A3C') +
+        P(
+          'M -18 10 L -14 -150 H 22 L 32 10 Z',
+          '#F4CB64',
+          F(circ(4, -118, 9) + circ(16, -88, 9) + circ(-6, -74, 10) + circ(16, -48, 11) + circ(-6, -28, 10), '#C98740'),
+        ) +
+        P('M 20 -178 C 36 -190 48 -186 52 -178 C 44 -168 32 -166 20 -168 Z', '#F4CB64') +
+        P(
+          'M -50 -146 C -54 -166 -30 -168 -22 -180 C -12 -194 22 -194 26 -172 C 30 -150 18 -138 0 -138 H -36 Q -48 -138 -50 -146 Z',
+          '#F4CB64',
+          F('M -60 -168 C -34 -166 -26 -150 -30 -130 H -60 Z', '#FBE6B0'),
+        ) +
+        F(circ(-2, -170, 4.6), INK) +
+        F(circ(-42, -154, 2.4), INK) +
+        L('M -46 -146 Q -34 -142 -28 -148', INK, 3),
+      2.4,
+      0.8,
+      '--r:4deg',
+    ),
+  );
+/** A little train with two trucks, heading right. Its wheels stand on 0. */
+export const toyTrain = (() => {
+  const wheels = (list: number[]) =>
+    list.map((x) => at(x, -10, 1, P(circ(0, 0, 10), '#F2B53F', F(circ(0, 0, 3.5), INK), 3.8))).join('');
+  const truck = (x: number, c: string, load: string) =>
+    load +
+    P(
+      `M ${x - 30} -40 H ${x + 30} V -12 H ${x - 30} Z`,
+      c,
+      F(`M ${x - 40} -20 H ${x + 40} V -8 H ${x - 40} Z`, INK, 0.14),
+    ) +
+    wheels([x - 17, x + 17]);
+  const puff = (x: number, y: number, r: number, wait: number) =>
+    move('twinkle', F(circ(x, y, r), '#FFFDF6'), 0.9, wait, '--dim:0.15');
+  return (
+    L('M -150 -20 H 40', INK, 6) +
+    truck(-132, '#7A62C0', P(circ(-146, -46, 13), '#EF7F96') + P(circ(-119, -46, 13), '#F2B53F')) +
+    truck(
+      -56,
+      '#3FA58E',
+      P('M -78 -62 H -56 V -40 H -78 Z', '#F6C945') + P('M -56 -58 H -36 V -40 H -56 Z', '#5F9FD8'),
+    ) +
+    P('M 16 -84 H 54 V -12 H 16 Z', '#D0433F', F('M 25 -72 H 45 V -52 H 25 Z', '#BFE3F2')) +
+    P('M 8 -92 H 62 V -82 H 8 Z', '#3A4E86') +
+    P('M 82 -46 L 78 -74 H 98 L 94 -46 Z', '#3A4E86') +
+    P('M 54 -50 H 100 Q 112 -50 112 -32 Q 112 -12 100 -12 H 54 Z', '#D0433F', F('M 66 -60 H 74 V 0 H 66 Z', C.gold)) +
+    wheels([32, 66, 96]) +
+    puff(76, -92, 9, 0) +
+    puff(62, -106, 12, 0.5) +
+    puff(42, -118, 14, 1)
+  );
+})();
+/** Building blocks with a picture on each: [x, y, colour, picture]. */
+export const toyBlock = (x: number, y: number, c: string, art: string, turn = 0) =>
+  at(
+    x,
+    y,
+    1,
+    P('M -24 -48 H 24 V 0 H -24 Z', c, F('M -17 -41 H 17 V -7 H -17 Z', '#FFFDF6')) + at(0, -24, 1, art),
+    turn,
+  );

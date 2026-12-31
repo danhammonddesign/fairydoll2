@@ -238,7 +238,7 @@ export const FLYTRAP = (c: string) =>
   ) +
   pair(P(circ(-9, -10, 6.5), '#FFF8EE', F(circ(-8, -9, 3), INK), 2.6));
 /** Mirrored about 0, where `both` is about the middle of the doll. */
-const pair = (art: string) => art + `<g transform="scale(-1 1)">${art}</g>`;
+export const pair = (art: string) => art + `<g transform="scale(-1 1)">${art}</g>`;
 /** A fluffy ball. */
 export const POMPOM = (c: string) =>
   P(
@@ -305,3 +305,60 @@ export const FAN = (c: string, art = '') =>
       art,
     3.6,
   ) + P(circ(0, 3, 4), C.gold, '', 2.8);
+/** The broken rings on a snow leopard: [x, y, turn, size]. */
+export const rosettes = (c: string, spots: number[][]) =>
+  spots
+    .map(([x, y, turn = 0, s = 1]) =>
+      at(
+        x,
+        y,
+        s,
+        F(circ(0, 0, 7), c, 0.35) +
+          L('M -8 -3 A 8.5 8.5 0 0 1 2 -8 M 7 -5 A 8.5 8.5 0 0 1 5 7 M 0 8.5 A 8.5 8.5 0 0 1 -8 3', c, 4.6),
+        turn,
+      ),
+    )
+    .join('');
+/** A little gecko seen from above, climbing. */
+export const GECKO = (c: string, spot = '#F2A23C') => {
+  const legs = 'M -4 -6 L -16 -12 L -18 -20 M 4 -6 L 16 -12 L 18 -20 M -4 8 L -16 12 L -18 20 M 4 8 L 16 12 L 18 20';
+  const tail = 'M 0 12 C 0 26 12 30 16 24';
+  return (
+    L(legs, INK, 8.5) +
+    L(tail, INK, 11) +
+    L(legs, c, 4) +
+    L(tail, c, 6) +
+    P(
+      'M 0 -28 C 10 -28 12 -18 7 -13 C 10 -4 9 8 0 16 C -9 8 -10 -4 -7 -13 C -12 -18 -10 -28 0 -28 Z',
+      c,
+      F(circ(0, -6, 2.6) + circ(1, 4, 2.6), spot),
+      2.8,
+    ) +
+    F(circ(-6, -23, 2.6) + circ(6, -23, 2.6), INK)
+  );
+};
+/** Gold braid across the front of a soldier's coat, with a button at each end. */
+export const braid = (rows: number[], c = C.gold, w = 30) =>
+  rows
+    .map(
+      (y) =>
+        L(`M ${300 - w} ${y} H ${300 + w}`, INK, 10) +
+        L(`M ${300 - w} ${y} H ${300 + w}`, c, 4.6) +
+        P(circ(300 - w, y, 5) + circ(300 + w, y, 5), c, '', 2.8),
+    )
+    .join('');
+/** A nutcracker's face, chin to moustache, for a badge. */
+export const NUTCRACKER = (hat = '#D0433F') =>
+  P('M -24 -4 C -34 6 -32 30 -20 40 H 20 C 32 30 34 6 24 -4 Z', '#FFFDF6', '', 3) +
+  P(
+    'M -20 -10 H 20 V 14 Q 20 30 0 30 Q -20 30 -20 14 Z',
+    '#F6CFB4',
+    F(circ(-13, 10, 5) + circ(13, 10, 5), '#E8604F', 0.7),
+    3,
+  ) +
+  P('M -22 -10 V -42 H 22 V -10 Z', hat, F('M -30 -44 H 30 V -36 H -30 Z', C.gold), 3) +
+  P('M -26 -10 Q 0 -18 26 -10 V -4 Q 0 -12 -26 -4 Z', '#3A3440', '', 3) +
+  at(0, -24, 0.6, F(STAR(12, 0.5), C.gold)) +
+  F(circ(-8, 1, 2.8) + circ(8, 1, 2.8), INK) +
+  P('M 0 9 C -6 4 -14 8 -17 14 C -10 17 -4 16 0 12 C 4 16 10 17 17 14 C 14 8 6 4 0 9 Z', '#FFFDF6', '', 2.4) +
+  P('M -7 16 H 7 V 25 H -7 Z', '#FFFFFF', L('M 0 16 V 25 M -7 20.5 H 7', INK, 1.6), 2.2);

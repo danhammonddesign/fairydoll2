@@ -1,6 +1,7 @@
 import { C, INK, dk, lt } from '../art/palette';
 import { F, L, P, at, both, circ, ellipse } from '../art/ink';
 import {
+  rosettes,
   blossom,
   IVY,
   BAT,
@@ -475,6 +476,74 @@ export const MAKEUP: Item[] = [
       blush: '#F39BAE',
       under: shade(lt(color, 0.25), '#D0333F', 0.55),
       over: at(388, 334, 0.85, blossom(color), 12) + at(410, 318, 0.5, blossom('#FFF1F4'), 40),
+    }),
+  },
+  {
+    id: 'nutcracker',
+    name: 'Soldier Face',
+    theme: 'nutcracker',
+    frame: '162 208 276 180',
+    color: '#E8604F',
+    face: (color) => ({
+      // Round painted cheeks, a wooden jaw and a curly white moustache.
+      paint: both(ellipse(224, 337, 19, 17, color, 0.85)) + L('M 281 336 V 380 M 319 336 V 380', INK, 3.5),
+      over:
+        P(
+          'M 283 328 H 317 V 345 H 283 Z',
+          '#FFFFFF',
+          L('M 294 326 V 348 M 306 326 V 348 M 280 336.5 H 320', INK, 2.4),
+          3.2,
+        ) +
+        P(
+          'M 300 318 C 288 310 272 314 266 322 C 260 328 252 326 254 318 C 242 328 252 340 268 337 C 282 335 292 330 300 325 C 308 330 318 335 332 337 C 348 340 358 328 346 318 C 348 326 340 328 334 322 C 328 314 312 310 300 318 Z',
+          '#FFFDF6',
+          '',
+          3.4,
+        ),
+    }),
+  },
+  {
+    id: 'lizard',
+    name: 'Lizard Face',
+    theme: 'lizard',
+    frame: '162 208 276 180',
+    color: '#7CC36A',
+    eyes: { style: 'snake', color: '#F2A23C' },
+    face: (color) => {
+      const deep = dk(color, 0.3);
+      return {
+        paint: both(
+          F('M 150 236 H 196 C 184 262 186 300 206 330 C 216 344 226 352 232 372 H 150 Z', color) +
+            L(
+              'M 164 280 q 8 8 16 0 M 170 300 q 8 8 16 0 M 178 320 q 8 8 16 0 M 192 336 q 8 8 16 0 M 176 336 q 8 8 16 0',
+              deep,
+              3,
+            ) +
+            F(circ(220, 352, 4), '#F2A23C'),
+        ),
+        under: shade(color, '#F2A23C', 0.55),
+        over: F(circ(295, 308, 2.6) + circ(305, 308, 2.6), deep),
+      };
+    },
+  },
+  {
+    id: 'leopard',
+    name: 'Leopard Face',
+    theme: 'leopard',
+    frame: '162 208 276 180',
+    color: '#69758C',
+    eyes: { style: 'cat', color: '#6FB7DE' },
+    face: (color) => ({
+      mouth: 'cat',
+      paint: both(
+        rosettes(color, [
+          [186, 330, 20, 0.75],
+          [206, 352, 140, 0.7],
+          [174, 304, 260, 0.6],
+        ]),
+      ),
+      under: shade('#BFDDF0', color, 0.5),
+      over: nose('#F08FA5', 11) + whisk(color),
     }),
   },
   ...PRINCESSES.map((p): Item => {

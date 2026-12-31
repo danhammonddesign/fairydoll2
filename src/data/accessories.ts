@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  rosettes,
   FAN,
   blossom,
   IVY,
@@ -355,6 +356,42 @@ const rainbowTail = (bands: string[]) =>
       )
       .join(''),
   );
+/** The key in the back of a clockwork toy. */
+const windUpKey = (c: string) =>
+  P('M 330 428 H 430 V 446 H 330 Z', c, F('M 330 438 H 430 V 446 H 330 Z', dk(c, 0.25))) +
+  P(
+    'M 424 437 C 424 420 440 412 452 414 C 446 384 470 362 498 372 C 530 384 526 424 500 437 C 526 450 530 490 498 502 C 470 512 446 490 452 460 C 440 462 424 454 424 437 Z M 474 412 C 484 416 500 410 498 398 C 494 386 474 390 474 412 Z M 474 462 C 474 484 494 488 498 476 C 500 464 484 458 474 462 Z',
+    c,
+    F('M 420 470 Q 490 470 540 430 V 520 H 420 Z', dk(c, 0.2)) + L('M 468 384 Q 478 378 488 380', lt(c, 0.6), 5),
+  );
+const CURL = 'M 290 536 C 380 580 500 566 536 498 C 562 444 524 398 480 410 C 444 422 452 470 486 466';
+const lizardTail = (c: string) =>
+  L(CURL, INK, 46) +
+  L(CURL, c, 37) +
+  // Stripes across it, all the way to the tip.
+  L(
+    'M 344 540 L 336 570 M 384 546 L 384 578 M 424 540 L 434 570 M 462 526 L 480 552 M 494 504 L 518 524 M 514 476 L 544 484 M 516 446 L 542 436 M 498 428 L 508 402 M 474 430 L 460 404',
+    '#F2A23C',
+    10,
+  );
+const FLUFF =
+  'M 290 504 C 356 540 420 536 452 506 C 474 486 470 456 470 428 C 468 388 500 360 536 370 C 578 384 584 440 572 484 C 554 552 494 592 420 594 C 370 594 324 582 290 562 Z';
+const leopardTail = (c: string) =>
+  P(
+    FLUFF,
+    c,
+    F('M 290 554 C 380 588 500 580 580 470 V 610 H 290 Z', dk(c, 0.1)) +
+      rosettes('#69758C', [
+        [350, 550, 0, 1.3],
+        [396, 564, 90, 1.4],
+        [440, 548, 200, 1.4],
+        [482, 520, 40, 1.4],
+        [510, 480, 140, 1.4],
+        [528, 440, 260, 1.3],
+        [496, 432, 10, 1.1],
+      ]) +
+      F('M 460 340 H 600 V 402 L 578 410 L 562 398 L 544 412 L 526 398 L 508 410 L 490 396 L 460 408 Z', '#69758C'),
+  );
 const ribbon = (c: string) => P('M 262 372 Q 300 400 338 372 L 342 386 Q 300 416 258 386 Z', c);
 const cottontail = (color: string) =>
   P(
@@ -390,6 +427,10 @@ const dragonTail = (color: string) =>
         3.5,
       ),
   );
+const flakeCollar = ribbon('#8CC4E4') + at(300, 408, 1.15, FLAKE('#FFFDF6'));
+const geckoCollar =
+  ribbon('#F2A23C') +
+  P(circ(300, 409, 11), '#F8F0B4', F('M 300 400 C 305 405 305 413 300 418 C 295 413 295 405 300 400 Z', INK), 3.6);
 const collarBone = ribbon(C.coral) + at(300, 412, 0.85, BONE_EDGE + bone('#FFFDF6'));
 const collarBow = (c: string) => ribbon(c) + at(300, 398, 0.42, bow(C.pink));
 const cape = (c: string) =>
@@ -945,6 +986,35 @@ export const ACCESSORIES: Item[] = [
         ) + L('M 0 8 C 4 18 -4 24 2 34', INK, 5),
         14,
       ),
+  },
+  {
+    id: 'nutcracker',
+    name: 'Wind-up Key',
+    theme: 'nutcracker',
+    frame: '318 340 224 196',
+    alone: ({ color }) => windUpKey(color),
+    color: C.gold,
+    back: ({ color }) => windUpKey(color),
+  },
+  {
+    id: 'lizard',
+    name: 'Lizard Tail',
+    theme: 'lizard',
+    frame: '262 372 330 236',
+    alone: ({ color }) => lizardTail(color) + at(-270, -390, 2.1, geckoCollar),
+    color: '#7CC36A',
+    back: ({ color }) => lizardTail(color),
+    draw: () => geckoCollar,
+  },
+  {
+    id: 'leopard',
+    name: 'Leopard Tail',
+    theme: 'leopard',
+    frame: '262 362 330 246',
+    alone: ({ color }) => leopardTail(color) + at(-270, -400, 2.1, flakeCollar),
+    color: '#EEF2F8',
+    back: ({ color }) => leopardTail(color),
+    draw: () => flakeCollar,
   },
   ...PRINCESSES.map((p): Item => {
     const { own, head } = WANDS[p.id];

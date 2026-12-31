@@ -593,3 +593,37 @@ export const wolfPaw = (c: string) =>
   [120, 162, 208].map((x) => P(`M ${x} 626 q 10 -9 20 0 q -1 14 -12 20 q -9 -6 -8 -20 Z`, '#FFF6EA', '', 3.5)).join('');
 /** The top of a sock, showing above a shoe. */
 export const sock = (c: string) => P('M 236 534 H 286 V 560 H 236 Z', c);
+
+/** Gold shoulder pieces with a fringe, for a soldier. */
+export const epaulettes = (c = C.gold) =>
+  both(
+    P(
+      'M 268 378 C 250 380 234 390 224 404 L 228 418 L 235 411 L 239 419 L 246 409 L 251 415 L 257 404 L 268 398 Z',
+      c,
+      F('M 220 400 Q 240 404 268 392 V 424 H 220 Z', dk(c, 0.22)),
+      3.6,
+    ),
+  );
+/** A gecko's foot, with fat round toes. */
+export const geckoFoot = (c: string, toe: string) =>
+  P(
+    'M 294 630 V 562 Q 294 548 280 548 H 246 C 232 536 208 528 182 530 C 144 532 118 560 116 606 V 630 Q 118 641 132 641 H 285 Q 294 641 294 630 Z',
+    c,
+    F('M 100 622 C 160 632 250 630 300 612 V 650 H 100 Z', dk(c, 0.2)) +
+      F('M 276 530 H 300 V 640 H 280 Z', dk(c, 0.14)) +
+      F(circ(168, 566, 9) + circ(204, 556, 7) + circ(232, 580, 9) + circ(196, 586, 6), toe),
+  ) +
+  P(
+    circ(124, 624, 17) + circ(164, 624, 18) + circ(206, 624, 17),
+    toe,
+    L('M 118 618 q 4 -6 10 -5 M 157 617 q 5 -6 11 -5 M 200 618 q 4 -6 10 -5', lt(toe, 0.55), 4),
+  );
+/** A big soft paw. */
+export const snowPaw = (c: string, spots: string) =>
+  P(
+    'M 294 630 V 556 L 282 542 L 272 552 L 260 538 L 248 552 L 238 542 C 222 532 202 528 180 530 C 144 534 118 560 114 604 C 108 616 108 624 112 631 Q 118 641 132 641 H 285 Q 294 641 294 630 Z',
+    c,
+    F('M 100 624 C 160 634 250 632 300 616 V 650 H 100 Z', dk(c, 0.14)) +
+      F('M 276 530 H 300 V 640 H 280 Z', dk(c, 0.1)) +
+      spots,
+  ) + L('M 150 640 C 144 624 147 612 156 606 M 196 640 C 190 624 193 612 202 606', INK, 4);

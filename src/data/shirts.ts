@@ -1,6 +1,9 @@
 import { C, INK, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  braid,
+  GECKO,
+  rosettes,
   seigaiha,
   blossom,
   CLOUD,
@@ -35,6 +38,7 @@ import {
   emblem,
 } from '../art/motifs';
 import {
+  epaulettes,
   crossed,
   shingles,
   ruff,
@@ -505,6 +509,54 @@ export const SHIRTS: Item[] = [
         band: '#D9574C',
       }) +
       at(338, 428, 0.72, blossom('#FFF1F4')),
+  },
+  {
+    id: 'nutcracker',
+    name: 'Parade Jacket',
+    theme: 'nutcracker',
+    color: '#3A4E86',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#D0433F') +
+      loose(color, L('M 300 380 V 480', dk(color, 0.4), 4), { band: '#D0433F' }) +
+      braid([414, 434, 454], C.gold, 24) +
+      epaulettes() +
+      collar('#D0433F'),
+  },
+  {
+    id: 'lizard',
+    name: 'Gecko Hoodie',
+    theme: 'lizard',
+    color: '#F2A23C',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#7CC36A') +
+      loose(color, '', { band: '#7CC36A' }) +
+      collar(lt(color, 0.35)) +
+      at(300, 440, 1.02, GECKO('#7CC36A', '#F8F0B4'), 16),
+  },
+  {
+    id: 'leopard',
+    name: 'Leopard Top',
+    theme: 'leopard',
+    color: '#EEF2F8',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#8CC4E4') +
+      loose(
+        color,
+        rosettes('#69758C', [
+          [300, 428, 0, 0.85],
+          [268, 432, 80, 0.85],
+          [332, 432, 200, 0.85],
+          [248, 456, 140, 0.85],
+          [286, 454, 30, 0.85],
+          [320, 456, 260, 0.85],
+          [354, 456, 100, 0.85],
+        ]),
+        { band: '#8CC4E4' },
+      ) +
+      fur('#FFFDF6'),
   },
   {
     id: 'dogbone',
