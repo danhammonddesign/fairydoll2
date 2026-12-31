@@ -7,11 +7,11 @@ import { Dots } from './components/Dots';
 import { Icon } from './components/Icon';
 import { ItemSvg } from './components/ItemSvg';
 import { KeepFirst } from './components/KeepFirst';
-import { Overgrowth } from './components/Overgrowth';
 import { Menu, MenuItem } from './components/Menu';
 import { SceneSvg } from './components/SceneSvg';
 import { Sparkles } from './components/Sparkles';
 import { Tile } from './components/Tile';
+import { WholeScreen } from './components/WholeScreen';
 import { trickOf, type Trick } from './data/tricks';
 import {
   CATEGORIES,
@@ -419,8 +419,13 @@ export default function App() {
         </div>
       </section>
 
-      {trick?.overgrown && (
-        <Overgrowth color={paintOf(outfit, 'accessory') ?? '#6FAE4E'} ms={trick.ms} doll={bigDoll} />
+      {trick?.screen && (
+        <WholeScreen
+          effect={trick.screen}
+          color={paintOf(outfit, 'accessory') ?? findItem('accessory', outfit.accessory)!.color}
+          ms={trick.ms}
+          doll={bigDoll}
+        />
       )}
 
       {waiting && (

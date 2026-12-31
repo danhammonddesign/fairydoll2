@@ -103,7 +103,8 @@ whatever is in her hand.
   `tools/music/render.py` makes them from the scores in `tools/music/scores.py`
 - `src/data/tricks.ts` — what each extra does when she is tapped: her move, the extra's, the sound, and what
   flies out. The moves are in `src/tricks.css`, the pictures in `src/art/tricks.ts` and the sounds in `src/sounds.ts`
-- `src/components/Overgrowth.tsx` — the ivy that grows over the whole screen; `src/art/vines.ts` works out where
+- `src/components/WholeScreen.tsx` — tricks that fill the whole screen: ivy (`src/art/overgrowth.ts`) and lightning
+  (`src/art/storm.ts`)
 - `src/Showcase.tsx` — dev-only contact sheets of every item, and every hat on every hairstyle, at `/?showcase`
 
 ## Playing without internet

@@ -236,28 +236,77 @@
 .alive .she-pound {
   animation-name: pound;
 }
-@keyframes zap {
+/* Struck twice, and shaken to the bone. */
+@keyframes zapped {
   0%,
-  10%,
-  70%,
+  13%,
+  43%,
+  75%,
   100% {
     transform: none;
   }
-  16%,
-  28%,
-  40%,
-  52% {
-    transform: translateX(-9px) scale(1.03, 0.98);
+  7% {
+    transform: scale(1.03, 0.95);
   }
+  16%,
+  20%,
+  24%,
+  28%,
+  32% {
+    transform: translate(-7px, -14px) scale(0.97, 1.05);
+  }
+  18%,
   22%,
-  34%,
+  26%,
+  30%,
+  34% {
+    transform: translate(7px, -14px) scale(0.97, 1.05);
+  }
   46%,
+  50%,
+  54%,
   58% {
-    transform: translateX(9px) scale(0.97, 1.04);
+    transform: translate(-6px, -24px) scale(0.96, 1.07);
+  }
+  48%,
+  52%,
+  56%,
+  60% {
+    transform: translate(6px, -24px) scale(0.96, 1.07);
+  }
+  68% {
+    transform: scale(1.05, 0.92);
   }
 }
-.alive .she-zap {
-  animation-name: zap;
+.alive .she-zapped {
+  animation-name: zapped;
+}
+/* Low, and then slowly up, drawing them out of the ground, and swaying along with them. */
+@keyframes summon {
+  0%,
+  100% {
+    transform: none;
+  }
+  9% {
+    transform: scale(1.07, 0.86);
+  }
+  20% {
+    transform: translateY(-20px) scale(0.97, 1.06);
+  }
+  34%,
+  58% {
+    transform: translate(-12px, -20px) rotate(-5deg) scale(0.98, 1.04);
+  }
+  46%,
+  70% {
+    transform: translate(12px, -20px) rotate(5deg) scale(0.98, 1.04);
+  }
+  84% {
+    transform: scale(1.04, 0.94);
+  }
+}
+.alive .she-summon {
+  animation-name: summon;
 }
 /* Tick, tock: she moves in jerks, like the toy she is. */
 @keyframes clockwork {
@@ -951,37 +1000,33 @@
 .it-spin .prop {
   animation: spin-it var(--t) ease-in-out both;
 }
-/* Over to her mouth, three bites, and there is another. */
-@keyframes lick {
+/* Up it goes, and up they come. */
+@keyframes summon-it {
   0%,
   100% {
     transform: none;
   }
+  8% {
+    transform: rotate(-20deg) scale(0.9);
+  }
   18%,
-  27% {
-    transform: rotate(-88deg);
+  34%,
+  50%,
+  66% {
+    transform: rotate(-16deg) scale(1.55);
   }
-  35% {
-    transform: rotate(-70deg);
+  26%,
+  42%,
+  58%,
+  74% {
+    transform: rotate(10deg) scale(1.75);
   }
-  43% {
-    transform: rotate(-88deg) scale(0.9);
-  }
-  51% {
-    transform: rotate(-70deg) scale(0.9);
-  }
-  59% {
-    transform: rotate(-88deg) scale(0.8);
-  }
-  70% {
-    transform: scale(0.8);
-  }
-  82% {
-    transform: scale(1.25);
+  86% {
+    transform: scale(1.1);
   }
 }
-.it-lick .prop {
-  animation: lick var(--t) ease-in-out both;
+.it-summon .prop {
+  animation: summon-it var(--t) ease-in-out both;
 }
 @keyframes burst-it {
   0%,
@@ -1067,6 +1112,29 @@
   animation: sprout var(--t) ease-in-out both;
 }
 
+/* The roses swell with each strike. */
+@keyframes spark {
+  0%,
+  13%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: scale(0.85);
+  }
+  18%,
+  40% {
+    transform: scale(1.35);
+  }
+  48%,
+  74% {
+    transform: scale(1.7);
+  }
+}
+.it-spark .prop {
+  animation: spark var(--t) ease-in-out both;
+}
+
 /* Fire, for as long as the jetpack is on. */
 @keyframes jet {
   0%,
@@ -1132,6 +1200,62 @@
 }
 .bat-wings {
   animation: bat-wings 0.22s ease-in-out infinite;
+}
+
+/* Zombie hands: under the ground, out with a jolt, and back down in the end. */
+@keyframes rising {
+  0% {
+    transform: translateY(185px);
+  }
+  6%,
+  9% {
+    transform: translateY(105px);
+  }
+  17% {
+    transform: translateY(-14px);
+  }
+  22%,
+  78% {
+    transform: none;
+  }
+  82% {
+    transform: translateY(-10px);
+  }
+  95%,
+  100% {
+    transform: translateY(185px);
+  }
+}
+.rising {
+  animation: rising ease-in-out both;
+}
+@keyframes grasping {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg) scale(1, 1.05);
+  }
+}
+.grasping {
+  animation: grasping 0.9s ease-in-out infinite;
+}
+@keyframes mound {
+  0%,
+  100% {
+    transform: scale(0);
+  }
+  5% {
+    transform: scale(1.1, 0.7);
+  }
+  10%,
+  94% {
+    transform: none;
+  }
+}
+.mound {
+  animation: mound ease-in-out both;
 }
 
 /* ------------------------------------------------------------ what flies about */

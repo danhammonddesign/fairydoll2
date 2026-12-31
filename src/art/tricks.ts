@@ -1,6 +1,6 @@
 import { C, INK, RAINBOW, dk, lt } from './palette';
 import { F, L, P, at, circ } from './ink';
-import { BAT, BOLT, FLAKE, FLAME, HEART, MOON, SMILE, STAR, checks } from './motifs';
+import { BAT, BOLT, FLAKE, FLAME, HEART, MOON, SMILE, PATCH, STAR, STITCH, checks } from './motifs';
 
 // What flies, falls and bursts out when she does a trick; see data/tricks.ts. All of
 // it is placed on the stage, where her soles are at y 641 and her mouth at (300, 424).
@@ -270,12 +270,73 @@ export const loopyStraw = (x: number, y: number, juice: string) => {
     `<path d="${d}" fill="none" stroke="${juice}" stroke-width="6" stroke-dasharray="26 16" class="sip"/>`
   );
 };
-/** A zigzag from the clouds to her roses. */
-export const lightning = (x: number, y: number, wait: number) =>
-  bit('pop', P(`M 14 ${-y} L -26 ${-y * 0.52} H 4 L -22 0 L 34 ${-y * 0.62} H 4 L 44 ${-y} Z`, '#FFF3B8'), {
-    x,
-    y,
-    size: 1,
-    wait,
-    ms: 420,
-  });
+
+// ------------------------------------------------------------- zombie hands
+// Drawn standing on the ground at 0, 0, with enough arm to go under it.
+
+/** Fingers are thick lines. Outlines go under everything, so that the hand is all one shape. */
+const palm = (skin: string, fingers: string, back: string) =>
+  L(fingers, INK, 26) + L(back, INK, 54) + L(fingers, skin, 17) + L(back, skin, 45);
+const sleeve = (c: string) =>
+  P(
+    'M -31 200 V -16 L -21 -27 L -13 -15 L -3 -28 L 7 -16 L 17 -27 L 31 -14 V 200 Z',
+    c,
+    F('M 12 -40 H 40 V 200 H 12 Z', INK, 0.16),
+  );
+const arm = (skin: string, cloth: string) =>
+  P('M -17 200 V -70 H 17 V 200 Z', skin, F('M 6 -80 H 30 V 200 H 6 Z', dk(skin, 0.14))) + sleeve(cloth);
+/** Reaching up with its fingers spread. */
+const reaching = (skin: string, cloth: string) =>
+  arm(skin, cloth) +
+  palm(
+    skin,
+    'M -17 -104 L -31 -138 M -5 -108 L -9 -152 M 9 -108 L 14 -150 M 19 -102 L 36 -132 M -14 -80 L -46 -100',
+    'M -6 -86 L 6 -86',
+  ) +
+  L('M -33 -141 l -2 -5 M -10 -155 v -5 M 15 -153 l 1 -5 M 39 -136 l 3 -4', dk(skin, 0.5), 7) +
+  at(3, -48, 0.95, STITCH(INK, 3.2), -10);
+/** Fingers curled, ready to grab. */
+const grabbing = (skin: string, cloth: string) =>
+  arm(skin, cloth) +
+  palm(
+    skin,
+    'M -17 -102 L -36 -124 L -28 -140 M -5 -108 L -13 -138 L -2 -150 M 9 -108 L 15 -138 L 27 -146 M 19 -100 L 40 -116 L 50 -106 M -14 -80 L -44 -84 L -52 -98',
+    'M -6 -86 L 6 -86',
+  ) +
+  at(2, -84, 0.62, PATCH(lt(skin, 0.3)), 12);
+/** Nothing left but the bones. */
+const BONES =
+  'M 0 200 V -66 M -10 -82 L -17 -108 L -30 -136 M -3 -86 L -6 -114 L -9 -148 M 4 -86 L 9 -114 L 14 -146 M 11 -80 L 22 -104 L 36 -128 M -10 -72 L -30 -82 L -44 -98 M -10 -74 H 10';
+const bony = (_: string, cloth: string) => L(BONES, INK, 20) + L(BONES, '#FFF8EE', 11.5) + sleeve(cloth);
+
+const GREENS = ['#9CC57F', '#8DB8A2', '#B3C58A'];
+const RAGS = ['#6E7FA6', '#8E6CB8', '#A8715A', '#5B7F78'];
+const DIRT = '#8A6B58';
+const mound =
+  P(
+    'M -58 14 C -56 -6 -38 -4 -31 -13 C -20 -23 -8 -14 0 -19 C 12 -25 20 -14 31 -13 C 42 -8 56 -6 58 14 Q 0 25 -58 14 Z',
+    DIRT,
+    F('M -70 8 Q 0 20 70 2 V 40 H -70 Z', dk(DIRT, 0.2)) + F(circ(-24, -2, 4) + circ(20, -5, 3.4), lt(DIRT, 0.3)),
+  ) + P('M -66 14 l 7 -8 l 9 7 l -5 7 Z M 52 17 l 8 -9 l 9 6 l -4 8 Z', DIRT, '', 3.6);
+const ABOVE = 'M -90 -210 H 90 V 6 H -90 Z';
+
+/** Hands that burst out of the ground, wave about, and sink again: [x, y, size, when in ms]. */
+export const undead = (spots: [x: number, y: number, size: number, wait: number][], ms: number) =>
+  spots
+    .map(([x, y, size, wait], i) => {
+      const hand = pick([reaching, grabbing, bony, grabbing, reaching], i)(pick(GREENS, i), pick(RAGS, i));
+      const life = `animation-delay:${wait}ms;animation-duration:${ms - wait - 60}ms`;
+      return (
+        `<g transform="translate(${x} ${y}) scale(${i % 2 ? -size : size} ${size})">` +
+        `<clipPath id="above"><path d="${ABOVE}"/></clipPath>` +
+        `<g clip-path="url(#above)"><g class="rising" style="${life}"><g class="grasping" style="animation-delay:${-i * 170}ms">${hand}</g></g></g>` +
+        `<g class="mound" style="${life}">${mound}</g></g>` +
+        burst([CRUMB(DIRT), CRUMB(dk(DIRT, 0.2))], x, y - 12, 95 * size, {
+          n: 8,
+          wait: wait + 180,
+          ms: 750,
+          size: 1.7 * size,
+        })
+      );
+    })
+    .join('');

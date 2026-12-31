@@ -1,6 +1,6 @@
 import { against, bandsFor, C, RAINBOW, lt } from '../art/palette';
 import { P, circ } from '../art/ink';
-import { ANKH, BONE_EDGE, BRAIN, GECKO, IVY, PAW, PLANET, SKULL, STITCH, blossom, bone } from '../art/motifs';
+import { ANKH, BONE_EDGE, GECKO, IVY, PAW, PLANET, SKULL, STITCH, blossom, bone } from '../art/motifs';
 import {
   BANDS,
   BATS,
@@ -10,7 +10,6 @@ import {
   BUTTERFLY,
   CANDY,
   CARROT,
-  CRUMB,
   FEATHER,
   FISH,
   FLAKES,
@@ -29,7 +28,6 @@ import {
   firework,
   flyingBroom,
   jets,
-  lightning,
   loopyStraw,
   petals,
   puffs,
@@ -40,7 +38,9 @@ import {
   skateboard,
   smoke,
   snowboard,
+  undead,
 } from '../art/tricks';
+import type { ScreenEffect } from '../components/WholeScreen';
 import type { TrickSound } from '../sounds';
 
 // What happens when the doll is tapped: every extra has its own trick.
@@ -57,8 +57,8 @@ export interface Trick {
   /** With her hands in the air. */
   up?: boolean;
   sound: TrickSound;
-  /** Ivy grows all over the screen, and back again; see Overgrowth.tsx. */
-  overgrown?: boolean;
+  /** Something that fills the whole screen; see WholeScreen.tsx. */
+  screen?: ScreenEffect;
   /** What it lets fly. `under` and `over` go along with her; `behind` and `front` don't. */
   fx?: (color: string) => Partial<Record<'behind' | 'under' | 'over' | 'front', string>>;
 }
@@ -67,6 +67,8 @@ const mix = (...art: string[]) => art;
 
 /** The top of whatever she holds up. */
 const TIP = [426, 352] as const;
+/** A wisp of whatever wakes the dead. */
+const GLOW = P(circ(0, 0, 6), '#CBF08F', '', 2.2);
 /** Wings: up in the air, with things trailing out of them. */
 const wings = (beat: number, fx: Trick['fx'], she = 'float', sound: TrickSound = 'flutter'): Trick => ({
   ms: 2700,
@@ -293,16 +295,39 @@ export const TRICKS: Record<string, Trick> = {
     }),
   },
   zombie: {
-    ms: 2700,
-    she: 'bounce',
-    it: 'lick',
+    ms: 5000,
+    she: 'summon',
+    it: 'summon',
     up: true,
-    sound: 'chomp',
-    fx: (c) => ({
-      over: [700, 1150, 1600]
-        .map((wait) => burst([CRUMB(c), CRUMB(lt(c, 0.4))], 318, 420, 90, { n: 7, wait, ms: 600 }))
-        .join(''),
-      front: bit('burst', BRAIN(c), { x: 120, y: 420, dx: -20, dy: -130, size: 2.2, wait: 1700 }),
+    sound: 'undead',
+    fx: () => ({
+      // The outermost are only there on wide screens.
+      behind: undead(
+        [
+          [96, 634, 0.86, 1050],
+          [506, 634, 0.86, 1250],
+          [-70, 640, 0.86, 1500],
+          [672, 640, 0.86, 1400],
+          [-250, 640, 0.86, 1750],
+          [850, 640, 0.86, 1650],
+        ],
+        5000,
+      ),
+      over: [500, 1200, 1900, 2600].map((wait) => burst([GLOW, SHINE], ...TIP, 120, { n: 9, wait, ms: 800 })).join(''),
+      front:
+        rise([GLOW], 14, { over: 2400, wait: 400, size: 1.3 }) +
+        undead(
+          [
+            [190, 716, 1.02, 700],
+            [420, 722, 1.02, 900],
+            [42, 724, 1.08, 1350],
+            [566, 716, 1.08, 1550],
+            [304, 752, 1.12, 1800],
+            [-150, 730, 1.08, 1950],
+            [750, 730, 1.08, 2050],
+          ],
+          5000,
+        ),
     }),
   },
   goblet: {
@@ -370,21 +395,24 @@ export const TRICKS: Record<string, Trick> = {
     it: 'sprout',
     up: true,
     sound: 'ivy',
-    overgrown: true,
+    screen: 'ivy',
     fx: () => ({
       front: burst([IVY('#8CC063'), LEAF('#C9695A'), LEAF('#8CC063')], 430, 350, 170, { n: 12, wait: 5000, ms: 950 }),
     }),
   },
   bride: {
-    ms: 2500,
-    she: 'zap',
-    it: 'grow',
+    ms: 4200,
+    she: 'zapped',
+    it: 'spark',
     up: true,
     sound: 'thunder',
+    screen: 'storm',
     fx: (c) => ({
-      front:
-        lightning(430, 350, 250) +
-        burst([...BOLTS, ...petals(c, '#5B4C57'), STITCH()], 430, 350, 230, { n: 16, wait: 450, ms: 1500, size: 1.8 }),
+      front: [600, 1860]
+        .map((wait) =>
+          burst([...BOLTS, ...petals(c, '#5B4C57'), STITCH()], 430, 350, 230, { n: 14, wait, ms: 1500, size: 1.8 }),
+        )
+        .join(''),
     }),
   },
   kimono: {

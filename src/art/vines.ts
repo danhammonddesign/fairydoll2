@@ -31,7 +31,7 @@ interface Oval {
 }
 
 /** The same numbers every time. */
-function dice(seed: number) {
+export function dice(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
