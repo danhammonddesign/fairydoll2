@@ -7,8 +7,8 @@ import { Dots } from './components/Dots';
 import { Icon } from './components/Icon';
 import { ItemSvg } from './components/ItemSvg';
 import { KeepFirst } from './components/KeepFirst';
+import { Menu, MenuItem } from './components/Menu';
 import { SceneSvg } from './components/SceneSvg';
-import { SoundMenu } from './components/SoundMenu';
 import { Sparkles } from './components/Sparkles';
 import { Tile } from './components/Tile';
 import {
@@ -43,12 +43,8 @@ import { BUTTON_ICONS, TAB_ICONS } from './art/icons';
 import { play, setPlace, setSound, soundsOn, type SoundKind } from './sounds';
 import type { CategoryId, Item, Outfit } from './types';
 
-/** The round buttons in the top corners. */
-const CORNER = 'corner tap grid place-items-center rounded-full shadow-lg ring-2';
-const CORNER_PLAIN = `${CORNER} bg-white/90 ring-pink-200`;
 /** Effects drawn over the doll, at the same size as her. */
 const OVER_DOLL = 'pointer-events-none absolute inset-0 h-full w-full p-3 roomy:p-6 tablet:p-6';
-const CORNER_ICON = 'h-[60%] w-[60%]';
 
 /** How long the cheer in index.css takes, confetti and all. */
 const PARTY_MS = 2600;
@@ -90,7 +86,7 @@ export default function App() {
   const [rolls, setRolls] = useState(0);
   const closet = useCloset();
   const [sounds, setSounds] = useState(soundsOn);
-  const [soundMenu, setSoundMenu] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   /** The saved look she tapped while the doll she was dressing isn't saved. */
   const [waiting, setWaiting] = useState<Outfit | null>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
@@ -105,7 +101,6 @@ export default function App() {
   const doll = dollOf(outfit);
   const part = PART_OF[active];
   const bare = sameLook(outfit, takeAllOff(outfit));
-  const loud = sounds.music || sounds.effects;
 
   useEffect(() => saveOutfit(outfit), [outfit]);
   useEffect(() => setPlace(outfit.scene), [outfit.scene]);
@@ -202,7 +197,7 @@ export default function App() {
     play(kind === 'effects' ? 'tada' : 'tap');
   }
 
-  const closeSoundMenu = useCallback(() => setSoundMenu(false), []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   function flash(text: string, icon: keyof typeof BUTTON_ICONS) {
     setCheer({ text, icon });
@@ -229,66 +224,49 @@ export default function App() {
   const tall = !isWearable(active) && !part;
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col side:flex-row bg-[#F7E3DD] overflow-hidden">
+    <div className="h-[100dvh] w-full flex flex-col side:flex-row bg-[#F7E3DD] overflow-hidden relative">
+      <Menu
+        open={menuOpen}
+        nudge={!!party}
+        onToggle={() => {
+          play('tap');
+          setMenuOpen(!menuOpen);
+        }}
+        onClose={closeMenu}
+      >
+        <MenuItem icon="undo" label="Undo" disabled={!past.length} onClick={undo} />
+        <MenuItem icon="reset" label="Erase" hint="Erase: take everything off" disabled={bare} onClick={reset} />
+        <MenuItem icon="dice" label="Surprise" hint="Surprise me with a random outfit" onClick={surprise} />
+        {/* These two carry on elsewhere, so the menu gets out of the way. */}
+        <MenuItem
+          icon="save"
+          label="Save"
+          hint="Save to your closet"
+          onClick={() => {
+            closeMenu();
+            keepLook();
+          }}
+        />
+        <MenuItem
+          icon="closet"
+          label="Closet"
+          pressed={closetOpen}
+          onClick={() => {
+            play('tap');
+            closeMenu();
+            setClosetOpen(!closetOpen);
+          }}
+        />
+        <MenuItem icon="music" label="Music" on={sounds.music} onClick={() => flipSound('music')} />
+        <MenuItem icon="effects" label="Sounds" on={sounds.effects} onClick={() => flipSound('effects')} />
+      </Menu>
+
       {/* ---------------------------------------------------------------- stage */}
-      <main className="@container relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-[#F2D3CE]">
+      <main className="relative pt-[env(safe-area-inset-top)] flex-1 min-h-0 flex items-center justify-center overflow-hidden bg-[#F2D3CE]">
         <SceneSvg
           scene={outfit.scene}
           className="live pointer-events-none absolute inset-0 h-full w-full p-3 pt-[calc(0.75rem+env(safe-area-inset-top))] roomy:p-6 roomy:pt-[calc(1.5rem+env(safe-area-inset-top))] tablet:p-6 tablet:pt-[calc(1.5rem+env(safe-area-inset-top))]"
         />
-
-        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] z-10 flex gap-2 side:gap-1 roomy:gap-2">
-          <button
-            onClick={undo}
-            disabled={!past.length}
-            aria-label="Undo"
-            className={`${CORNER_PLAIN} transition-opacity disabled:opacity-40`}
-          >
-            <Icon art={BUTTON_ICONS.undo} className={CORNER_ICON} />
-          </button>
-          <button
-            onClick={reset}
-            disabled={bare}
-            aria-label="Reset: take everything off"
-            className={`${CORNER_PLAIN} transition-opacity disabled:opacity-40`}
-          >
-            <Icon art={BUTTON_ICONS.reset} className={CORNER_ICON} />
-          </button>
-          <div className="relative grid">
-            <button
-              onClick={() => {
-                play('tap');
-                setSoundMenu(!soundMenu);
-              }}
-              aria-label="Sound"
-              aria-expanded={soundMenu}
-              className={CORNER_PLAIN}
-            >
-              <Icon art={loud ? BUTTON_ICONS.soundOn : BUTTON_ICONS.soundOff} className={CORNER_ICON} />
-            </button>
-            {soundMenu && <SoundMenu on={sounds} onSwitch={flipSound} onClose={closeSoundMenu} />}
-          </div>
-        </div>
-
-        <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-10 flex gap-2 side:gap-1 roomy:gap-2">
-          <button onClick={surprise} aria-label="Surprise me with a random outfit" className={CORNER_PLAIN}>
-            <Icon art={BUTTON_ICONS.dice} className={CORNER_ICON} />
-          </button>
-          <button
-            onClick={() => {
-              play('tap');
-              setClosetOpen(!closetOpen);
-            }}
-            aria-label="Closet"
-            aria-pressed={closetOpen}
-            className={`${CORNER} ${party ? 'nudge' : ''} ${closetOpen ? 'bg-pink-300 ring-pink-500' : 'bg-white/90 ring-pink-200'}`}
-          >
-            <Icon art={BUTTON_ICONS.closet} className={CORNER_ICON} />
-          </button>
-          <button onClick={keepLook} aria-label="Save to your closet" className={CORNER_PLAIN}>
-            <Icon art={BUTTON_ICONS.save} className={CORNER_ICON} />
-          </button>
-        </div>
 
         <div className="sway relative h-full w-full">
           {party && <Confetti key={`back${party}`} behind className={OVER_DOLL} />}

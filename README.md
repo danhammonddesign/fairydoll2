@@ -39,20 +39,21 @@ so matching pieces are easy to spot without reading. Mixing costumes is entirely
 | 💄 Makeup | 37 + natural — whiskers, masks, gems, themed lids and lips |
 
 Picking a dress puts away the shirt and pants, and picking a shirt or pants puts
-away the dress — the way a real dress-up box works. The **dice** dresses the same doll
+away the dress — the way a real dress-up box works. The round **menu** button in the
+top-left corner slides out a strip with everything else. The **dice** dresses the same doll
 in a random costume, and the **disk** saves her look, place and all, in the closet,
 which sets her jumping with her hands in the air and confetti flying.
-The **speaker** opens a little menu with one switch for the music that goes with each place and one for the soft chimes; both start off.
+One switch turns on the **music** that goes with each place and another the soft chimes; both start off.
 The **eraser** takes everything off, leaving the doll, her colours, her hair and the place as they are.
-The **closet**, next to the disk, keeps up to 300 looks to put back on or throw away.
+The **closet** keeps up to 300 looks to put back on or throw away.
 If the doll on screen isn't saved yet, putting on another look first asks whether to save her.
 
 Every piece remembers the colour it was painted, each doll remembers her own
 hairstyle, eyes and skin, hair and eye colour, and the outfit and closet are kept in the browser's
 `localStorage` for next time, on that device only. On the claude.ai play page the closet is also kept
 in the page's own private storage, so it survives updates and shows up on the player's other devices. The first dot in the paint row (↺) puts an item's
-original colour back. The arrow in the
-top-left corner takes back up to the last 50 changes.
+original colour back. The arrow in
+the menu takes back up to the last 50 changes.
 
 The doll blinks and sways, and stars fly out of whatever just changed. The places
 move too: clouds drift, snow falls, fish swim, city lights go on and off. All of it

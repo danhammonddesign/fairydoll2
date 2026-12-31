@@ -165,11 +165,10 @@ export const TAB_ICONS = {
     p('M 22 60 H 78 V 94 H 22 Z', '#7F6299', F('M 62 50 H 90 V 100 H 62 Z', dk('#7F6299', 0.2))),
 };
 
-const waves = 'M 68 36 Q 78 50 68 64 M 80 24 Q 96 50 80 76';
-const speaker = p('M 10 38 H 26 L 50 16 V 84 L 26 62 H 10 Z', C.gold, F('M 0 56 H 60 V 100 H 0 Z', dk(C.gold, 0.15)));
-
 /** The round buttons, and little pictures for messages. */
 export const BUTTON_ICONS = {
+  menu: L('M 16 24 H 84 M 16 50 H 84 M 16 76 H 84', INK, 21) + L('M 16 24 H 84 M 16 50 H 84 M 16 76 H 84', C.pink, 9),
+  close: L('M 24 24 L 76 76 M 76 24 L 24 76', INK, 23) + L('M 24 24 L 76 76 M 76 24 L 24 76', C.pink, 10),
   undo:
     L('M 36 14 L 14 36 L 36 58 M 14 36 H 58 A 24 24 0 0 1 58 84 H 34', INK, 24) +
     L('M 36 14 L 14 36 L 36 58 M 14 36 H 58 A 24 24 0 0 1 58 84 H 34', C.pink, 11),
@@ -218,8 +217,6 @@ export const BUTTON_ICONS = {
     ) +
     p('M 39 76 H 61 Q 60 90 50 90 Q 40 90 39 76 Z', C.coral) +
     L('M 12 24 Q 4 36 7 50 M 88 24 Q 96 36 93 50', INK, 7),
-  soundOn: speaker + L(waves, INK, 8),
-  soundOff: speaker + L('M 64 36 L 92 64 M 92 36 L 64 64', INK, 17) + L('M 64 36 L 92 64 M 92 36 L 64 64', C.coral, 7),
   dice:
     p('M 50 8 L 88 28 V 70 L 50 92 L 12 70 V 28 Z', '#FFF6EA') +
     F('M 50 50 L 88 28 V 70 L 50 92 Z', INK, 0.12) +
