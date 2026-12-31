@@ -45,6 +45,7 @@ which sets her jumping with her hands in the air and confetti flying.
 The **speaker** opens a little menu with one switch for the music that goes with each place and one for the soft chimes; both start off.
 The **eraser** takes everything off, leaving the doll, her colours, her hair and the place as they are.
 The **closet**, next to the disk, keeps up to 300 looks to put back on or throw away.
+If the doll on screen isn't saved yet, putting on another look first asks whether to save her.
 
 Every piece remembers the colour it was painted, each doll remembers her own
 hairstyle, eyes and skin, hair and eye colour, and the outfit and closet are kept in the browser's
