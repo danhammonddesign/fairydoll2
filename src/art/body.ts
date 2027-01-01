@@ -33,7 +33,7 @@ export const SHADOW = ellipse(300, 642, 154, 11, INK, 0.17);
  */
 export function hemShade(foot: string, slouch: boolean): string {
   const shade = slouch
-    ? 'M 162 536 C 204 554 230 556 244 577 C 256 595 276 607 300 606 V 480 H 162 Z'
+    ? 'M 214 512 C 200 524 200 544 212 550 C 228 557 236 567 242 581 C 254 599 278 607 300 606 V 480 H 222 Z'
     : 'M 104 500 Q 202 596 300 596 V 480 H 104 Z';
   const outline = [...foot.matchAll(/<clipPath id="\w+"><path d="([^"]*)"/g)].map((m) => m[1]).join(' ');
   const id = 's' + idFor(outline);
