@@ -1,6 +1,22 @@
 import { C, INK, RAINBOW, dk, lt } from './palette';
+import { SLEIGH } from './tricks';
 import { F, L, P, at, circ, dots, ellipse, idFor, spread } from './ink';
-import { bow, braid, pair, TEMPLE_CAT, blossom, BOLT, FLAME, HEART, SHELL, STAR, shellLines } from './motifs';
+import {
+  BAUBLE,
+  BAUBLE_COLORS,
+  GIFT,
+  bow,
+  braid,
+  pair,
+  TEMPLE_CAT,
+  blossom,
+  BOLT,
+  FLAME,
+  HEART,
+  SHELL,
+  STAR,
+  shellLines,
+} from './motifs';
 
 // Things to put in a place: skies, trees, castles, fish. Things far away are flat
 // colour, and things close to the doll have an ink outline like hers.
@@ -1629,3 +1645,262 @@ export const toyBlock = (x: number, y: number, c: string, art: string, turn = 0)
     P('M -24 -48 H 24 V 0 H -24 Z', c, F('M -17 -41 H 17 V -7 H -17 Z', '#FFFDF6')) + at(0, -24, 1, art),
     turn,
   );
+
+// ---------------------------------------------------------- Christmas Land
+
+const SNOW = '#FFFFFF';
+const SHADY_SNOW = '#D5E2F2';
+/** Santa going by, far off. Nothing on it moves by itself, so that it keeps still on buttons. */
+export const santaFlying = (s: number) => at(0, 0, s, SLEIGH.replace(/ class="(gallop|waving)"( style=".*?")?/g, ''));
+
+/** Ribbons of light in a northern sky. */
+export const northernLights = (list: [y: number, c: string, secs: number, wait: number][]) =>
+  list
+    .map(([y, c, secs, wait]) =>
+      move(
+        'twinkle',
+        F(
+          `M -1300 ${y + 60} C -700 ${y - 90} -300 ${y + 110} 100 ${y} C 400 ${y - 80} 700 ${y + 90} 1000 ${y - 10} C 1300 ${y - 90} 1600 ${y + 40} 1900 ${y} V ${y + 70} C 1600 ${y + 130} 1300 ${y} 1000 ${y + 84} C 700 ${y + 190} 400 ${y + 16} 100 ${y + 96} C -300 ${y + 210} -700 ${y + 10} -1300 ${y + 150} Z`,
+          c,
+          0.3,
+        ),
+        secs,
+        wait,
+        '--dim:0.35',
+      ),
+    )
+    .join('');
+
+/** A tall Christmas tree, standing on the snow, with lights that go on and off. */
+export const christmasTree = (x: number, s: number, c = '#3F8F5B') => {
+  const row = (y0: number, w0: number, y1: number, w1: number, n: number, shade: string) => {
+    const tip = (i: number) => {
+      const k = 1 - (2 * i) / n;
+      return [w1 * k, y1 + 16 * (1 - k * k)];
+    };
+    const points = [...Array(n)].map((_, i) => {
+      const [[ax, ay], [bx, by]] = [tip(i), tip(i + 1)];
+      return `Q ${(ax + bx) / 2} ${(ay + by) / 2 - 20} ${bx} ${by}`;
+    });
+    const side = w0 + (w1 - w0) * 0.42;
+    const mid = (y0 + y1) / 2 + 8;
+    return P(
+      `M ${-w0} ${y0} H ${w0} Q ${side} ${mid} ${w1} ${y1} ${points.join(' ')} Q ${-side} ${mid} ${-w0} ${y0} Z`,
+      shade,
+      F(
+        `M ${w0} ${y0 - 10} C ${w1 * 0.5} ${y0 + 40} ${w1 * 0.6} ${y1} ${w1 * 0.5} ${y1 + 40} H 300 V ${y0 - 10} Z`,
+        INK,
+        0.13,
+      ) +
+        // Snow lying along the ends of the branches.
+        L(
+          points.reduce((d, q) => `${d} ${q}`, `M ${w1} ${y1}`),
+          SNOW,
+          13,
+        ),
+      4,
+    );
+  };
+  const tinsel = (y: number, w: number) => {
+    const d = `M ${-w} ${y - 14} Q ${-w * 0.4} ${y + 20} 0 ${y + 2} Q ${w * 0.5} ${y - 16} ${w} ${y - 10}`;
+    return L(d, INK, 10) + L(d, '#FFE9A8', 5);
+  };
+  // Glass balls, and lights with a glow that comes and goes: three sets of glows take turns,
+  // which is much less work than each by itself.
+  const lights = (list: number[][]) => {
+    const color = (i: number) => BAUBLE_COLORS[i % 5];
+    const glow = (one: number) =>
+      list
+        .map(([lx, ly], i) =>
+          i % 4 === one ? F(circ(lx, ly, 19), color(i), 0.4) + F(circ(lx, ly, 13), '#FFF8D8', 0.55) : '',
+        )
+        .join('');
+    return (
+      [0, 1, 2].map((one) => move('twinkle', glow(one), 1.1 + one * 0.3, one * 0.5, '--dim:0.05')).join('') +
+      list
+        .map(([lx, ly], i) =>
+          i % 4 === 3
+            ? at(lx, ly, 1.25, BAUBLE(color(i)))
+            : P(circ(lx, ly, 8), color(i), F(circ(lx - 2.5, ly - 2.5, 2.6), '#FFFFFF'), 3),
+        )
+        .join('')
+    );
+  };
+  return at(
+    x,
+    612,
+    s,
+    P('M -20 0 V -50 H 20 V 0 Z', '#9A6B4A', F('M 4 -60 H 30 V 10 H 4 Z', INK, 0.15)) +
+      row(-196, 84, -44, 176, 9, dk(c, 0.1)) +
+      tinsel(-86, 146) +
+      row(-322, 60, -168, 138, 7, c) +
+      tinsel(-212, 108) +
+      row(-438, 36, -290, 102, 6, lt(c, 0.06)) +
+      tinsel(-330, 76) +
+      row(-540, 4, -408, 68, 5, lt(c, 0.12)) +
+      lights([
+        [-12, -452],
+        [26, -430],
+        [-34, -424],
+        [-46, -346],
+        [8, -350],
+        [58, -336],
+        [-16, -318],
+        [-84, -222],
+        [-30, -236],
+        [30, -224],
+        [88, -214],
+        [-52, -192],
+        [10, -188],
+        [-126, -98],
+        [-70, -108],
+        [-10, -98],
+        [52, -112],
+        [112, -96],
+        [-96, -68],
+        [-30, -62],
+        [40, -66],
+        [100, -62],
+      ]) +
+      at(
+        0,
+        -556,
+        1,
+        move('twinkle', F(circ(0, 0, 46), '#FFE9A8', 0.45), 1.6, 0, '--dim:0.35') +
+          move(
+            'rock',
+            P(STAR(33, 0.5), C.gold, F('M 4 -40 L 44 -10 V 40 H 10 C 20 10 18 -14 4 -40 Z', dk(C.gold, 0.16))),
+            3,
+            0,
+            '--r:7deg',
+          ),
+      ),
+  );
+};
+
+/** A striped candy cane stuck in the snow. `f` of -1 hooks it the other way. */
+export const candyCane = (x: number, y: number, s: number, f = 1, c = '#D9504C') => {
+  const d = 'M 0 6 V -96 C 0 -138 54 -138 54 -98 V -88';
+  return (
+    `<g transform="translate(${x} ${y}) scale(${f * s} ${s})">` +
+    L(d, INK, 25) +
+    L(d, SNOW, 16) +
+    `<path d="${d}" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="butt" stroke-dasharray="11 13"/>` +
+    P('M -24 10 Q -14 -6 0 -5 Q 14 -6 24 10 Z', SNOW, '', 3.6) +
+    '</g>'
+  );
+};
+
+const ICING = (d: string, w = 5) => L(d, SNOW, w);
+/** A gingerbread house with snow for icing, standing on the snow. */
+export const gingerbread = (x: number, s: number, c = '#B9774C', door = '#D9504C') => {
+  const gum = (gx: number, gy: number, i: number) => P(circ(gx, gy, 9), BAUBLE_COLORS[i % 4], '', 3.2);
+  const pane = (wx: number, wy: number, wait: number) =>
+    at(
+      wx,
+      wy,
+      1,
+      F('M -24 0 V -34 Q 0 -58 24 -34 V 0 Z', '#7A4A30') +
+        move('light', F('M -24 0 V -34 Q 0 -58 24 -34 V 0 Z', '#FFDF8C'), 6.5, wait) +
+        L('M -24 0 V -34 Q 0 -58 24 -34 V 0 Z', INK, 9) +
+        ICING('M -24 0 V -34 Q 0 -58 24 -34 V 0 Z', 4) +
+        ICING('M 0 0 V -44 M -24 -20 H 24', 4) +
+        P('M -32 -2 H 32 V 7 H -32 Z', SNOW, '', 3.4),
+    );
+  return at(
+    x,
+    614,
+    s,
+    // Smoke, and the chimney it comes out of.
+    [
+      [66, -520, 12, 0],
+      [78, -546, 16, 0.7],
+      [66, -578, 20, 1.4],
+    ]
+      .map(([px, py, r, wait]) => move('twinkle', F(circ(px, py, r), '#E6EEF8', 0.8), 2.2, wait, '--dim:0.1'))
+      .join('') +
+      P(
+        'M 48 -400 V -492 H 84 V -360 Z',
+        '#D9504C',
+        ICING(
+          'M 48 -470 H 84 M 48 -446 H 84 M 48 -422 H 84 M 66 -492 V -470 M 58 -470 V -446 M 74 -470 V -446 M 66 -446 V -422',
+          3,
+        ),
+      ) +
+      P('M 42 -488 Q 40 -506 54 -504 Q 66 -514 78 -504 Q 92 -506 90 -488 Z', SNOW) +
+      P(
+        'M -98 0 V -320 L 0 -478 L 98 -320 V 0 Z',
+        c,
+        F('M 44 -480 H 130 V 10 H 62 C 72 -150 70 -330 44 -480 Z', INK, 0.12) +
+          ICING('M -98 -182 q 12 16 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0') +
+          ICING('M -98 -28 q 12 16 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0 t 24.5 0'),
+      ) +
+      pane(-50, -206, 1) +
+      pane(50, -206, 4) +
+      at(0, -300, 1, P(circ(0, 0, 27), '#FFDF8C', L('M -30 0 H 30 M 0 -30 V 30', INK, 4)) + ICING(circ(0, 0, 27), 3)) +
+      P('M -30 0 V -92 Q 0 -128 30 -92 V 0 Z', door, F('M 8 -130 H 40 V 10 H 8 Z', INK, 0.13)) +
+      at(0, -76, 1.1, F(HEART, SNOW)) +
+      F(circ(18, -44, 4.5), C.gold) +
+      pair(
+        at(
+          -68,
+          -52,
+          0.95,
+          P(
+            circ(0, 0, 17),
+            SNOW,
+            L('M 0 0 c 4 -6 10 1 4 7 c -8 7 -18 -2 -13 -12 c 6 -12 23 -7 23 6', '#D9504C', 5),
+            3.4,
+          ),
+        ),
+      ) +
+      // The roof, thick with snow, dripping at the edge.
+      P(
+        'M 0 -532 C 12 -532 18 -522 24 -512 L 140 -326 C 150 -308 134 -292 120 -302 Q 112 -284 98 -306 Q 84 -302 82 -330 Q 66 -328 64 -358 Q 48 -358 46 -388 Q 30 -388 28 -416 Q 12 -418 0 -440 Q -12 -418 -28 -416 Q -30 -388 -46 -388 Q -48 -358 -64 -358 Q -66 -328 -82 -330 Q -84 -302 -98 -306 Q -112 -284 -120 -302 C -134 -292 -150 -308 -140 -326 L -24 -512 C -18 -522 -12 -532 0 -532 Z',
+        SNOW,
+        F('M 12 -540 L 170 -290 H 96 L 20 -440 Z', SHADY_SNOW),
+      ) +
+      [
+        [-112, -330],
+        [-84, -376],
+        [-56, -422],
+        [-28, -468],
+        [0, -500],
+        [28, -468],
+        [56, -422],
+        [84, -376],
+        [112, -330],
+      ]
+        .map(([gx, gy], i) => gum(gx, gy, i))
+        .join(''),
+  );
+};
+
+/** Presents in a heap. */
+export const presents = (x: number, y: number, s: number) =>
+  at(
+    x,
+    y,
+    s,
+    at(-26, -2, 1.25, GIFT('#6FB7DE', SNOW)) +
+      at(28, -2, 1.1, GIFT('#4E9B5C', C.gold)) +
+      at(2, 10, 1.3, GIFT('#D9504C', SNOW)),
+  );
+
+/** A sign at the North Pole. */
+export const northPole = (x: number, y: number, s: number) => {
+  const d = 'M 0 4 V -128';
+  return at(
+    x,
+    y,
+    s,
+    L(d, INK, 23) +
+      L(d, SNOW, 14) +
+      `<path d="${d}" fill="none" stroke="#D9504C" stroke-width="14" stroke-linecap="butt" stroke-dasharray="11 12"/>` +
+      P(circ(0, -136, 14), C.gold, F('M 2 -152 H 20 V -118 H -4 C 8 -126 10 -142 2 -152 Z', INK, 0.13), 3.8) +
+      P('M -46 -108 H 38 L 56 -86 L 38 -64 H -46 Z', '#B9774C', L('M -40 -74 H 36', dk('#B9774C', 0.25), 3)) +
+      P('M -50 -104 Q -48 -118 -34 -112 Q -18 -122 -2 -112 Q 16 -122 30 -112 Q 44 -114 42 -102 Z', SNOW, '', 3.6) +
+      `<text y="-76" x="-2" text-anchor="middle" font-size="25" font-weight="800" fill="${SNOW}">NORTH</text>` +
+      P('M -26 10 Q -14 -8 0 -6 Q 14 -8 26 10 Z', SNOW, '', 3.6),
+  );
+};

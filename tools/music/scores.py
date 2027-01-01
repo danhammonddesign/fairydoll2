@@ -287,6 +287,31 @@ def snow():
     ]
 
 
+def xmas():
+    tune, chords, *_ = game("xmas")
+    bars = tune.split("|")
+    jingle, again, deck = ("|".join(part) + " " for part in (bars[:8], bars[8:16], bars[16:]))
+    halves = chords.split()
+    one, two = " ".join(halves[:32]), " ".join(halves[32:])
+    return 152, 1.6, 0.28, [
+        ("celesta", 0.9, up(jingle, 12) + rest(96)),
+        ("glockenspiel", 0.3, rest(32) + up(again, 12) + rest(64)),
+        ("violins", 0.85, rest(32) + again + rest(64)),
+        ("flute", 0.8, rest(32) + up(again, 12) + rest(64)),
+        ("singingTrumpet", 0.62, rest(64) + deck),
+        ("glockenspiel", 0.34, rest(64) + up(deck, 12)),
+        ("horns", 0.32, comp(one, "1+2:2", "G3") + comp(two, "1+2:2", "G3")),
+        ("pluckedCellos", 0.75, comp(chords, "0 2", "G2")),
+        ("pluckedViolins", 0.4, comp(chords, "- 2+3", "G3")),
+        ("harp", 0.3, rest(64) + half(comp(two, "0 2 3 4", "G3"))),
+        ("sleighBells", 0.34, "x x:.5 x:.5"),
+        ("triangle", 0.2, "x:8"),
+        ("snare", 0.2, rest(64) + "x:.5 x:.25 x:.25 x " * 32),
+        ("bassDrum", 0.5, rest(64) + "x:4 " * 16),
+        ("bell", 0.22, "G4:32 | D5:32 | G4:32 | D5:32"),
+    ]
+
+
 def night():
     tune, chords, *_ = game("night")
     return 84, 1.4, 0.22, [
@@ -511,7 +536,7 @@ def moon():
 
 SCORES = {"castle": CASTLE, "cemetery": CEMETERY, "toybox": TOYBOX}
 for make in (
-    [plain, beach, forest, garden, sea, snow, night, rainbow, candy, bedroom, theatre]
+    [plain, beach, forest, garden, sea, snow, xmas, night, rainbow, candy, bedroom, theatre]
     + [city, japan, hongkong, egypt, village, park, hills, volcano, space, moon]
 ):
     speed, room, echo, parts = make()

@@ -96,6 +96,13 @@ import {
   giraffe,
   toyTrain,
   toyBlock,
+  santaFlying,
+  northernLights,
+  christmasTree,
+  candyCane,
+  gingerbread,
+  presents,
+  northPole,
 } from '../art/scenery';
 
 /**
@@ -361,6 +368,71 @@ export const SCENES: Scene[] = [
       falling(18, () => F(circ(0, 0, 5), '#FFFFFF'), 6.5, 40) +
       ground('#F4F7F8') +
       snowman(44, 664, 1.05),
+  },
+  {
+    id: 'xmas',
+    name: 'Christmas Land',
+    draw: () =>
+      sky('#2F3B73') +
+      northernLights([
+        [-60, '#7FE0B4', 7, 0],
+        [70, '#B08CE8', 9, 4],
+      ]) +
+      stars(
+        [
+          [200, 40],
+          [420, 30, 10, 0.8],
+          [240, -90, 0, 0.8],
+          [390, -110],
+          [20, -60],
+          [580, -80, 0, 0.8],
+          [-90, 40],
+          [-260, 130, 0, 0.8],
+          [-400, 30],
+          [740, 30],
+          [880, 110, 0, 0.8],
+          [1010, 20],
+        ],
+        '#FFF3C4',
+      ) +
+      // Santa flying past the moon.
+      F(circ(300, 20, 104), '#FFF3C4', 0.16) +
+      F(circ(300, 20, 80), '#FFF0BE') +
+      F(circ(272, -8, 13) + circ(330, 6, 9) + circ(318, 56, 15) + circ(262, 44, 8), '#F2DB97') +
+      drift(300, at(300, 34, 1, move('bob', santaFlying(0.52), 1.4, 0, '--h:9px')), 16, -700, 1300) +
+      wide(
+        F('M 0 470 Q 130 380 300 440 Q 470 380 600 470 V 620 H 0 Z', '#8FA6D6') +
+          pine(60, 0.9, '#557FA0') +
+          pine(160, 0.7, '#6690AE') +
+          pine(440, 0.72, '#6690AE') +
+          pine(540, 0.95, '#557FA0') +
+          F('M 0 540 Q 150 480 300 520 Q 450 480 600 540 V 620 H 0 Z', '#C3D3EE'),
+      ) +
+      gingerbread(70, 1.1) +
+      christmasTree(524, 1.05) +
+      // More of the village, for wider screens.
+      gingerbread(-420, 0.95, '#C98A5A', '#4E9B5C') +
+      christmasTree(-190, 0.9) +
+      gingerbread(830, 1, '#C98A5A', '#4E9B5C') +
+      christmasTree(1050, 0.95) +
+      falling(9, () => FLAKE('#FFFFFF', 2.8), 10) +
+      // Snow in threes, which is less to move.
+      falling(8, () => F(circ(0, 0, 5) + circ(74, 46, 4) + circ(-58, 88, 5.5), '#FFFFFF'), 7.5, 40) +
+      ground('#F1F5FC') +
+      F('M -1300 612 Q -900 636 -500 616 T 300 618 T 1100 616 T 1900 614 V 611 H -1300 Z', '#CBDAF0') +
+      // A little train going round with the toys.
+      L('M -1300 642 H 1900', '#8A5A3C', 5) +
+      L([...Array(56)].map((_, i) => `M ${-600 + i * 32} 634 v 15`).join(' '), '#8A5A3C', 6) +
+      drift(150, at(150, 642, 0.82, toyTrain), 17, -700, 1300) +
+      candyCane(6, 700, 1.05) +
+      candyCane(594, 700, 1.05, -1) +
+      presents(540, 744, 1) +
+      snowman(66, 758, 0.92) +
+      northPole(-130, 716, 1.15) +
+      presents(-260, 730, 1.1) +
+      snowman(760, 720, 1.15) +
+      candyCane(900, 712, 1.1, -1) +
+      candyCane(-360, 712, 1.1),
   },
   {
     id: 'night',

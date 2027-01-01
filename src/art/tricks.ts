@@ -518,7 +518,7 @@ const santa =
   P(circ(36, -72, 5.5), '#FFFDF6', '', 3);
 const SACK = 'M -62 -10 C -88 -50 -66 -92 -38 -86 C -10 -92 4 -46 -6 -10 Z';
 /** Santa, all his presents and two reindeer, flying to the right. */
-const SLEIGH = at(
+export const SLEIGH = at(
   -95,
   0,
   1,

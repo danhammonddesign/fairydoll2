@@ -206,6 +206,35 @@ export const TUNES: Record<string, Tune> = {
       { by: 'sleighBells', vol: 0.03, notes: 'x x:.5 x:.5 x' },
     ],
   },
+  /** Jingle Bells (James Pierpont, 1857), and then Deck the Halls (from Wales, and older still). */
+  xmas: {
+    speed: 152,
+    recorded: 128,
+    echo: 0.35,
+    level: 0.79,
+    parts: [
+      {
+        by: 'celesta',
+        vol: 0.2,
+        notes: `B4 B4 B4:2 | B4 B4 B4:2 | B4 D5 G4:1.5 A4:.5 | B4:4 | C5 C5 C5:1.5 C5:.5 | C5 B4 B4 B4:.5 B4:.5 | B4 A4 A4 B4 | A4:2 D5:2 |
+          B4 B4 B4:2 | B4 B4 B4:2 | B4 D5 G4:1.5 A4:.5 | B4:4 | C5 C5 C5:1.5 C5:.5 | C5 B4 B4 B4:.5 B4:.5 | D5 D5 C5 A4 | G4:4 |
+          D5:1.5 C5:.5 B4 A4 | G4 A4 B4 G4 | A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 | G4 F#4 G4:2 |
+          D5:1.5 C5:.5 B4 A4 | G4 A4 B4 G4 | A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 | G4 F#4 G4:2 |
+          A4:1.5 B4:.5 C5 A4 | B4:1.5 C5:.5 D5 A4 | B4:.5 C#5:.5 D5 E5:.5 F#5:.5 G5 | F#5 E5 D5:2 |
+          D5:1.5 C5:.5 B4 A4 | G4 A4 B4 G4 | E5:.5 E5:.5 E5:.5 E5:.5 D5:1.5 C5:.5 | B4 A4 G4:2`,
+      },
+      {
+        by: 'pizzicato',
+        vol: 0.22,
+        notes: comp(
+          'G G G G G G G G C C G G A7 A7 D D7 G G G G G G G G C C G G D7 D7 G G G G G G D7 G D7 G G G G G D7 G D7 G D D7 G D G A7 D D7 G G G G C G D7 G',
+          '0 1+2',
+          'G2',
+        ),
+      },
+      { by: 'sleighBells', vol: 0.045, notes: 'x x:.5 x:.5' },
+    ],
+  },
   /** Late, slow and jazzy. */
   night: {
     speed: 84,
