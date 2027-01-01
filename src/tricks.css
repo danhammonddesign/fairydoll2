@@ -281,6 +281,25 @@
 .alive .she-zapped {
   animation-name: zapped;
 }
+/* From foot to foot, in time with a tune. */
+@keyframes jig {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-12px) rotate(-3.5deg);
+  }
+  75% {
+    transform: translateY(-12px) rotate(3.5deg);
+  }
+}
+.alive .she-jig {
+  animation-name: jig;
+  animation-duration: var(--beat);
+  animation-iteration-count: infinite;
+}
 /* Round and round, faster and faster, then a wobbly stop, a gasp, and a guilty little shuffle. */
 @keyframes whoops {
   0%,
@@ -1009,6 +1028,22 @@
   animation: swish var(--t) ease-in-out both;
 }
 /* Twice round over her head, and then held high to wave them up. */
+@keyframes ring {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(-26deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(26deg) scale(1.1);
+  }
+}
+.it-ring .prop {
+  animation: ring calc(var(--beat) / 2) ease-in-out infinite;
+}
 /* Up high for the spin, and then it hangs its head. */
 @keyframes star-oops {
   0%,
@@ -1343,6 +1378,53 @@
   animation: bat-wings 0.22s ease-in-out infinite;
 }
 
+/* Santa: over the hills behind her, and then back again right in front. */
+@keyframes sleigh-far {
+  0% {
+    transform: translate(-900px, 330px) rotate(-14deg) scale(0.75);
+  }
+  50% {
+    transform: translate(300px, 84px) scale(0.85);
+  }
+  100% {
+    transform: translate(1500px, 300px) rotate(14deg) scale(0.75);
+  }
+}
+.sleigh-far {
+  animation: sleigh-far linear both;
+}
+@keyframes sleigh-near {
+  0% {
+    transform: translate(1700px, 420px) rotate(-10deg) scale(1.35);
+  }
+  50% {
+    transform: translate(300px, 610px) scale(1.35);
+  }
+  100% {
+    transform: translate(-1100px, 420px) rotate(10deg) scale(1.35);
+  }
+}
+.sleigh-near {
+  animation: sleigh-near linear both;
+}
+@keyframes gallop {
+  50% {
+    transform: translateY(-9px) rotate(-7deg);
+  }
+}
+.gallop {
+  animation: gallop 0.36s ease-in-out infinite;
+}
+@keyframes waving {
+  50% {
+    transform: rotate(-24deg);
+  }
+}
+.waving {
+  transform-origin: 30px -24px;
+  animation: waving 0.4s ease-in-out infinite;
+}
+
 /* Zombie hands: under the ground, out with a jolt, and back down in the end. */
 @keyframes rising {
   0% {
@@ -1461,7 +1543,12 @@
 }
 /* Up and away, down with a bounce, and there it stays until it is wanted again. */
 @keyframes bit-fling {
+  /* Nowhere to be seen until it is let go of. */
   0% {
+    transform: scale(0);
+    animation-timing-function: step-end;
+  }
+  0.1% {
     transform: none;
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
   }
@@ -1490,6 +1577,49 @@
   animation:
     bit-fling 1300ms both,
     bit-gone 200ms forwards;
+}
+/* Down by parachute, swinging, which is let go of once it has landed. */
+@keyframes bit-land {
+  0% {
+    transform: translateY(-640px) scale(0);
+  }
+  12% {
+    transform: translateY(-560px) rotate(12deg);
+  }
+  36% {
+    transform: translateY(-390px) rotate(-11deg);
+  }
+  60% {
+    transform: translateY(-210px) rotate(9deg);
+  }
+  84% {
+    transform: none;
+  }
+  90% {
+    transform: scale(1.12, 0.84);
+  }
+  100% {
+    transform: none;
+  }
+}
+.bit-land {
+  animation:
+    bit-land 1900ms linear both,
+    bit-gone 200ms forwards;
+}
+@keyframes chute {
+  0%,
+  82% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-6px) scale(1.35, 0.1);
+    opacity: 0;
+  }
+}
+.chute {
+  animation: chute 1900ms both;
 }
 @keyframes bit-say {
   0% {

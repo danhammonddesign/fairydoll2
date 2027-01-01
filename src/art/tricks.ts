@@ -4,6 +4,7 @@ import { BAUBLES } from './garments';
 import {
   BAUBLE,
   BAUBLE_COLORS,
+  GIFT,
   BAT,
   BOLT,
   FLAKE,
@@ -426,6 +427,20 @@ export const mummies = (spots: Spot[], ms: number, trim: string) =>
 
 // ------------------------------------------------------------ the tree dress
 
+/** Thrown from (x, y), `up` and over, to bounce on the `ground` and stay there until `back`. */
+const toss = (
+  art: string,
+  x: number,
+  y: number,
+  dx: number,
+  up: number,
+  ground: number,
+  spin: number,
+  wait: number,
+  back: number,
+) =>
+  `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><g class="bit-fling" style="--x:${dx.toFixed(0)}px;--y:${up.toFixed(0)}px;--g:${(ground - y).toFixed(0)}px;--spin:${spin}deg;animation-delay:${wait}ms,${back - 200}ms">${art}</g></g>`;
+
 /** Every ornament flung off as she spins, to bounce, and lie there until `back`, when it is on her again. */
 export const flungOff = (first: number, every: number, back: number) =>
   BAUBLES.map(([X, Y, color], i) => {
@@ -435,10 +450,8 @@ export const flungOff = (first: number, every: number, back: number) =>
     const way = i % 2 ? 1 : -1;
     const dx = way * (i % 5 === 4 ? 420 + i * 9 : 95 + scatter(i, 0.618) * 165);
     const ground = 664 + scatter(i, 0.381) * 72;
-    const style =
-      `--x:${dx.toFixed(0)}px;--y:${(-190 - scatter(i, 0.754) * 230).toFixed(0)}px;--g:${(ground - y).toFixed(0)}px;--spin:${way * 540}deg;` +
-      `animation-delay:${first + i * every}ms,${back - 200}ms`;
-    return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><g class="bit-fling" style="${style}">${at(0, 0, 1.35, BAUBLE(BAUBLE_COLORS[color]))}</g></g>`;
+    const art = at(0, 0, 1.35, BAUBLE(BAUBLE_COLORS[color]));
+    return toss(art, x, y, dx, -190 - scatter(i, 0.754) * 230, ground, way * 540, first + i * every, back);
   }).join('') +
   // And some straight at whoever is watching.
   many(4, (i) =>
@@ -466,3 +479,106 @@ export const says = (words: string, x: number, y: number, wait: number, ms: numb
   `<text y="17" text-anchor="middle" font-size="54" font-weight="800" fill="${INK}">${words}</text></g></g>`;
 /** A drop of worry. */
 export const DROP = P('M 0 -12 C 8 -2 9 3 6 8 C 3 12 -3 12 -6 8 C -9 3 -8 -2 0 -12 Z', '#9AD4EE', '', 2.6);
+
+// ---------------------------------------------------------------- the sleigh
+
+const FUR = '#B98258';
+const ANTLERS = 'M 40 -48 C 34 -58 36 -68 42 -76 M 37 -60 L 26 -68 M 46 -50 C 44 -60 50 -68 57 -72 M 48 -62 L 44 -72';
+const LEGS = 'M -28 8 L -48 22 L -44 36 M -20 12 L -32 34 M 24 8 L 46 14 L 44 30 M 16 12 L 34 30';
+/** One galloping reindeer. */
+const reindeer = (nose: string) =>
+  L(LEGS, INK, 14) +
+  L(LEGS, dk(FUR, 0.15), 6.5) +
+  P('M -34 -8 C -46 -20 -54 -8 -48 0 C -44 6 -38 4 -34 2 Z', '#F3E3CF', '', 3.4) +
+  L(ANTLERS, INK, 11) +
+  L(ANTLERS, '#E9CFA4', 4.6) +
+  P(
+    'M -36 -6 C -34 -20 4 -20 14 -14 C 18 -28 24 -40 36 -46 C 46 -52 58 -46 66 -36 C 74 -32 72 -20 62 -20 C 54 -18 48 -18 42 -16 C 38 -4 36 12 24 16 C 4 20 -22 18 -32 14 C -38 8 -38 0 -36 -6 Z',
+    FUR,
+    F('M -44 8 Q 0 16 34 4 V 30 H -44 Z', dk(FUR, 0.18)) + L('M 18 -24 L 42 -10', '#D0433F', 8),
+    3.8,
+  ) +
+  P('M 34 -46 C 24 -56 16 -50 18 -42 C 24 -36 32 -38 36 -42 Z', FUR, '', 3.4) +
+  F(circ(52, -37, 3), INK) +
+  P(circ(69, -31, 5.5), nose, '', 3);
+const santa =
+  P('M -8 4 C -12 -44 40 -44 38 4 Z', '#D0433F', F('M 8 -40 H 20 V 10 H 8 Z', '#FFFDF6'), 3.8) +
+  `<g class="waving">${L('M 30 -24 L 52 -48', INK, 19)}${L('M 30 -24 L 52 -48', '#D0433F', 11)}${P(circ(55, -52, 7), '#FFFDF6', '', 3.4)}</g>` +
+  P(circ(15, -50, 17), '#FBCDB4', '', 3.8) +
+  P(
+    'M -4 -52 C -8 -28 4 -18 16 -18 C 30 -18 38 -32 33 -52 C 28 -44 22 -44 16 -46 C 8 -44 2 -46 -4 -52 Z',
+    '#FFFDF6',
+    '',
+    3.6,
+  ) +
+  F(circ(10, -54, 2.2) + circ(23, -54, 2.2), INK) +
+  F(circ(17, -47, 3.4), '#EF8E8A') +
+  P('M -4 -60 C 0 -84 24 -86 34 -72 C 24 -76 20 -72 32 -60 Z', '#D0433F', '', 3.6) +
+  P('M -7 -64 Q 14 -70 36 -64 V -56 Q 14 -62 -7 -56 Z', '#FFFDF6', '', 3.4) +
+  P(circ(36, -72, 5.5), '#FFFDF6', '', 3);
+const SACK = 'M -62 -10 C -88 -50 -66 -92 -38 -86 C -10 -92 4 -46 -6 -10 Z';
+/** Santa, all his presents and two reindeer, flying to the right. */
+const SLEIGH = at(
+  -95,
+  0,
+  1,
+  L('M -72 44 H 46 C 68 44 76 30 68 20 M -44 22 V 44 M 22 22 V 44', INK, 12) +
+    L('M -72 44 H 46 C 68 44 76 30 68 20 M -44 22 V 44 M 22 22 V 44', C.gold, 5) +
+    at(-58, -58, 0.95, GIFT('#6FB7DE', '#FFFDF6'), -18) +
+    at(-22, -62, 0.95, GIFT('#F58BB0', C.gold), 14) +
+    P(SACK, '#9C6B4C', F('M -24 -90 H 10 V 0 H -18 C -10 -30 -12 -60 -24 -90 Z', INK, 0.14), 3.8) +
+    santa +
+    P(
+      'M -60 -34 C -52 -8 -20 -8 0 -8 C 20 -8 36 -14 42 -40 C 46 -54 66 -50 62 -36 C 58 0 40 24 0 26 H -40 C -66 24 -76 -6 -82 -40 C -84 -52 -64 -48 -60 -34 Z',
+      '#4E9B5C',
+      F('M -80 8 Q 0 18 70 0 V 40 H -80 Z', dk('#4E9B5C', 0.2)) +
+        L('M -70 -36 C -62 2 -30 4 0 4 C 28 4 46 -6 52 -38', C.gold, 5),
+      3.8,
+    ) +
+    L('M 44 -18 Q 110 -4 262 -22', INK, 3.6) +
+    `<g transform="translate(140 -8)"><g class="gallop">${reindeer('#5A4038')}</g></g>` +
+    `<g transform="translate(244 -8)"><g class="gallop" style="animation-delay:-180ms">${reindeer('#E4524E')}</g></g>`,
+);
+/** Past her once: far away behind her, or close by in front and the other way. */
+export const sleigh = (way: 'far' | 'near', wait: number, ms: number) =>
+  `<g class="sleigh-${way}" style="animation-delay:${wait}ms;animation-duration:${ms}ms">${
+    way === 'far' ? SLEIGH : `<g transform="scale(-1 1)">${SLEIGH}</g>`
+  }</g>`;
+
+const WRAPPING: [string, string][] = [
+  ['#E4524E', C.gold],
+  ['#6FB7DE', '#FFFDF6'],
+  ['#4E9B5C', '#E4524E'],
+  ['#F58BB0', '#FFFDF6'],
+  ['#B48AD0', C.gold],
+];
+const gift = (i: number) => GIFT(...pick(WRAPPING, i));
+const CHUTE = (c: string) =>
+  L('M -40 -92 L -14 -42 M 40 -92 L 14 -42 M 0 -88 V -46', INK, 2.6) +
+  P(
+    'M -44 -90 C -44 -144 44 -144 44 -90 Q 30 -100 15 -90 Q 0 -100 -15 -90 Q -30 -100 -44 -90 Z',
+    c,
+    F('M -15 -84 C -18 -110 -12 -126 0 -134 C 12 -126 18 -110 15 -84 Z', '#FFFDF6'),
+    3.4,
+  );
+/** Presents under parachutes, each landing at [x, y] to wait there until `back`. */
+export const airmail = (spots: [x: number, y: number, wait: number][], back: number) =>
+  spots
+    .map(([x, y, wait], i) => {
+      const fall = `animation-delay:${wait}ms`;
+      return (
+        `<g transform="translate(${x} ${y})"><g class="bit-land" style="animation-delay:${wait}ms,${back - 200}ms">` +
+        at(0, 0, 1.25, `<g class="chute" style="${fall}">${CHUTE(pick(WRAPPING, i)[0])}</g>` + gift(i)) +
+        '</g></g>'
+      );
+    })
+    .join('');
+/** Presents thrown out on the way past, each landing at [x, y]. */
+export const thrown = (spots: [x: number, y: number, wait: number][], back: number) =>
+  spots
+    .map(([x, y, wait], i) => {
+      const art = at(0, 0, 1.25, gift(i + 3));
+      // Right way up when it lands.
+      return toss(art, x + 90, 560, -90, -130, y, -360, wait, back);
+    })
+    .join('');

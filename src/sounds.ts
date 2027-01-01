@@ -40,7 +40,7 @@ const VOLUME = 0.16;
 
 /** One voice of a trick's sound. Pitches slide from the first to the second. `hiss` is noise at that pitch. */
 type Voice = [wave: OscillatorType | 'hiss', from: number, to: number, start: number, length: number, loud?: number];
-const again = (times: number[], one: (at: number, i: number) => Voice[]) => times.flatMap(one);
+const again = <T = number>(times: T[], one: (at: T, i: number) => Voice[]) => times.flatMap(one);
 const every = (gap: number, n: number, start = 0) => Array.from({ length: n }, (_, i) => start + i * gap);
 
 const TRICK_SOUNDS = {
@@ -164,6 +164,52 @@ const TRICK_SOUNDS = {
     // Sand falling off each of them.
     ...again([0.95, 1.15, 1.2, 1.4, 1.6, 2], (at) => [['hiss', 3400, 1200, at, 0.3, 0.6]] as Voice[]),
     ['hiss', 2600, 500, 4.1, 0.7, 0.9],
+  ],
+  sleigh: [
+    // Her bell, then a tune everybody knows, with harness bells all the way through.
+    ...again(
+      [0.05, 0.4],
+      (at) =>
+        [
+          ['sine', 1568, 0, at, 0.5, 0.6],
+          ['sine', 3951, 0, at, 0.3, 0.25],
+        ] as Voice[],
+    ),
+    ...again(every(0.7, 25, 0.175), (at, i) => [['hiss', 7800, 8200, at, 0.07, i % 2 ? 0.25 : 0.5]] as Voice[]),
+    ...again(
+      [
+        [0, 4],
+        [1, 4],
+        [2, 4],
+        [4, 4],
+        [5, 4],
+        [6, 4],
+        [8, 4],
+        [9, 7],
+        [10, 0],
+        [11.5, 2],
+        [12, 4],
+      ],
+      ([beat, note]) =>
+        [
+          ['triangle', 523.25 * 2 ** (note / 12), 0, 0.8 + beat * 0.175, beat === 12 ? 0.8 : 0.32, 0.6],
+          ['sine', 1046.5 * 2 ** (note / 12), 0, 0.8 + beat * 0.175, 0.3, 0.25],
+        ] as Voice[],
+    ),
+    // Ho, ho, ho!
+    ...again(
+      [3.55, 3.85, 4.15],
+      (at) =>
+        [
+          ['sawtooth', 165, 118, at, 0.22, 0.35],
+          ['triangle', 330, 236, at, 0.22, 0.7],
+          ['hiss', 500, 300, at, 0.1, 0.5],
+        ] as Voice[],
+    ),
+    ...again(
+      every(4.9, 5, 0.06),
+      (at, i) => [['sine', 1046.5 * 1.1225 ** [0, 2, 4, 7, 12][i], 0, at, 0.3, 0.35]] as Voice[],
+    ),
   ],
   oops: [
     // Round and round...

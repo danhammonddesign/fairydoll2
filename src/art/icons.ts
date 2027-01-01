@@ -8,6 +8,7 @@ import {
   POMPOM,
   blossom,
   LITTLE_TREE,
+  MRS_CLAUS,
   NUTCRACKER,
   GECKO,
   rosettes,
@@ -317,6 +318,7 @@ export const THEME_ICONS: Record<string, string> = {
   kimono: at(50, 54, 2.25, blossom()),
   nutcracker: at(50, 51, 1.12, NUTCRACKER()),
   lizard: at(48, 52, 1.7, GECKO('#7CC36A')),
+  claus: at(50, 54, 1.75, MRS_CLAUS),
   tree: at(50, 53, 2.05, LITTLE_TREE('#4E9B5C')),
   leopard:
     P(circ(22, 26, 14) + circ(78, 26, 14), '#DDE4EE', F(circ(23, 28, 6.5) + circ(77, 28, 6.5), '#F2B8C6'), 5) +

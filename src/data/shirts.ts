@@ -580,6 +580,21 @@ export const SHIRTS: Item[] = [
       at(300, 442, 1.15, LITTLE_TREE('#4E9B5C')) +
       collar('#FFFDF6'),
   },
+
+  {
+    id: 'claus',
+    name: 'Cozy Coat',
+    theme: 'claus',
+    color: '#D0433F',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#FFFDF6') +
+      loose(color, F('M 289 370 H 311 V 500 H 289 Z', '#FFFDF6') + L('M 289 380 V 490 M 311 380 V 490', INK, 3.6), {
+        band: '#FFFDF6',
+      }) +
+      P(circ(300, 424, 5) + circ(300, 443, 5), C.gold, '', 3) +
+      fur('#FFFDF6'),
+  },
   {
     id: 'dogbone',
     name: 'Bone Tee',

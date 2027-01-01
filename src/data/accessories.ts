@@ -1,6 +1,7 @@
 import { C, INK, RAINBOW, bandsFor, dk, lt, against } from '../art/palette';
 import { F, L, P, at, both, circ, spread } from '../art/ink';
 import {
+  HANDBELL,
   rosettes,
   FAN,
   blossom,
@@ -1048,6 +1049,24 @@ export const ACCESSORIES: Item[] = [
               F(circ(-17, 6, 4) + circ(17, 6, 4), '#F2937E'),
           ),
         22,
+      ),
+  },
+
+  {
+    id: 'claus',
+    name: 'Sleigh Bell',
+    theme: 'claus',
+    frame: '326 412 142 140',
+    color: '#F2B53F',
+    // Upside down in her fist, as bells are when they aren't being rung.
+    front: (ctx) =>
+      held(
+        ctx,
+        L('M 0 24 V -22', INK, 16) +
+          L('M 0 24 V -22', '#9A6B4A', 7.5) +
+          at(0, -76, 1.12, HANDBELL(ctx.color), 180) +
+          at(0, -20, 0.62, bow('#D0433F')),
+        20,
       ),
   },
   ...PRINCESSES.map((p): Item => {

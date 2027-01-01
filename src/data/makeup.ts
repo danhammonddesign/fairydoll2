@@ -563,6 +563,27 @@ export const MAKEUP: Item[] = [
         P(circ(300, 306, 7.5), '#E4524E', F(circ(297.5, 303.5, 2.4), '#FFFFFF'), 3),
     }),
   },
+
+  {
+    id: 'claus',
+    name: 'Rosy Glasses',
+    theme: 'claus',
+    frame: '162 208 276 180',
+    color: C.gold,
+    face: (color) => ({
+      lip: '#D0433F',
+      blush: '#E4524E',
+      over:
+        both(
+          F(circ(236, 290, 51), '#FFFFFF', 0.1) +
+            L(circ(236, 290, 51), INK, 12) +
+            L(circ(236, 290, 51), color, 5.5) +
+            L('M 204 268 C 208 260 214 254 222 250', '#FFFFFF', 4.5),
+        ) +
+        L('M 287 288 Q 300 278 313 288', INK, 12) +
+        L('M 287 288 Q 300 278 313 288', color, 5.5),
+    }),
+  },
   ...PRINCESSES.map((p): Item => {
     const { own, deep, lip, cheeks } = PAINTED[p.id];
     return {

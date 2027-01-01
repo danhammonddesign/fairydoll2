@@ -382,3 +382,39 @@ export const LITTLE_TREE = (c: string) =>
   F(circ(-4, 1, 2.4) + circ(8, 11, 2.4), '#E4524E') +
   F(circ(4, -5, 2.2) + circ(-8, 11, 2.4), C.gold) +
   at(0, -21, 0.62, P(STAR(10), C.gold, '', 3.6));
+
+const HOLLY_LEAF = 'M -2 -4 C -18 -22 -38 -16 -50 -28 C -50 -14 -60 -8 -56 4 C -42 0 -34 12 -2 0 Z';
+/** Two leaves and three berries. */
+export const HOLLY = (c = '#4E9B5C') =>
+  pair(P(HOLLY_LEAF, c, L('M -6 -3 L -44 -10', dk(c, 0.35), 3), 3.8)) +
+  P(circ(-10, 4, 8.5) + circ(9, 5, 8.5), '#E4524E', '', 3.4) +
+  P(circ(0, -11, 8.5), '#E4524E', '', 3.4);
+/** A present, sitting on 0. */
+export const GIFT = (c: string, ribbon: string) =>
+  P(
+    'M -19 -28 H 19 V 0 H -19 Z',
+    c,
+    F('M -5 -30 H 5 V 2 H -5 Z', ribbon) + F('M 10 -30 H 24 V 2 H 10 Z', INK, 0.13),
+    3,
+  ) +
+  P('M -23 -37 H 23 V -26 H -23 Z', lt(c, 0.15), F('M -5 -40 H 5 V -24 H -5 Z', ribbon), 3) +
+  pair(P('M 0 -38 C -6 -54 -22 -54 -19 -43 C -17 -37 -8 -37 0 -38 Z', ribbon, '', 3));
+/** A brass handbell with a bow, to ring. */
+export const HANDBELL = (c: string) =>
+  P(circ(4, 9, 7), dk(c, 0.3), '', 3.4) +
+  P(
+    'M -11 -48 C -14 -62 14 -62 11 -48 C 24 -42 24 -16 34 -2 Q 0 14 -34 -2 C -24 -16 -24 -42 -11 -48 Z',
+    c,
+    F('M 6 -64 H 44 V 14 H 10 C 20 -10 18 -40 6 -64 Z', dk(c, 0.15)) +
+      L('M -34 -12 Q 0 2 34 -12', dk(c, 0.3), 3.4) +
+      L('M -15 -38 C -18 -30 -19 -24 -20 -18', '#FFFDF6', 4.5),
+    4,
+  );
+/** Mrs. Claus herself. */
+export const MRS_CLAUS =
+  P(circ(0, -17, 8), '#F4F0F2', '', 2.6) +
+  P('M -19 12 C -26 -2 -20 -16 0 -16 C 20 -16 26 -2 19 12 Z', '#F4F0F2', '', 2.6) +
+  P('M -14 0 C -6 -2 -2 -5 0 -8 C 2 -5 6 -2 14 0 C 15 11 9 17 0 17 C -9 17 -15 11 -14 0 Z', '#FBD5BE', '', 2.6) +
+  pair(P(circ(-6.5, 4, 5), '#FFFFFF', F(circ(-6.5, 4, 2.2), INK), 2)) +
+  L('M -3 11.5 Q 0 14 3 11.5', '#C8453F', 2.2) +
+  at(0, -12, 0.3, HOLLY());

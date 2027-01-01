@@ -19,6 +19,8 @@ import {
   BAT,
   SMILE,
   FLAKE,
+  HOLLY,
+  JINGLE,
   FLAME,
   WAVE,
   FLOWER,
@@ -1096,17 +1098,37 @@ export const HATS: Item[] = [
         '#FFFDF6',
         L('M 150 232 Q 300 188 450 232', '#DDD3CC', 12),
       ) +
-      // A sprig of holly.
-      both(
-        P(
-          'M 298 196 C 282 178 262 184 250 172 C 250 186 240 192 244 204 C 258 200 266 212 298 200 Z',
-          '#4E9B5C',
-          L('M 294 197 L 256 190', '#2F6B3E', 3),
-          3.8,
+      at(300, 200, 1, HOLLY()),
+  },
+
+  {
+    id: 'claus',
+    name: 'Holly Bonnet',
+    theme: 'claus',
+    frame: '136 50 328 166',
+    color: '#D0433F',
+    fit: 'crown',
+    hair: { style: 'messyBun', color: '#F4F0F2' },
+    draw: ({ color }) =>
+      // A lacy frill standing up behind a velvet band.
+      P(
+        'M 158 190 q -18 -8 -10 -24 q -8 -18 10 -25 q -2 -19 17 -23 q 4 -18 23 -18 q 9 -15 26 -11 q 12 -14 28 -7 q 12 -11 24 -6 q 12 -7 24 0 q 12 -5 24 6 q 16 -7 28 7 q 17 -4 26 11 q 19 0 23 18 q 19 4 17 23 q 18 7 10 25 q 8 16 -10 24 C 426 142 374 114 300 114 C 226 114 174 142 158 190 Z',
+        '#FFFDF6',
+        both(
+          F(
+            circ(164, 158, 5) + circ(178, 134, 5) + circ(200, 117, 5) + circ(226, 105, 5) + circ(254, 98, 5),
+            '#E6DAD6',
+          ),
         ),
       ) +
-      P(circ(290, 204, 8.5) + circ(309, 205, 8.5), '#E4524E', '', 3.4) +
-      P(circ(300, 189, 8.5), '#E4524E', '', 3.4),
+      P(
+        'M 160 192 C 172 140 226 112 300 112 C 374 112 428 140 440 192 L 424 202 C 404 160 362 142 300 142 C 238 142 196 160 176 202 Z',
+        color,
+        F('M 172 206 C 196 152 240 132 300 132 C 360 132 404 152 428 206 V 220 H 172 Z', dk(color, 0.2)),
+      ) +
+      both(P(circ(196, 154, 6) + circ(232, 134, 6), C.gold, '', 3.2)) +
+      at(300, 122, 0.95, HOLLY()) +
+      at(300, 144, 1.15, JINGLE()),
   },
   {
     id: 'crown-pinkP',

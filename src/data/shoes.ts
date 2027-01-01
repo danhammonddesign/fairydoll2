@@ -334,6 +334,14 @@ export const SHOES: Item[] = [
     color: '#D9504C',
     draw: ({ color }) => platform(color, { sole: '#FFFDF6', strap: '#4E9B5C', badge: JINGLE() }),
   },
+
+  {
+    id: 'claus',
+    name: 'Cozy Boots',
+    theme: 'claus',
+    color: '#4A4048',
+    draw: ({ color }) => stomper(color, { strap: '#FFFDF6', sole: '#D0433F' }),
+  },
   {
     id: 'heels-pinkP',
     name: 'Pink Shoes',

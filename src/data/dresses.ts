@@ -855,6 +855,37 @@ export const DRESSES: Item[] = [
     legs: () => ['#FFFDF6', '#D9504C'],
     draw: ({ color, skin }) => drape(treeDress(color)) + overS(skin, lt(color, 0.12), '#FFFDF6') + fur('#FFFDF6'),
   },
+
+  {
+    id: 'claus',
+    name: 'Claus Dress',
+    theme: 'claus',
+    color: '#D0433F',
+    hand: 'overLong',
+    legs: () => ['#FFFDF6'],
+    draw: ({ color, skin }) =>
+      gown(skin, color, {
+        hem: 'round',
+        long: true,
+        sash: '#3A3440',
+        sleeve: color,
+        trim: '#FFFDF6',
+        seams: true,
+        inside:
+          F('M 160 492 Q 300 532 440 492 V 560 H 160 Z', '#FFFDF6') +
+          L('M 160 490 Q 300 530 440 490', INK, 4) +
+          // Her baking apron, with a heart on the pocket.
+          P(
+            'M 272 412 H 328 C 336 440 346 462 352 482 q -8 12 -17 3 q -9 11 -18 2 q -8 10 -17 1 q -9 9 -17 -1 q -9 9 -18 -2 q -9 9 -17 -3 C 254 462 264 440 272 412 Z',
+            '#FFFDF6',
+            F('M 322 400 H 360 V 500 H 338 C 336 460 330 430 322 400 Z', INK, 0.09),
+          ) +
+          P('M 284 444 H 316 V 462 Q 300 474 284 462 Z', '#F8DAD6', '', 3) +
+          at(300, 456, 0.62, F(HEART, '#D0433F')),
+      }) +
+      P('M 288 403 H 312 V 426 H 288 Z', C.gold, F('M 295 410 H 305 V 419 H 295 Z', '#3A3440'), 3.6) +
+      fur('#FFFDF6'),
+  },
   {
     id: 'gown-pinkP',
     name: 'Pink Gown',

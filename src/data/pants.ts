@@ -588,6 +588,26 @@ export const PANTS: Item[] = [
     legs: (color) => ['#FFFDF6', color],
     draw: ({ color }) => snug('#FFFDF6', '', color) + band('#4E9B5C', at(300, 463, 0.95, JINGLE())),
   },
+
+  {
+    id: 'claus',
+    name: 'Apron Skirt',
+    theme: 'claus',
+    color: '#D0433F',
+    draw: ({ color }) =>
+      skirt(
+        'round',
+        color,
+        F('M 180 498 Q 300 528 420 498 V 560 H 180 Z', '#FFFDF6') +
+          L('M 180 496 Q 300 526 420 496', INK, 3.6) +
+          P(
+            'M 276 440 H 324 C 330 464 338 478 342 490 q -7 9 -14 2 q -7 9 -14 1 q -7 8 -14 0 q -7 8 -14 0 q -7 8 -14 -1 q -7 7 -14 -2 C 262 478 270 464 276 440 Z',
+            '#FFFDF6',
+          ) +
+          at(300, 480, 0.55, F(HEART, '#D0433F')),
+      ) +
+      band('#3A3440', P('M 288 449 H 312 V 471 H 288 Z', C.gold, F('M 295 456 H 305 V 464 H 295 Z', '#3A3440'), 3.6)),
+  },
   {
     id: 'jesterskirt',
     name: 'Jester Skirt',

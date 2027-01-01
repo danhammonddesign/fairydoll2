@@ -2,6 +2,9 @@ import { against, bandsFor, C, RAINBOW, lt } from '../art/palette';
 import { P, circ } from '../art/ink';
 import { ANKH, BONE_EDGE, GECKO, IVY, PAW, PLANET, SKULL, STAR, STITCH, blossom, bone } from '../art/motifs';
 import {
+  airmail,
+  sleigh,
+  thrown,
   BANDS,
   BATS,
   BOLTS,
@@ -183,6 +186,42 @@ export const TRICKS: Record<string, Trick> = {
       )
       .join(''),
   })),
+  claus: {
+    ms: 5600,
+    she: 'jig',
+    it: 'ring',
+    beat: 700,
+    up: true,
+    sound: 'sleigh',
+    fx: () => ({
+      behind: sleigh('far', 500, 2100),
+      front:
+        rain(FLAKES, 22, { ms: 2600, over: 2700 }) +
+        airmail(
+          [
+            [66, 690, 1250],
+            [534, 684, 1700],
+            [146, 742, 1400],
+            [462, 744, 1600],
+            [-110, 700, 1100],
+            [710, 700, 1850],
+          ],
+          5100,
+        ) +
+        sleigh('near', 2900, 1700) +
+        thrown(
+          [
+            [376, 690, 3560],
+            [300, 752, 3660],
+            [226, 690, 3760],
+          ],
+          5100,
+        ) +
+        [66, 226, 376, 534]
+          .map((x) => burst([SHINE, P(STAR(8), C.gold, '', 2.4)], x, 660, 80, { n: 7, wait: 4900, ms: 700 }))
+          .join(''),
+    }),
+  },
   tree: {
     ms: 5000,
     she: 'whoops',
