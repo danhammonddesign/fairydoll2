@@ -19,6 +19,7 @@ import {
   SHELL,
   SKULL,
   FLAKE,
+  JINGLE,
   FLAME,
   FLOWER,
 } from '../art/motifs';
@@ -324,6 +325,14 @@ export const SHOES: Item[] = [
           [238, 588, 150, 1.2],
         ]),
       ),
+  },
+
+  {
+    id: 'tree',
+    name: 'Jingle Boots',
+    theme: 'tree',
+    color: '#D9504C',
+    draw: ({ color }) => platform(color, { sole: '#FFFDF6', strap: '#4E9B5C', badge: JINGLE() }),
   },
   {
     id: 'heels-pinkP',

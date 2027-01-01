@@ -1,6 +1,21 @@
 import { C, INK, RAINBOW, dk, lt } from './palette';
 import { F, L, P, at, circ } from './ink';
-import { BAT, BOLT, FLAKE, FLAME, HEART, MOON, SMILE, PATCH, STAR, STITCH, checks } from './motifs';
+import { BAUBLES } from './garments';
+import {
+  BAUBLE,
+  BAUBLE_COLORS,
+  BAT,
+  BOLT,
+  FLAKE,
+  FLAME,
+  HEART,
+  MOON,
+  SMILE,
+  PATCH,
+  STAR,
+  STITCH,
+  checks,
+} from './motifs';
 
 // What flies, falls and bursts out when she does a trick; see data/tricks.ts. All of
 // it is placed on the stage, where her soles are at y 641 and her mouth at (300, 424).
@@ -408,3 +423,46 @@ const mummy = (i: number, trim: string) =>
 
 export const mummies = (spots: Spot[], ms: number, trim: string) =>
   outOfTheGround(spots, ms, '#E2BC7A', (i) => mummy(i, trim));
+
+// ------------------------------------------------------------ the tree dress
+
+/** Every ornament flung off as she spins, to bounce, and lie there until `back`, when it is on her again. */
+export const flungOff = (first: number, every: number, back: number) =>
+  BAUBLES.map(([X, Y, color], i) => {
+    const x = 300 + (X - 300) * 0.84;
+    const y = 460 + (Y - 372) * 0.86;
+    // One for this side, one for that; and every so often one that goes a long way.
+    const way = i % 2 ? 1 : -1;
+    const dx = way * (i % 5 === 4 ? 420 + i * 9 : 95 + scatter(i, 0.618) * 165);
+    const ground = 664 + scatter(i, 0.381) * 72;
+    const style =
+      `--x:${dx.toFixed(0)}px;--y:${(-190 - scatter(i, 0.754) * 230).toFixed(0)}px;--g:${(ground - y).toFixed(0)}px;--spin:${way * 540}deg;` +
+      `animation-delay:${first + i * every}ms,${back - 200}ms`;
+    return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><g class="bit-fling" style="${style}">${at(0, 0, 1.35, BAUBLE(BAUBLE_COLORS[color]))}</g></g>`;
+  }).join('') +
+  // And some straight at whoever is watching.
+  many(4, (i) =>
+    bit('drift', at(0, 0, 1, BAUBLE(BAUBLE_COLORS[i])), {
+      x: 300,
+      y: 540,
+      dx: (i % 2 ? 1 : -1) * (430 - i * 40),
+      dy: [-330, -200, 60, 130][i],
+      size: 5.5,
+      spin: i % 2 ? 260 : -260,
+      wait: first + 200 + i * 330,
+      ms: 800,
+    }),
+  );
+
+/** What she says, from `wait` for `ms`. The tail points at her mouth. */
+export const says = (words: string, x: number, y: number, wait: number, ms: number) =>
+  `<g transform="translate(${x} ${y})"><g class="bit-say" style="animation-delay:${wait}ms;animation-duration:${ms}ms">` +
+  P(
+    'M -72 44 C -112 34 -118 -36 -72 -48 C -36 -60 36 -60 72 -48 C 118 -36 116 34 72 44 C 40 52 4 54 -26 51 L -78 92 L -62 46 Z',
+    '#FFFFFF',
+    '',
+    5,
+  ) +
+  `<text y="17" text-anchor="middle" font-size="54" font-weight="800" fill="${INK}">${words}</text></g></g>`;
+/** A drop of worry. */
+export const DROP = P('M 0 -12 C 8 -2 9 3 6 8 C 3 12 -3 12 -6 8 C -9 3 -8 -2 0 -12 Z', '#9AD4EE', '', 2.6);

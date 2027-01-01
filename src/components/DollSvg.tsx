@@ -17,7 +17,7 @@ import {
   vest,
 } from '../art/body';
 import { eyes } from '../art/eyes';
-import { arms, cheer } from '../art/garments';
+import { arms, cheer, hushed } from '../art/garments';
 import { both, limb } from '../art/ink';
 import { HAIR_STYLES, locks, tuck, type HairStyle } from '../art/hair';
 import { dollOf, findItem, paintOf } from '../data';
@@ -41,7 +41,7 @@ const bareArms = (skin: string) => arms(['bare', skin], limb('M 252 396 C 230 42
 type Fx = Partial<Record<'behind' | 'under' | 'over' | 'front', string>>;
 
 /** The whole doll as a stack of drawings, back to front. */
-function layers(outfit: Outfit, happy: boolean, handsUp: boolean, fx: Fx = {}): string[] {
+function layers(outfit: Outfit, happy: boolean, handsUp: boolean, fx: Fx = {}, oops = false): string[] {
   const doll = dollOf(outfit);
   const { skin, hair, naturalHair: own } = doll;
   const style: HairStyle = HAIR_STYLES[doll.hairStyle];
@@ -81,15 +81,17 @@ function layers(outfit: Outfit, happy: boolean, handsUp: boolean, fx: Fx = {}): 
       art('pants') +
       art('shirt');
 
+  const faceOf = (happy: boolean) =>
+    face(skin, eyes(doll.eye, doll.eyeStyle), !!style.open, {
+      freckles: doll.freckles,
+      ...doll.look,
+      ...makeup,
+      happy,
+    });
   const head = [
     HEAD(
       ears(skin) +
-        face(skin, eyes(doll.eye, doll.eyeStyle), !!style.open, {
-          freckles: doll.freckles,
-          ...doll.look,
-          ...makeup,
-          happy,
-        }),
+        (oops ? `<g class="before">${faceOf(happy)}</g><g class="after">${faceOf(false)}</g>` : faceOf(happy)),
     ),
     HEAD(
       tuck(style.front(hair, skin, own, hat?.fit), hat?.fit) +
@@ -113,7 +115,11 @@ function layers(outfit: Outfit, happy: boolean, handsUp: boolean, fx: Fx = {}): 
     ),
     // Her big head hides her shoulders, but not hands thrown in the air.
     ...(handsUp
-      ? [BODY(neck(skin)), ...head, BODY(cheer(clothes) + extra('draw', 'its'))]
+      ? [
+          BODY(neck(skin)),
+          ...head,
+          BODY(cheer(clothes) + extra('draw', 'its') + (oops ? `<g class="after">${hushed(clothes)}</g>` : '')),
+        ]
       : [BODY(neck(skin) + clothes + extra('draw', 'its')), ...head]),
     BODY(extra('front', 'front')),
     fx.over ? `<g class="fx">${fx.over}</g>` : '',
@@ -125,7 +131,10 @@ export const DollSvg = memo(function DollSvg({ outfit, viewBox = STAGE, classNam
     () => trick?.fx?.(paintOf(outfit, 'accessory') ?? findItem('accessory', outfit.accessory)!.color),
     [outfit, trick],
   );
-  const drawing = useMemo(() => layers(outfit, happy || !!trick, happy || !!trick?.up, fx), [outfit, happy, trick, fx]);
+  const drawing = useMemo(
+    () => layers(outfit, happy || !!trick, happy || !!trick?.up, fx, trick?.oops),
+    [outfit, happy, trick, fx],
+  );
   const timing = trick && ({ '--t': `${trick.ms}ms`, '--beat': `${trick.beat ?? trick.ms}ms` } as CSSProperties);
   return (
     <svg

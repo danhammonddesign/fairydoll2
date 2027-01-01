@@ -22,6 +22,7 @@ import {
   ANKH,
   BAT,
   FLAKE,
+  LITTLE_TREE,
   PLANET,
   SMILE,
   STAR,
@@ -557,6 +558,27 @@ export const SHIRTS: Item[] = [
         { band: '#8CC4E4' },
       ) +
       fur('#FFFDF6'),
+  },
+
+  {
+    id: 'tree',
+    name: 'Jolly Sweater',
+    theme: 'tree',
+    color: '#D9504C',
+    hand: 'long',
+    draw: ({ color, skin }) =>
+      bellL(skin, color, '#FFFDF6') +
+      loose(
+        color,
+        L(
+          'M 234 408 l 8 8 l 8 -8 l 8 8 l 8 -8 l 8 8 l 8 -8 l 8 8 l 8 -8 l 8 8 l 8 -8 l 8 8 l 8 -8 l 8 8 l 8 -8 l 8 8',
+          '#FFFDF6',
+          4,
+        ) + both(at(244, 444, 0.62, FLAKE('#FFFDF6', 3.2))),
+        { band: '#FFFDF6' },
+      ) +
+      at(300, 442, 1.15, LITTLE_TREE('#4E9B5C')) +
+      collar('#FFFDF6'),
   },
   {
     id: 'dogbone',

@@ -1,6 +1,6 @@
 import { C, INK, against, dk, lineOn, lt } from './palette';
-import { F, L, P, at, both, circ, drape, ellipse, flare, idFor, settled, limb } from './ink';
-import { IVY, diamonds } from './motifs';
+import { F, L, P, at, both, circ, drape, ellipse, flare, flip, idFor, settled, limb } from './ink';
+import { BAUBLE, BAUBLE_COLORS, IVY, diamonds } from './motifs';
 
 // The baggy shapes that every costume is cut from: bell sleeves, loose bodies
 // that flare at the hem, skirts and pants that drape over the shoes, snug
@@ -57,9 +57,36 @@ function raised([cut, skin, c = '', cuff = '', stripe]: Sleeve): string {
 }
 /** The same drawing with her hands in the air. */
 export const cheer = (art: string) =>
-  art.replace(/<g data-arms="(.*?)">.*?<!--\/arms--><\/g>/gs, (_, sleeve: string) =>
-    both(`<g class="arm">${raised(sleeve.split(',') as Sleeve)}</g>`),
-  );
+  art.replace(SLEEVES, (_, sleeve: string) => {
+    const arm = raised(sleeve.split(',') as Sleeve);
+    return `<g class="arm arm-left">${arm}</g>` + flip(`<g class="arm">${arm}</g>`);
+  });
+const SLEEVES = /<g data-arms="(.*?)">.*?<!--\/arms--><\/g>/gs;
+
+/** Just her left arm, in the same sleeve, with her hand over her mouth. */
+export const hushed = (art: string) =>
+  [...art.matchAll(SLEEVES)]
+    .map(([, sleeve]) => {
+      const [cut, skin, c = '', cuff = ''] = sleeve.split(',') as Sleeve;
+      const cloth =
+        cut === 'long'
+          ? limb('M 212 372 C 216 356 230 346 246 340', cuff, 38) +
+            limb('M 256 404 C 206 420 200 380 214 362', c, 34) +
+            L('M 256 404 C 206 420 200 380 214 362', c, 34)
+          : cut === 'short'
+            ? limb('M 256 404 C 244 408 234 409 222 405', c, 36) + limb('M 214 399 C 209 395 207 391 206 386', cuff, 38)
+            : '';
+      return (
+        limb('M 262 404 C 206 422 196 366 272 332', skin) +
+        cloth +
+        P(
+          'M 262 340 C 254 322 264 308 280 307 C 294 298 320 301 321 312 C 326 318 325 326 320 330 C 319 338 312 343 304 343 C 292 352 270 354 262 340 Z',
+          skin,
+        ) +
+        L('M 300 314 L 319 315 M 301 324 L 321 325 M 300 334 L 316 334', INK, 3.4)
+      );
+    })
+    .join('');
 
 /** Long bell sleeves, tucked behind a loose top. */
 export const bellL = (skin: string, c: string, cuff?: string) =>
@@ -352,6 +379,73 @@ export const hoodie = (skin: string, b: string, cuff = lt(b, 0.2), motif = '') =
   drape(loose(b, '', { long: true, band: cuff }) + L('M 262 510 L 270 482 H 330 L 338 510', dk(b, 0.42), 3.5) + motif) +
   overL(skin, b, cuff) +
   P('M 250 372 Q 300 402 350 372 L 340 396 Q 300 416 260 396 Z', cuff);
+
+/** What hangs on the tree dress: where, and which colour. */
+export const BAUBLES: [x: number, y: number, color: number][] = [
+  [283, 409, 0],
+  [315, 413, 1],
+  [264, 426, 3],
+  [337, 427, 2],
+  [300, 434, 4],
+  [252, 455, 1],
+  [283, 463, 2],
+  [318, 464, 0],
+  [349, 455, 3],
+  [228, 474, 4],
+  [373, 473, 1],
+  [218, 503, 0],
+  [250, 507, 2],
+  [284, 512, 3],
+  [318, 511, 1],
+  [351, 506, 4],
+  [382, 503, 0],
+];
+/** One row of branches, with points all along the bottom. */
+const boughs = (y0: number, w0: number, y1: number, w1: number, n: number, c: string) => {
+  const tip = (i: number) => {
+    const x = 1 - (2 * i) / n;
+    return [300 + w1 * x, y1 + 13 * (1 - x * x)];
+  };
+  const points = [...Array(n)].map((_, i) => {
+    const [[x, y], [X, Y]] = [tip(i), tip(i + 1)];
+    return `Q ${(x + X) / 2} ${(y + Y) / 2 - 15} ${X} ${Y}`;
+  });
+  return P(
+    `M ${300 - w0} ${y0} H ${300 + w0} Q ${300 + w0 + (w1 - w0) * 0.4} ${(y0 + y1) / 2 + 8} ${300 + w1} ${y1} ${points.join(' ')} Q ${300 - w0 - (w1 - w0) * 0.4} ${(y0 + y1) / 2 + 8} ${300 - w0} ${y0} Z`,
+    c,
+    F(
+      `M ${300 + w0} ${y0 - 10} C ${300 + w1 * 0.62} ${y0 + 20} ${300 + w1 * 0.66} ${y1} ${300 + w1 * 0.6} ${y1 + 30} H 440 V ${y0 - 10} Z`,
+      INK,
+      0.12,
+    ) +
+      // Needles.
+      L(
+        [...Array(n * 2 - 1)]
+          .map((_, i) => {
+            const x = 1 - (i + 1) / n;
+            return `M ${300 + w1 * x * 0.86} ${y1 - 13 - (i % 2) * 9} l ${x * 7} 8`;
+          })
+          .join(' '),
+        dk(c, 0.28),
+        2.8,
+      ),
+  );
+};
+const tinsel = (y: number, w: number) => {
+  const string = `M ${300 - w} ${y - 9} Q ${300 - w * 0.4} ${y + 13} 300 ${y + 2} Q ${300 + w * 0.5} ${y - 9} ${300 + w} ${y - 6}`;
+  return L(string, INK, 9) + L(string, '#FFE9A8', 4.6);
+};
+/** A Christmas tree to wear. Its ornaments come off; see tricks.css. */
+export const treeDress = (c: string) =>
+  boughs(446, 48, 511, 116, 8, dk(c, 0.1)) +
+  tinsel(493, 84) +
+  boughs(408, 36, 467, 86, 7, c) +
+  tinsel(450, 62) +
+  boughs(372, 30, 424, 62, 5, lt(c, 0.12)) +
+  tinsel(410, 40) +
+  BAUBLES.map(([x, y, color], i) =>
+    at(x, y, 0.98, `<g class="bauble" style="--i:${i}">${BAUBLE(BAUBLE_COLORS[color])}</g>`),
+  ).join('');
 
 // ------------------------------------------------------------------- bottoms
 

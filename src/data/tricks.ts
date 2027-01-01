@@ -1,6 +1,6 @@
 import { against, bandsFor, C, RAINBOW, lt } from '../art/palette';
 import { P, circ } from '../art/ink';
-import { ANKH, BONE_EDGE, GECKO, IVY, PAW, PLANET, SKULL, STITCH, blossom, bone } from '../art/motifs';
+import { ANKH, BONE_EDGE, GECKO, IVY, PAW, PLANET, SKULL, STAR, STITCH, blossom, bone } from '../art/motifs';
 import {
   BANDS,
   BATS,
@@ -9,6 +9,7 @@ import {
   BUBBLES,
   BUTTERFLY,
   CARROT,
+  DROP,
   FEATHER,
   FISH,
   FLAKES,
@@ -25,6 +26,7 @@ import {
   blow,
   burst,
   firework,
+  flungOff,
   flyingBroom,
   jets,
   loopyStraw,
@@ -35,6 +37,7 @@ import {
   rainbow,
   rings,
   rise,
+  says,
   skateboard,
   smoke,
   snowboard,
@@ -56,6 +59,8 @@ export interface Trick {
   beat?: number;
   /** With her hands in the air. */
   up?: boolean;
+  /** Halfway through, her hand goes over her mouth and her eyes open wide. */
+  oops?: boolean;
   sound: TrickSound;
   /** Something that fills the whole screen; see WholeScreen.tsx. */
   screen?: ScreenEffect;
@@ -178,6 +183,22 @@ export const TRICKS: Record<string, Trick> = {
       )
       .join(''),
   })),
+  tree: {
+    ms: 5000,
+    she: 'whoops',
+    it: 'oops',
+    up: true,
+    oops: true,
+    sound: 'oops',
+    fx: (c) => ({
+      over: bit('drift', DROP, { x: 176, y: 262, dy: 46, size: 2, wait: 2850, ms: 1300 }),
+      front:
+        burst([P(STAR(8), c, '', 2.4), SHINE], ...TIP, 150, { n: 10, wait: 500, ms: 900 }) +
+        flungOff(700, 88, 4500) +
+        puffs(2400) +
+        says('Oops!', 462, 176, 2800, 1750),
+    }),
+  },
   leopard: tail('pounce', 600, 'growl', () => ({
     front: puffs(1480) + burst(FLAKES, 300, 600, 250, { n: 14, wait: 1450 }),
   })),

@@ -40,6 +40,7 @@ import {
   kimono,
   collar,
   shingles,
+  treeDress,
   jesterSkirt,
   ruff,
   bellL,
@@ -843,6 +844,16 @@ export const DRESSES: Item[] = [
       }) +
       fur('#FFFDF6') +
       at(300, 412, 1.05, FLAKE('#5FA8D3')),
+  },
+
+  {
+    id: 'tree',
+    name: 'Christmas Tree',
+    theme: 'tree',
+    color: '#4E9B5C',
+    hand: 'overShort',
+    legs: () => ['#FFFDF6', '#D9504C'],
+    draw: ({ color, skin }) => drape(treeDress(color)) + overS(skin, lt(color, 0.12), '#FFFDF6') + fur('#FFFDF6'),
   },
   {
     id: 'gown-pinkP',

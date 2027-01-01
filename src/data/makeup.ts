@@ -546,6 +546,23 @@ export const MAKEUP: Item[] = [
       over: nose('#F08FA5', 11) + whisk(color),
     }),
   },
+
+  {
+    id: 'tree',
+    name: 'Merry Face',
+    theme: 'tree',
+    frame: '162 208 276 180',
+    color: '#4E9B5C',
+    eyes: { style: 'sparkle', color: '#5FA85A' },
+    face: (color) => ({
+      lip: '#D9504C',
+      blush: '#E4524E',
+      under: shade(color, C.gold, 0.6),
+      over:
+        both(at(224, 336, 0.75, FLAKE('#FFFFFF', 3.4))) +
+        P(circ(300, 306, 7.5), '#E4524E', F(circ(297.5, 303.5, 2.4), '#FFFFFF'), 3),
+    }),
+  },
   ...PRINCESSES.map((p): Item => {
     const { own, deep, lip, cheeks } = PAINTED[p.id];
     return {

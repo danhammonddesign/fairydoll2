@@ -165,6 +165,25 @@ const TRICK_SOUNDS = {
     ...again([0.95, 1.15, 1.2, 1.4, 1.6, 2], (at) => [['hiss', 3400, 1200, at, 0.3, 0.6]] as Voice[]),
     ['hiss', 2600, 500, 4.1, 0.7, 0.9],
   ],
+  oops: [
+    // Round and round...
+    ...again(every(0.35, 9, 0.21), (at, i) => [['sine', 420 + i * 45, 760 + i * 70, at, 0.2, 0.4]] as Voice[]),
+    // ...with glass balls landing everywhere...
+    ...again(
+      every(1.6, 15, 0.09),
+      (at, i) => [['sine', [2093, 2637, 1760, 3136, 2349][i % 5], 0, at, 0.16, 0.22]] as Voice[],
+    ),
+    // ...and an "oo-oops!"
+    ['triangle', 660, 700, 2.8, 0.2, 0.9],
+    ['sine', 330, 350, 2.8, 0.2, 0.6],
+    ['triangle', 560, 430, 3.05, 0.34, 0.9],
+    ['sine', 280, 215, 3.05, 0.34, 0.6],
+    ['hiss', 5200, 6000, 3.34, 0.16, 0.7],
+    ...again(
+      every(4.5, 5, 0.06),
+      (at, i) => [['sine', 880 * 1.1225 ** [0, 4, 7, 12, 16][i], 0, at, 0.3, 0.4]] as Voice[],
+    ),
+  ],
   slurp: again(every(0.13, 9, 0.9), (at, i) => [['sine', 320 + i * 40, 520 + i * 60, at, 0.1, 0.7]]),
   creak: [
     ['sawtooth', 130, 240, 0.1, 0.5, 0.2],

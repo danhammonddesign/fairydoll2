@@ -1016,6 +1016,40 @@ export const ACCESSORIES: Item[] = [
     back: ({ color }) => leopardTail(color),
     draw: () => flakeCollar,
   },
+
+  {
+    id: 'tree',
+    name: 'Tree Star',
+    theme: 'tree',
+    frame: '312 396 160 156',
+    color: '#F6C65B',
+    front: (ctx) =>
+      held(
+        ctx,
+        // The cone that sits on top of a tree, and a star with a smile.
+        P('M -8 -22 H 8 L 13 22 H -13 Z', '#D9504C', L('M -12 -8 L 12 -12 M -14 6 L 14 2', '#FFFDF6', 4.5), 3.4) +
+          at(
+            0,
+            -62,
+            1,
+            P(
+              STAR(54, 0.56),
+              ctx.color,
+              F('M 8 -50 L 60 -20 V 50 H 14 C 28 16 24 -20 8 -50 Z', dk(ctx.color, 0.14)),
+              4,
+            ),
+          ) +
+          at(
+            0,
+            -62,
+            1.3,
+            F(circ(-9, -2, 3.4) + circ(9, -2, 3.4), INK) +
+              L('M -6 6 Q 0 12 6 6', INK, 3) +
+              F(circ(-17, 6, 4) + circ(17, 6, 4), '#F2937E'),
+          ),
+        22,
+      ),
+  },
   ...PRINCESSES.map((p): Item => {
     const { own, head } = WANDS[p.id];
     return {

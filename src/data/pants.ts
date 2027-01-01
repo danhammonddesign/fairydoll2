@@ -15,6 +15,7 @@ import {
   STITCH,
   BAT,
   FLAKE,
+  JINGLE,
   PLANET,
   HEART,
   STAR,
@@ -576,6 +577,16 @@ export const PANTS: Item[] = [
         ]),
         { shoes, cuff: '#8CC4E4' },
       ) + band('#8CC4E4', at(300, 461, 0.8, FLAKE('#FFFDF6'))),
+  },
+
+  {
+    id: 'tree',
+    name: 'Candy Tights',
+    theme: 'tree',
+    frame: '205 436 190 110',
+    color: '#D9504C',
+    legs: (color) => ['#FFFDF6', color],
+    draw: ({ color }) => snug('#FFFDF6', '', color) + band('#4E9B5C', at(300, 463, 0.95, JINGLE())),
   },
   {
     id: 'jesterskirt',

@@ -362,3 +362,23 @@ export const NUTCRACKER = (hat = '#D0433F') =>
   F(circ(-8, 1, 2.8) + circ(8, 1, 2.8), INK) +
   P('M 0 9 C -6 4 -14 8 -17 14 C -10 17 -4 16 0 12 C 4 16 10 17 17 14 C 14 8 6 4 0 9 Z', '#FFFDF6', '', 2.4) +
   P('M -7 16 H 7 V 25 H -7 Z', '#FFFFFF', L('M 0 16 V 25 M -7 20.5 H 7', INK, 1.6), 2.2);
+
+export const BAUBLE_COLORS = ['#E4524E', C.gold, '#F58BB0', '#6FB7DE', '#FFFDF6'];
+/** A glass ball for the tree, hanging by its cap. */
+export const BAUBLE = (c: string) =>
+  P('M -3.5 -9 H 3.5 V -14 H -3.5 Z', C.gold, '', 2.4) +
+  P(circ(0, 0, 9.5), c, F('M 2 -12 H 14 V 12 H -4 C 6 6 7 -6 2 -12 Z', INK, 0.13), 2.8) +
+  L('M -5 -1 C -5 -4 -3.5 -5.5 -1.5 -6', '#FFFFFF', 2.4);
+/** A bell that jingles. */
+export const JINGLE = (c = C.gold) =>
+  P(circ(0, 0, 9), c, F('M 2 -12 H 14 V 12 H -4 C 6 6 7 -6 2 -12 Z', INK, 0.13), 2.8) +
+  L('M -8.5 -1.5 H 8.5', INK, 2.4) +
+  F(circ(0, 3.4, 2), INK) +
+  L('M 0 4 V 8.5', INK, 2.2);
+/** Three rows of branches with a star on top, for a sweater. */
+export const LITTLE_TREE = (c: string) =>
+  P('M -4 14 H 4 V 21 H -4 Z', '#9A6B4A', '', 2.6) +
+  P('M 0 -20 L 11 -6 H 6 L 15 5 H 9 L 18 16 H -18 L -9 5 H -15 L -6 -6 H -11 Z', c, '', 2.8) +
+  F(circ(-4, 1, 2.4) + circ(8, 11, 2.4), '#E4524E') +
+  F(circ(4, -5, 2.2) + circ(-8, 11, 2.4), C.gold) +
+  at(0, -21, 0.62, P(STAR(10), C.gold, '', 3.6));

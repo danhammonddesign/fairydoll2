@@ -281,6 +281,115 @@
 .alive .she-zapped {
   animation-name: zapped;
 }
+/* Round and round, faster and faster, then a wobbly stop, a gasp, and a guilty little shuffle. */
+@keyframes whoops {
+  0%,
+  100% {
+    transform: none;
+  }
+  6% {
+    transform: scale(1.06, 0.91);
+  }
+  12%,
+  21.5%,
+  29.5%,
+  37%,
+  44% {
+    transform: translateY(-18px) scale(1, 1.02);
+  }
+  17%,
+  25.5%,
+  33.5%,
+  40.5% {
+    transform: translateY(-18px) scale(-1, 1.02);
+  }
+  48% {
+    transform: scale(1.07, 0.9) rotate(4deg);
+  }
+  51% {
+    transform: rotate(-3deg);
+  }
+  55% {
+    transform: translateY(-14px) scale(0.97, 1.05);
+  }
+  59%,
+  66%,
+  76%,
+  92% {
+    transform: none;
+  }
+  71% {
+    transform: rotate(-3deg) scale(1.01, 0.98);
+  }
+  81% {
+    transform: rotate(3deg) scale(1.01, 0.98);
+  }
+}
+.alive .she-whoops {
+  animation-name: whoops;
+}
+/* Her other face and arm: `after` takes over from `before`, and gives way again at the end. */
+.after {
+  opacity: 0;
+}
+@keyframes before {
+  0%,
+  51.9%,
+  93%,
+  100% {
+    opacity: 1;
+  }
+  52%,
+  92.9% {
+    opacity: 0;
+  }
+}
+@keyframes after {
+  0%,
+  51.9%,
+  93%,
+  100% {
+    opacity: 0;
+  }
+  52%,
+  92.9% {
+    opacity: 1;
+  }
+}
+.it-oops :is(.before, .arm-left) {
+  animation: before var(--t) linear both;
+}
+.it-oops .after {
+  animation: after var(--t) linear both;
+}
+/* No blinking now. */
+.it-oops .after :is(.eye, .lid) {
+  animation: none;
+}
+/* Off with the ornaments, one by one as she spins, and back on all together. */
+@keyframes bauble-off {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes bauble-on {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.it-oops .bauble {
+  animation:
+    bauble-off 1ms calc(700ms + var(--i) * 88ms) forwards,
+    bauble-on 300ms calc(4500ms + var(--i) * 9ms) forwards;
+}
 /* Low, and then slowly up, drawing them out of the ground, and swaying along with them. */
 @keyframes summon {
   0%,
@@ -900,6 +1009,27 @@
   animation: swish var(--t) ease-in-out both;
 }
 /* Twice round over her head, and then held high to wave them up. */
+/* Up high for the spin, and then it hangs its head. */
+@keyframes star-oops {
+  0%,
+  100% {
+    transform: none;
+  }
+  12%,
+  44% {
+    transform: rotate(-8deg) scale(1.2);
+  }
+  28% {
+    transform: rotate(10deg) scale(1.2);
+  }
+  56%,
+  92% {
+    transform: rotate(62deg);
+  }
+}
+.it-oops .prop {
+  animation: star-oops var(--t) ease-in-out both;
+}
 @keyframes conjure {
   0% {
     transform: none;
@@ -1328,6 +1458,56 @@
 }
 .bit-pop {
   animation: bit-pop ease-out both;
+}
+/* Up and away, down with a bounce, and there it stays until it is wanted again. */
+@keyframes bit-fling {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  38% {
+    transform: translate(calc(var(--x) * 0.5), var(--y)) scale(1.35) rotate(calc(var(--spin) * 0.5));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  70% {
+    transform: translate(calc(var(--x) * 0.88), var(--g)) rotate(calc(var(--spin) * 0.85));
+    animation-timing-function: ease-out;
+  }
+  82% {
+    transform: translate(calc(var(--x) * 0.95), calc(var(--g) - 46px)) rotate(calc(var(--spin) * 0.95));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate(var(--x), var(--g)) rotate(var(--spin));
+  }
+}
+@keyframes bit-gone {
+  to {
+    opacity: 0;
+  }
+}
+.bit-fling {
+  animation:
+    bit-fling 1300ms both,
+    bit-gone 200ms forwards;
+}
+@keyframes bit-say {
+  0% {
+    transform: translate(-60px, 90px) scale(0);
+  }
+  12% {
+    transform: scale(1.18) rotate(-6deg);
+  }
+  20%,
+  90% {
+    transform: none;
+  }
+  100% {
+    transform: translate(-60px, 90px) scale(0);
+  }
+}
+.bit-say {
+  animation: bit-say ease-in-out both;
 }
 /* On from one end, and off by the other. */
 @keyframes bit-draw {
