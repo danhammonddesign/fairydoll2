@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { night } from '../art/night';
 import { overgrowth } from '../art/overgrowth';
 import { storm } from '../art/storm';
 
@@ -17,8 +18,11 @@ export interface Screen {
 /** Draws one moment of it: `t` goes from 0 to 1, and `now` is in ms. */
 export type Moment = (t: number, now: number) => void;
 
-const EFFECTS = { ivy: overgrowth, storm };
+const EFFECTS = { ivy: overgrowth, storm, night };
 export type ScreenEffect = keyof typeof EFFECTS;
+
+/** Whether it goes over everything but her. App.tsx lifts her above it. */
+export const isBehindHer = (effect?: ScreenEffect) => effect === 'night';
 
 /** Enough dots to look sharp, and few enough for an old phone. */
 const DOTS = 1_300_000;
@@ -74,5 +78,11 @@ export function WholeScreen({ effect, color, ms, doll }: Props) {
     };
   }, [effect, color, ms, doll]);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-30 h-full w-full" />;
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden
+      className={`pointer-events-none fixed inset-0 h-full w-full ${isBehindHer(effect) ? 'z-10' : 'z-30'}`}
+    />
+  );
 }

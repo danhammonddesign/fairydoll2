@@ -320,6 +320,7 @@ export const TRICKS: Record<string, Trick> = {
     it: 'spin',
     up: true,
     sound: 'magic',
+    screen: 'night',
     fx: () => ({ behind: rain(petals('#8E6CB8', '#5B4C57', '#CDB1DF'), 20, { over: 1200 }), front: rise(BATS, 6) }),
   },
 

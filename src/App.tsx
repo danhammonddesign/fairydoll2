@@ -11,7 +11,7 @@ import { Menu, MenuItem } from './components/Menu';
 import { SceneSvg } from './components/SceneSvg';
 import { Sparkles } from './components/Sparkles';
 import { Tile } from './components/Tile';
-import { WholeScreen } from './components/WholeScreen';
+import { WholeScreen, isBehindHer } from './components/WholeScreen';
 import { trickOf, type Trick } from './data/tricks';
 import {
   CATEGORIES,
@@ -286,7 +286,7 @@ export default function App() {
           className="live pointer-events-none absolute inset-0 h-full w-full p-3 pt-[calc(0.75rem+env(safe-area-inset-top))] roomy:p-6 roomy:pt-[calc(1.5rem+env(safe-area-inset-top))] tablet:p-6 tablet:pt-[calc(1.5rem+env(safe-area-inset-top))]"
         />
 
-        <div className="sway relative h-full w-full">
+        <div className={`sway relative h-full w-full ${isBehindHer(trick?.screen) ? 'z-20' : ''}`}>
           {party && <Confetti key={`back${party}`} behind className={OVER_DOLL} />}
           <DollSvg
             // A new cheer starts from the beginning.
